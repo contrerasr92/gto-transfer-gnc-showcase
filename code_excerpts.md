@@ -72,6 +72,7 @@ Matrix6 error_transition(const Vec3& w_b, double dt) {
     set_block(phi, 0, 3, phi12);
     set_block(phi, 3, 3, i3);
     return phi;
+}
 ```
 
 ## 3. The pulse modulator
@@ -139,6 +140,9 @@ An hour-long burn is planned by Newton's method on three controls, its duration 
 //      direction of motion at the burn point, h_T x r_hat: zero when the burn point is an apsis of
 //      the orbit after the burn. That keeps the line of apsides on the burn point, so the next
 //      burn finds its apogee there again, and the last burn leaves the eccentricity at
+//      |a_T - |r_c|| / a_T, the least a burn at that radius allows. Newton's method drives the
+//      three to zero, the Jacobian by forward differences (steps kDurationStep and kAngleStep),
+//      until every |f_k| is below the tolerance or the iterations run out.
 ```
 ```cpp
 std::array<double, 3> burn_residuals(const OrbitModelState& x, double target_semi_major_axis,
@@ -206,5 +210,4 @@ A constant torque from rest about a principal axis has a closed-form answer, but
             const double wz = 21.0 * simpson([&](double u) { return 1.0 / izz(u); }, 0.0, s.t, 200);
             CHECK_NEAR(wz, s.x.w_b.z, 1e-10 * wz);
         }
-        CHECK_GROUP("T3 +Z couple for 10 s from rest: turn angle = 0.5 x 21 t^2 / Izz [rad]");
 ```
