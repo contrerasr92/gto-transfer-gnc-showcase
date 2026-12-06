@@ -1,0 +1,210 @@
+# Code excerpts
+
+Six short passages of the C++, chosen to show how the code is written: each function states the physics or mathematics it carries out, the equation in plain text, its source, and the unit and frame of every quantity. Each passage is copied from the source exactly; a line `[...]` marks lines left out. The source code itself is not part of this folder.
+
+## 1. The quaternion convention, stated once
+
+The header that every other file uses opens with the convention: scalar first, Hamilton product, and `q_a2b` turning components from frame a to frame b. It names the toolbox the convention matches, so that a quaternion can be compared across C++, Python and Simulink without a conversion, and says where its sources differ from it. The product is then written out from Hamilton's rules.
+
+```cpp
+// Attitude quaternion, with the one convention used everywhere in the project
+// (docs/mission_plan.md, section 4):
+//
+//   q = [q0, q1, q2, q3], scalar first, unit norm, Hamilton product (i i = j j = k k = ijk = -1).
+//   q_a2b turns the components of a vector from frame a to frame b:
+//       v_b = A(q_a2b) v_a,   A(q) = (q0^2 - qv.qv) I + 2 qv qv^T - 2 q0 [qv x]
+//   Composition: q_a2c = q_a2b * q_b2c, so that A(q_a2c) = A(q_b2c) A(q_a2b).
+//   Kinematics:  dq/dt = 0.5 q * (0, w), w the angular velocity of b relative to a, in b axes.
+//   Error:       dq = inverse(q_ref) * q; rotation vector for small errors 2 sign(dq0) dq_v.
+//
+// This is the convention of MATLAB's Aerospace Toolbox (quat2dcm, quatmultiply). Sources:
+// Markley and Crassidis 2014, chapter 2, and Wie 2008, chapter 5. Markley and Crassidis write
+// the scalar last: the attitude matrix A(q) and the kinematics here are theirs with the scalar
+// moved to the front. The product here is Hamilton's, whose factors are in the reverse order
+// of the product their book mainly uses.
+//
+// Quaternions are dimensionless.
+[...]
+// Hamilton product, scalar first. With a = (a0, av) and b = (b0, bv):
+//   a * b = ( a0 b0 - av.bv,  a0 bv + b0 av + av x bv )
+// This follows from Hamilton's rules i^2 = j^2 = k^2 = ijk = -1 (so i j = k, j i = -k).
+inline Quat multiply(const Quat& a, const Quat& b) {
+    return {a.q0 * b.q0 - a.q1 * b.q1 - a.q2 * b.q2 - a.q3 * b.q3,
+            a.q0 * b.q1 + a.q1 * b.q0 + a.q2 * b.q3 - a.q3 * b.q2,
+            a.q0 * b.q2 - a.q1 * b.q3 + a.q2 * b.q0 + a.q3 * b.q1,
+            a.q0 * b.q3 + a.q1 * b.q2 - a.q2 * b.q1 + a.q3 * b.q0};
+}
+```
+
+## 2. The filter's error dynamics, derived in the project's convention
+
+Signs in the attitude filter literature change with the quaternion convention, so the error dynamics of the multiplicative extended Kalman filter are derived in the source rather than copied. The transition matrix that follows uses the closed form of the matrix exponential and switches to its Taylor series where the closed form would subtract nearly equal numbers.
+
+```cpp
+// Derivation of the error dynamics in this project's convention (math/quaternion.hpp: scalar
+// first, Hamilton product, dq/dt = 0.5 q * (0, w)). Signs in the literature differ with the
+// convention, so they are worked out here rather than copied.
+//
+// The error quaternion is dq = inverse(q_hat) * q, so q = q_hat * dq. Differentiating, with
+// dq_hat/dt = 0.5 q_hat * (0, w_hat) and dq/dt = 0.5 q * (0, w):
+//   d(dq)/dt = -0.5 (0, w_hat) * dq + 0.5 dq * (0, w)
+// For dq = (1, v), v small, the Hamilton products are
+//   (0, a) * (1, v) = (-a.v, a + a x v),    (1, v) * (0, b) = (-v.b, b + v x b)
+// so the vector part, to first order in v and in w - w_hat, is
+//   dv/dt = 0.5 (w - w_hat) + 0.5 (v x w - w_hat x v) = 0.5 (w - w_hat) - w x v
+// With dtheta = 2 v and w - w_hat = (w_meas - b - eta_v) - (w_meas - b_hat) = -db - eta_v:
+//   d(dtheta)/dt = -w x dtheta - db - eta_v
+// The bias error follows the bias, d(db)/dt = eta_u. The rate in -w x dtheta is the true one;
+// to first order it may be replaced by the estimate, which is what the filter knows.
+[...]
+Matrix6 error_transition(const Vec3& w_b, double dt) {
+    const Mat3 i3 = identity3();
+    const Mat3 w = skew(w_b);
+    const double n = norm(w_b);
+    const double a = n * dt;
+    // The three coefficients of W and W^2:
+[...]
+    const Mat3 w2 = w * w;
+    const Mat3 phi11 = i3 - w * c1 + w2 * c2;
+    const Mat3 phi12 = w * c2 - i3 * dt - w2 * c3;
+    Matrix6 phi;
+    set_block(phi, 0, 0, phi11);
+    set_block(phi, 0, 3, phi12);
+    set_block(phi, 3, 3, i3);
+    return phi;
+```
+
+## 3. The pulse modulator
+
+A thruster couple gives a fixed torque, and a valve cannot open for less than its minimum on-time. The modulator keeps the impulse still owed and pays it in pulses, so a small torque arrives as an occasional minimum pulse and none of it is lost; the limit on the debt stops a long saturation from firing for many cycles afterwards. The header states the algorithm; the step function carries it out.
+
+```cpp
+// The pulse modulator: a torque asked about one body axis, delivered by that axis's thruster
+// couple as on-off pulses (docs/mission_plan.md, section 6.5).
+//
+// A couple gives a fixed torque T_c while it fires, and a valve cannot make a pulse shorter than
+// the minimum on-time. A torque T asked over a cycle of length h is an impulse T h; the
+// modulator keeps the impulse still owed and pays it in pulses:
+//   owed <- owed + T h                       [N m s]
+//   on    = |owed| / T_c                     T_c the couple of the sign of owed
+//   on > h:    on = h                        (a pulse lasts at most the cycle)
+//   on < min:  on = 0                        (nothing fired; the debt is kept)
+//   owed <- owed - sign(owed) on T_c
+//   |owed| is then limited to T_c h          (what one whole cycle delivers)
+// A small torque therefore arrives as an occasional minimum pulse, and none of it is lost; a
+// torque beyond the couple's fires the whole cycle, and the limit on the debt keeps a long
+// saturation from leaving a debt that would fire for many cycles after the torque asked has
+// returned to zero (at most one more cycle fires). The impulse delivered over any span equals
+// the impulse asked within one minimum pulse, T_c min, as long as the couple does not saturate.
+// Test C2 checks each of these.
+```
+```cpp
+double PulseModulator::step(double torque) {
+    owed_ += torque * cycle_;
+    const double sign = (owed_ < 0.0) ? -1.0 : 1.0;
+    const double couple = (owed_ < 0.0) ? torque_minus_ : torque_plus_;
+
+    double on = std::fabs(owed_) / couple;
+    if (on > cycle_) on = cycle_;
+    if (on < min_on_time_) on = 0.0;
+    owed_ -= sign * on * couple;
+
+    const double limit = couple * cycle_;
+    owed_ = std::min(std::max(owed_, -limit), limit);
+    return sign * on;
+}
+```
+
+## 4. The burn guidance's three residuals
+
+An hour-long burn is planned by Newton's method on three controls, its duration and two angles of the thrust direction, flown in the on-board orbit model. The three residuals say what the burn must achieve: the commanded semi-major axis, the commanded plane, and an apsis at the burn point, so that the next burn finds its apogee in the same place. The header explains each; the function computes them.
+
+```cpp
+//   5. Finite-burn correction. Three controls, x = (T_b, alpha, beta): the duration and two small
+//      angles of the thrust direction,
+//        d = unit(d_0 + alpha n_1 + beta n_2)
+//        n_1 = unit(r_hat - (r_hat . d_0) d_0),  n_2 = d_0 x n_1
+//      (n_1 in the plane of d_0 and r_hat, n_2 across it). The burn is predicted in the model: a
+//      coast from (t, r, v) to t_c - T_b / 2, then T_b of thrust F along d, fixed in inertial
+//      space, with the mass falling at mdot (orbit_model_burn). From the state at the end,
+//      a by vis-viva, the unit normal h_post and the eccentricity vector e_post, the residuals are
+//        f_1 = (a - a_T) / a_T
+//        f_2 = h_post . (r_hat x h_T)     the plane, about the burn point's radius
+//        f_3 = e_post . (h_T x r_hat)     the apsis at the burn point
+//      f_2 is the sine of the angle by which the plane after the burn is turned about r_hat from
+//      the wanted one (the rotation of h_T about r_hat by eps is cos(eps) h_T + sin(eps)
+//      (r_hat x h_T)): at the equator, the error of the inclination. The turn about the other
+//      axis across h_T moves the node, which the transfer does not target, and is left free. f_3
+//      is the component of the eccentricity vector, which points at the periapsis, along the
+//      direction of motion at the burn point, h_T x r_hat: zero when the burn point is an apsis of
+//      the orbit after the burn. That keeps the line of apsides on the burn point, so the next
+//      burn finds its apogee there again, and the last burn leaves the eccentricity at
+```
+```cpp
+std::array<double, 3> burn_residuals(const OrbitModelState& x, double target_semi_major_axis,
+                                     const Vec3& r_hat, const Vec3& target_normal) {
+    const Vec3 h_post = unit(cross(x.r, x.v));
+    const Vec3 e_post = eccentricity_vector(x);
+    return {(semi_major_axis(x) - target_semi_major_axis) / target_semi_major_axis,
+            dot(h_post, cross(r_hat, target_normal)),
+            dot(e_post, cross(target_normal, r_hat))};
+}
+```
+
+## 5. The perigee trim's first guess
+
+The trim's duration is found by the secant method, which needs two starting points: no burn, and a first guess. The first guess comes from vis-viva with the perigee radius held, derived in the comment, and the rocket equation turns its delta-V into a signed burn time.
+
+```cpp
+    // 3. The first guess from no burn. With the perigee radius held, vis-viva gives
+    // da = 2 a^2 v dv / mu for a change of speed dv at the perigee, and r_apogee = 2 a - r_p moves
+    // by twice that: d(r_apogee) = 4 a^2 v_p dv / mu. The radius error f_0 r_T is removed by
+    //   dv = -f_0 r_T mu / (4 a^2 |v_p|)
+    // and the burn of that size lasts m (1 - exp(-|dv| / c)) / mdot (the rocket equation), signed
+    // as dv: along the velocity to raise the apogee, against it to lower it.
+    const double f0 = residual(0.0);
+    plan.radius_no_burn = radius_target * (1.0 + f0);
+    if (!std::isfinite(f0)) return plan;
+    plan.apogee_found = true;
+    const double a_p = semi_major_axis(x_p);
+    const double dv = -f0 * radius_target * kMuEarth / (4.0 * a_p * a_p * norm(x_p.v));
+    double t0 = 0.0, g0 = f0;
+    double t1 = (dv < 0.0 ? -1.0 : 1.0) * mass * (1.0 - std::exp(-std::fabs(dv) / c)) / flow;
+    double g1 = residual(t1);
+```
+
+## 6. A test and the reasoning for its limit
+
+A constant torque from rest about a principal axis has a closed-form answer, but firing the thrusters uses propellant and the inertia falls while the test runs. The test takes the inertia at each instant and integrates by Simpson's rule, and its comment gives the size of the error it would make otherwise, 3.5e-6 of the rate, which is why a limit of 1e-10 of the rate can be held.
+
+```cpp
+    // T3. A constant torque from rest: the +Z couple (thrusters 9 and 10, 21 N m) for 10 s.
+    // About a principal axis, Izz dwz/dt = 21 N m. Firing uses propellant, so Izz falls a little
+    // (7e-6 of itself in 10 s) and the closed forms are taken with Izz at each instant:
+    //   wz(t)    = 21 integral_0^t ds / Izz(s)
+    //   theta(t) = integral_0^t wz = 21 integral_0^t (t - s) ds / Izz(s)
+    // with Izz(s) from the mass properties of the propellant m_p(s) = m_p0 - mdot s,
+    // mdot = 2 x 10 / (290 x 9.80665) kg/s, and the integrals by Simpson's rule. With Izz fixed
+    // at its initial value the error would be about 3.5e-6 of wz, far above the tolerance.
+    {
+        const MissionConfig config = baseline_config(join(
+            kNoTorques, {"truth_products_of_inertia_kgm2=0 0 0", "initial_rate_dps=0 0 0"}));
+        const SixDofModel model = make_sixdof_model(config);
+        const SixDofState x0 = initial_sixdof_state(config);
+        ActuatorCommand cmd;
+        cmd.on_time[9] = 0.1;
+        cmd.on_time[10] = 0.1;
+        const std::vector<Sample> samples = fly(model, x0, 10.0, 1.0, cmd);
+
+        const double mdot = 2.0 * 10.0 / (290.0 * 9.80665);
+        const auto izz = [&](double s) {
+            return model.mass.at(x0.propellant - mdot * s).inertia(2, 2);
+        };
+        CHECK_GROUP("T3 +Z couple for 10 s from rest: wz = 21 t / Izz (relative)");
+        for (const Sample& s : samples) {
+            if (s.t == 0.0) continue;
+            const double wz = 21.0 * simpson([&](double u) { return 1.0 / izz(u); }, 0.0, s.t, 200);
+            CHECK_NEAR(wz, s.x.w_b.z, 1e-10 * wz);
+        }
+        CHECK_GROUP("T3 +Z couple for 10 s from rest: turn angle = 0.5 x 21 t^2 / Izz [rad]");
+```
