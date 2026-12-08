@@ -4,7 +4,109 @@ A simulation, in six degrees of freedom with the attitude as a quaternion and it
 Of the 100 dispersed servicing missions of its Monte Carlo campaign, 92 meet every criterion and 8 miss at least one (B3 in 6, B4 in 2), so the campaign's criterion, B13, is missed; all 100 dock within the contact conditions and reach the slot.
 The transfer has a campaign of its own, which judges criterion A9: 100 of 100 dispersed missions meet every criterion A1 to A7, so A9 is met.
 
-[The servicing mission](#the-servicing-mission): [the result in brief](#the-result-in-brief) · [the docking and the stack](#the-docking-and-the-stack) · [sizing the wheels](#sizing-the-wheels-for-the-docked-stack) · [what is hard](#what-is-hard-about-it-and-what-is-done) · [how it is checked](#how-the-results-are-checked) · [the campaign](#the-campaign) · [read more](#read-more-about-the-servicing-mission) · [The transfer](#the-transfer)
+[The mission in order](#the-mission-in-order): [1. parking orbit](#1-from-the-parking-orbit-to-the-transfer-orbit) · [2. transfer](#2-the-transfer-to-the-geostationary-ring) · [3. rendezvous](#3-the-rendezvous) · [4. station and docking](#4-the-station-and-the-docking) · [5. stopping the turn](#5-stopping-the-turn) · [6. slot](#6-the-move-to-the-slot) · [7. Earth pointing](#7-pointing-at-the-earth) · [The servicing mission](#the-servicing-mission): [the result in brief](#the-result-in-brief) · [sizing the wheels](#sizing-the-wheels-for-the-docked-stack) · [what is hard](#what-is-hard-about-it-and-what-is-done) · [how it is checked](#how-the-results-are-checked) · [the campaign](#the-campaign) · [read more](#read-more-about-the-servicing-mission) · [The transfer on its own](#the-transfer-on-its-own)
+
+## The mission in order
+
+One flight, the nominal mission, told in the order it happens; every number in this part is that flight's.
+
+### 1. From the parking orbit to the transfer orbit
+
+![From the parking orbit to the geostationary ring](animations/leo_to_geo.gif)
+
+The servicer's path from the parking orbit to the geostationary ring, drawn from the telemetry a line a frame and seen from above the north pole, with the stage's burn in aqua, the servicer's own burns in orange and an inset on the Earth, round which the parking orbit and the stage's burn lie. It runs through this phase and the next, to the arrival on the ring.
+
+The servicer starts attached to the launcher's upper stage, on a circular parking orbit 253 km up at an inclination of 28.5 deg. The stage makes one burn, at the parking orbit's descending node: 172.7 s and 2,451 m/s, which raise the apogee to the geostationary altitude and turn the plane through 1.5 deg to the transfer orbit's 27.0 deg. Separation is T0, from which every time is counted; the orbit there is the one aimed at to 4.8e-09 km of semi-major axis (B1: within 2 km).
+
+This burn is the launcher's work, not the servicer's: the stage gives 110 kN, where the servicer's engine gives 450 N.
+
+### 2. The transfer to the geostationary ring
+
+**Why three burns at apogee.** The transfer orbit is made circular and its 27 deg of inclination taken out in one manoeuvre at apogee, where the spacecraft is slowest and a change of direction costs least: 1,800.3 m/s for both together. The 450 N engine needs 162 minutes to deliver that, too long to count as one push at one apogee, so the manoeuvre is cut into three burns along one direction at three consecutive apogees, of 40, 35 and 25 per cent. Along one direction the three cost what the single push costs. The largest is flown first, on the orbit where the spacecraft is slowest at apogee and a long burn covers the smallest arc; the smallest is flown last, where an execution error can no longer be corrected. A short burn at perigee, after the first apogee burn, trims the apogee's radius, which the launcher leaves 82.5 km low and which burns at apogee cannot move. Each burn is planned on board from the navigated orbit, so each takes out what the one before left.
+
+The burns as flown. Ignition and duration are the truth's; the delta-V measured is the flight software's integration of its accelerometer; the propellant is the engine's and the attitude thrusters' over the burn.
+
+| Burn | Kind | Ignition [h] | Duration | Delta-V planned [m/s] | Delta-V measured [m/s] | Engine's propellant [kg] | Thrusters' propellant [kg] |
+|---|---|---|---|---|---|---|---|
+| 1 | apogee | 15.02 | 77.0 min | 728.20 | 728.21 | 662.2 | 4.45 |
+| 2 | perigee trim | 22.06 | 8.9 s | 1.59 | 1.59 | 1.3 | 0.01 |
+| 3 | apogee | 27.98 | 53.3 min | 627.80 | 627.80 | 458.8 | 3.13 |
+| 4 | apogee | 45.34 | 32.2 min | 450.55 | 450.55 | 276.7 | 1.91 |
+
+**How the spacecraft is held in the transfer.** It is three-axis stabilised from the first minute to the last, and never spun. The launcher releases it tumbling; its thrusters stop the tumble on the gyro alone, in 13 s, the star tracker locks, and from then on the reaction wheels hold it. Between burns it keeps its +Y face, a stowed solar wing, on the Sun, with its +Z axis as near the celestial north pole as that allows: one fixed attitude, which stands in for the power and thermal budgets the simulation does not model. Before each burn the wheels turn it about one axis until the engine's thrust line lies along the burn's direction, which is fixed in inertial space. In the burn the thrusters take over, because the engine's thrust does not pass through the centre of mass: its torque, up to 4.4 N m, is some ten times the 0.46 N m the four wheels give about a body axis. After the cut-off the wheels turn it back to the Sun.
+
+**Why it is not spun.** A spinning spacecraft holds its thrust direction by its own angular momentum and averages the engine's offset torque away; transfer stages with solid motors were flown so. Three things speak against it here. The burns are long, 32 to 77 min, and each is steered: the flight software measures the velocity gained and cuts off on it, and holds the thrust axis within 0.027 deg of the direction planned, which a spinner cannot do within a burn. The servicer needs three-axis control for everything after the transfer, the rendezvous, the docking and the stack, so the wheels, the thrusters, the gyro and the star tracker are on board anyway; and that star tracker gives no output above 1.0 deg/s, so a spun transfer would need sensors of its own besides a spin-up and a spin-down. And what three-axis control costs in the burns is small: 9.5 kg through the thrusters, against 1,399 kg through the engine.
+
+![Separation: the tumble stopped on thrusters](animations/separation.gif)
+
+The first minutes after separation, drawn from the transfer flown on its own by the same bus under the same laws: the thrusters stop the tumble, and the spacecraft turns slowly about its Y axis until the star tracker locks.
+
+![The first apogee burn](animations/burn.gif)
+
+The first apogee burn of the transfer flown on its own, by the same bus under the same laws: the slew to the burn attitude, then the first minute after ignition, when the engine's misalignment torque first acts and the thrusters take the attitude back.
+
+After the last apogee burn the orbit is 0.51 km from the geostationary radius, with an eccentricity of 2.9e-05 and an inclination of 0.0070 deg (A6: within 50 km, 0.005, 0.15 deg); the transfer has used 1,408.5 kg of propellant (A7: at most 1,440 kg). At T0 + 47 h, pointing at the Earth on its wheels, the servicer deploys its two solar wings.
+
+### 3. The rendezvous
+
+At T0 + 48 h the client is on the ring 302 km ahead of the servicer, turning at 0.2 deg/s. Three legs bring the servicer to hold points 20 km, 2 km and 200 m behind it. Each leg is a pair of impulses on the 10 N translation thrusters, a departure burn and an arrival burn, with a correction late in the leg, each planned on board from the navigated relative state; in a leg's burns the attitude couples hold the attitude.
+
+What the servicer navigates on changes as it closes: the ground's uplinks of the two orbits first, then the lidar's range and bearing from 5 km, then, from 253 m, the pose sensor's position and attitude of the client. Each arrival at its hold point is within H1: 51.73 m, 3.82 mm/s; H2: 7.68 m, 2.21 mm/s; H3: 0.26 m, 1.14 mm/s (B2: H1: 1 km, 0.1 m/s; H2: 100 m, 0.02 m/s; H3: 5 m, 0.01 m/s).
+
+![The servicer's path relative to the client](servicer/figures/rendezvous_path.png)
+
+The servicer's true path relative to the client, in the client's orbit frame, with the hold points and the burns marked: the three legs, then the last two and the last one enlarged.
+
+### 4. The station and the docking
+
+At the 200 m hold the pose sensor measures the client's attitude and the flight software estimates its turn, over 90 min; the estimate's attitude stays within 0.110 deg of the truth and its rate within 0.0029 deg/s. The servicer then moves to its station, the point 30 m out on the client's docking axis, and goes round with the client on it, its +Z along the axis. Over a whole turn of the client counted on station the servicer's docking point stays within 0.053 m of its station, its axes within 0.089 deg of the client's, and its wheels within 22.4 % of capacity (B4: 0.10 m, 0.5 deg, 80 %).
+
+Then the final approach along the axis. 784 s after it starts, the docking points meet 0.0060 m apart across the axis, closing at 0.0200 m/s, the axes 0.085 deg apart and turning 0.0029 deg/s relative to each other (B5: 0.05 m, 0.01 to 0.04 m/s, 1 deg, 0.05 deg/s), and the two are joined into one rigid body, the stack.
+
+![The final approach and contact](animations/docking.gif)
+
+The final approach as flown, drawn from the true states a telemetry line a frame: from the station 30 m out to contact 784 s later and the first half-minute of the stack, the camera fixed in inertial space at the client. The client turns with its true attitude, the servicer turns with it on its docking axis and closes along it, and each thruster that fired since the frame before shows as a plume.
+
+### 5. Stopping the turn
+
+![Stopping the stack's turn](animations/detumble.gif)
+
+The capture in three acts, drawn from the telemetry: the client's turn as the servicer closes, in time-lapse; the capture line by line, from contact to the wheels' take-over; and the stack at rest, then turned to the Earth more slowly than the client turned. The fading trail of a wing tip, the dots fixed behind the scene and the readout of the rate show how fast it turns, and the panels give the rates, the couples' firing and the stack's angular momentum against one wheel's capacity.
+
+At capture the stack turns as the client did, and the plan puts its angular momentum at 204 N m s (its section 3.8): more than the four wheels can take up about an arbitrary axis, 133 N m s, and twice one wheel's 100 N m s. So the attitude couples stop the turn, with an impulse of 188 N m s in this flight, and the wheels take over only once the rates are small. Every rate of the stack is below 0.05 deg/s 9.3 s after capture, on 0.076 kg of propellant (B6: within 600 s, 1 kg).
+
+The last panel's curve is the momentum of the stack and its wheels together, which only the thrusters can change. It starts below the plan's figure because the servicer's wheels, which turned it with the client before contact, hold their share the other way; it passes close to zero where the two cancel; and what is left when the wheels take over is what they hold from then on.
+
+When every rate has stayed below 0.05 deg/s for 30 s, 38.5 s after capture, the wheels take the stack over: a braking ramp of 195 s brings it to rest, and a slew of 119 deg turns it to the Earth, which it points at 0.87 h after capture.
+
+### 6. The move to the slot
+
+A lower orbit goes round faster than the ring turns. The first slot burn, against the velocity, lowers the stack's semi-major axis to 42,007.5 km, and the stack runs ahead of the ring, east, at 2.02 deg a day; one revolution of that drift orbit later, at the same place, the second burn, along the velocity, puts it back on the ring. Both burns are made on the stack's +Z pair of translation thrusters.
+
+![The slot move](servicer/figures/slot_orbit.png)
+
+The mean longitude, less the Earth's turn, stays put until the first burn, climbs at a steady rate over the revolution of the drift orbit and levels off at the second burn inside B9's band; beneath, the semi-major axis falls to the drift orbit's at the first burn and returns to the ring's at the second.
+
+![The first slot burn](animations/slot_burn.gif)
+
+The first slot burn as flown: the slew to the burn attitude on the wheels, the hold, the +Z pair's plumes and the couples' pulses holding the axis, the cut-off and the turn back to the Earth.
+
+The two slot burns as flown. The duration and the delta-V planned are the on-board plan's; the delta-V measured is the accelerometer's along the burn's direction; the thrust axis error is the largest angle between the true +Z and that direction from 30 s after the ignition to the cut-off.
+
+| Burn | Ignition [h] | Duration planned [s] | Delta-V planned [m/s] | Delta-V measured [m/s] | +Z pair's propellant [kg] | Couples' propellant [kg] | Thrust axis error [deg] |
+|---|---|---|---|---|---|---|---|
+| 1 | 83.85 | 1,083.1 | 5.734 | 5.734 | 7.62 | 0.423 | 0.050 |
+| 2 | 107.65 | 1,084.3 | 5.753 | 5.753 | 7.62 | 0.424 | 0.050 |
+
+The stack is settled within 0.0034 and 0.0029 deg of each burn's attitude over the 5 minutes before its ignition, and its thrust axis within 0.050 and 0.050 deg of the burn's direction (B8: 0.1 deg, 1 deg). 60 s after the second burn the stack has gained 2.0196 deg of mean longitude, on an orbit of semi-major axis 42,164.60 km and eccentricity 2.5e-04 (B9: 2.0 +/- 0.05 deg, 42,164.17 +/- 2 km, 0.001).
+
+### 7. Pointing at the Earth
+
+![The stack pointing at the Earth, with its torques](animations/earth_pointing.gif)
+
+From Earth pointing after the first slot burn to the end of the mission, seen from above the north pole, the stack drawn a million times its size with its +Z axis on the Earth's centre. Beside it the pointing error, and two torques read from the telemetry's momenta, each a mean over the ten minutes between two frames: each wheel's, the change of its momentum, and the environment's, the change of the stack's total angular momentum, which the wheels cannot change, turned into body axes. The environment's torque, the gravity gradient and the Sun's radiation, is a fraction of a millinewton metre and swings with the stack's daily turn; the wheels take it up, their momenta wandering over the day, and the second slot burn's slews stand out against it.
+
+The stack points at the Earth within 0.0027 deg per axis from two hours after capture to the slew to the first slot burn (B7: 0.1 deg) and within 0.0043 deg over the last hour (B10: 0.1 deg); its fullest wheel, from capture to the end, holds 30.7 % of its capacity (B7: 80 %).
 
 ## The servicing mission
 
@@ -14,14 +116,7 @@ The servicer is the transfer's spacecraft, the same bus, tanks, engine, thruster
 
 The servicer's plan adds criteria B1 to B13 to the transfer's A1 to A8, all fixed before any code of the servicer ran; B13 is judged on the campaign, the others on the nominal mission. All 20 criteria judged on it, A1 to B12, are met.
 
-- **The transfer.** The stage's burn leaves the servicer on the orbit aimed at to 4.8e-09 km of semi-major axis (B1: within 2 km); after the transfer the orbit is 0.51 km from the geostationary radius with an eccentricity of 2.9e-05 and an inclination of 0.0070 deg (A6: within 50 km, 0.005, 0.15 deg).
-- **The rendezvous.** From 302 km behind the client, three legs of two-impulse transfers on the translation thrusters, each arrival at its hold point within H1: 51.73 m, 3.82 mm/s; H2: 7.68 m, 2.21 mm/s; H3: 0.26 m, 1.14 mm/s (B2: H1: 1 km, 0.1 m/s; H2: 100 m, 0.02 m/s; H3: 5 m, 0.01 m/s).
-- **The hold and the station.** Over a whole turn of the client on station, 30 m from it on its docking axis, the servicer's docking point stays within 0.053 m of its station, its axes within 0.089 deg of the client's, and its wheels within 22.4 % of capacity (B4: 0.10 m, 0.5 deg, 80 %).
-- **Contact.** 784 s after the final approach starts, the docking points meet 0.0060 m apart across the axis, closing at 0.0200 m/s, the axes 0.085 deg apart and turning 0.0029 deg/s relative to each other (B5: 0.05 m, 0.01 to 0.04 m/s, 1 deg, 0.05 deg/s).
-- **The detumble and Earth pointing.** The attitude couples bring every rate of the stack below 0.05 deg/s 9.3 s after capture, on 0.076 kg of propellant (B6: within 600 s, 1 kg); on its wheels the stack then points at the Earth within 0.0027 deg per axis, its fullest wheel at 30.7 % of capacity (B7: 0.1 deg, 80 %).
-- **The slot move.** Two burns of the +Z translation pair, the stack's thrust axis within 0.050 and 0.050 deg of the burn's direction (B8: 1 deg); 60 s after the second the stack has gained 2.0196 deg of mean longitude, on an orbit of semi-major axis 42,164.60 km and eccentricity 2.5e-04 (B9: 2.0 +/- 0.05 deg, 42,164.17 +/- 2 km, 0.001).
-- **The propellant.** 1,408.5 kg for the transfer (A7: at most 1,440 kg) and 26.07 kg from T0 + 48 h to the end, the rendezvous, the docking and the slot move (B11: at most 45 kg).
-- **Under dispersion.** 92 of 100 dispersed missions meet every criterion A1 to A7 and B1 to B11; cases missing a criterion: B3 in 6, B4 in 2, so B13 is missed. The worst values: B3's pose part 110.2 % of its limit (case 99), B4's station error 0.1011 m against 0.1 m (case 16).
+**Under dispersion.** 92 of 100 dispersed missions meet every criterion A1 to A7 and B1 to B11; cases missing a criterion: B3 in 6, B4 in 2, so B13 is missed. The worst values: B3's pose part 110.2 % of its limit (case 99), B4's station error 0.1011 m against 0.1 m (case 16).
 
 Each criterion as the mission's report judges it:
 
@@ -47,23 +142,6 @@ Each criterion as the mission's report judges it:
 | B10 | the stack's Earth pointing per axis over the last hour | 0.0043 deg | 0.1 deg | met |
 | B11 | propellant from T0 + 48 h to the end | 26.07 kg | 45 kg | met |
 | B12 | numerical health: the client's quaternion norm error; linear and angular momentum through the join | 4.4e-16; 8.0e-17 and 2.2e-16 | 1e-9; 1e-9 | met |
-
-### The docking and the stack
-
-![The final approach and contact](animations/docking.gif)
-
-The final approach as flown, drawn from the true states a telemetry line a frame: from the station 30 m out to contact 784 s later and the first half-minute of the stack, the camera fixed in inertial space at the client. The client turns with its true attitude, the servicer turns with it on its docking axis and closes along it, and each thruster that fired since the frame before shows as a plume.
-
-![The stack: detumble, the turn to the Earth and the first slot burn](animations/stack.gif)
-
-The stack from capture: the attitude couples stop its rotation, the wheels take over 38.5 s after capture and turn it 119 deg to the Earth; then the first slot burn, with the slew to the burn attitude, the +Z pair's plumes and the couples' pulses, the cut-off and the turn back to the Earth. The panels' time axis runs at the animation's pace, slower where the stack does more.
-
-The two slot burns as flown. The duration and the delta-V planned are the on-board plan's; the delta-V measured is the accelerometer's along the burn's direction; the thrust axis error is the largest angle between the true +Z and that direction from 30 s after the ignition to the cut-off.
-
-| Burn | Ignition [h] | Duration planned [s] | Delta-V planned [m/s] | Delta-V measured [m/s] | +Z pair's propellant [kg] | Couples' propellant [kg] | Thrust axis error [deg] |
-|---|---|---|---|---|---|---|---|
-| 1 | 83.85 | 1,083.1 | 5.734 | 5.734 | 7.62 | 0.423 | 0.050 |
-| 2 | 107.65 | 1,084.3 | 5.753 | 5.753 | 7.62 | 0.424 | 0.050 |
 
 ### Sizing the wheels for the docked stack
 
@@ -207,7 +285,7 @@ What the campaign shows of the docking and the slot: B5, the docking within the 
 - [The control loops](control_loops.md): the Simulink models, their margins and the comparisons with the C++.
 - [Code excerpts](code_excerpts.md): short passages that show how the code is written.
 
-## The transfer
+## The transfer on its own
 
 The transfer flown on its own, by the spacecraft the servicer is built on: wings stowed, the smaller wheels, no docking system, from its own scenario. The servicing mission above flies this transfer over its first two days with the servicer's mass and wheels, so its numbers for it differ a little from those below.
 
@@ -216,10 +294,6 @@ In the nominal mission the spacecraft ends 0.51 km from the geostationary radius
 Every one of the 100 dispersed missions of the Monte Carlo campaign meets every acceptance criterion.
 
 [The result in brief](#the-transfers-result-in-brief) · [The mission](#the-mission) · [How it is put together](#how-it-is-put-together) · [What is hard](#what-is-hard-about-the-transfer-and-what-is-done) · [How the results are checked](#how-the-results-of-the-transfer-are-checked) · [Monte Carlo](#the-monte-carlo-campaign) · [Simulink](#the-control-loops-in-simulink) · [Limits](#what-it-does-not-do) · [Read more](#read-more)
-
-![Separation: the tumble stopped on thrusters](animations/separation.gif)
-
-The first minutes after separation, drawn from the simulator's true attitude: the thrusters stop the tumble, and the spacecraft turns slowly about its Y axis until the star tracker locks.
 
 ### The transfer's result in brief
 
@@ -248,10 +322,6 @@ The burns as flown. Ignition and duration are the truth's; the delta-V measured 
 | 4 | apogee | 45.34 | 32.2 min | 450.55 | 450.55 | 278.6 | 42,163.7 | 2.8e-05 | 0.0070 |
 
 The four burns use 1,408.38 kg of propellant and the thrusters 0.05 kg outside them, 1,408.43 kg in all.
-
-![The first apogee burn](animations/burn.gif)
-
-The first apogee burn: the slew to the burn attitude, then the first minute after ignition, when the engine's misalignment torque first acts and the thrusters take the attitude back.
 
 A burn at a point of the orbit changes the orbit everywhere except at that point's radius, so three burns at the apogee cannot correct an apogee the launcher left too low or too high. The perigee trim, a burn of 8.9 s at the perigee between the first two apogee burns, moves that apogee: without it the on-board plan predicts a radius 82.5 km short of the geostationary radius at the centre of the next apogee burn, with it 0.085 m from it.
 
