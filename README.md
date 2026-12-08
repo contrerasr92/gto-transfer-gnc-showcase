@@ -2,9 +2,9 @@
 
 A simulation, in six degrees of freedom with the attitude as a quaternion and its flight software in the loop, of a servicing mission. A servicer leaves a circular parking orbit 253 km up, flies the transfer to the geostationary ring, meets a client satellite that turns at 0.2 deg/s, docks to it, stops the stack's rotation, moves the stack 2.02 deg east along the ring and points it at the Earth; the nominal mission meets 20 of the 20 criteria it is judged on.
 Of the 100 dispersed servicing missions of its Monte Carlo campaign, 92 meet every criterion and 8 miss at least one (B3 in 6, B4 in 2), so the campaign's criterion, B13, is missed; all 100 dock within the contact conditions and reach the slot.
-The transfer has a campaign of its own, which judges criterion A9: 100 of 100 dispersed missions meet every criterion A1 to A7, so A9 is met.
+The transfer flown on its own, by the bus the servicer is built on, has [a page of its own](transfer.md) and its own campaign, which judges criterion A9: 100 of 100 dispersed missions meet every criterion A1 to A7, so A9 is met.
 
-[The mission in order](#the-mission-in-order): [1. parking orbit](#1-from-the-parking-orbit-to-the-transfer-orbit) · [2. transfer](#2-the-transfer-to-the-geostationary-ring) · [3. rendezvous](#3-the-rendezvous) · [4. station and docking](#4-the-station-and-the-docking) · [5. stopping the turn](#5-stopping-the-turn) · [6. slot](#6-the-move-to-the-slot) · [7. Earth pointing](#7-pointing-at-the-earth) · [The servicing mission](#the-servicing-mission): [the result in brief](#the-result-in-brief) · [sizing the wheels](#sizing-the-wheels-for-the-docked-stack) · [what is hard](#what-is-hard-about-it-and-what-is-done) · [how it is checked](#how-the-results-are-checked) · [the campaign](#the-campaign) · [read more](#read-more-about-the-servicing-mission) · [The transfer on its own](#the-transfer-on-its-own)
+[The mission in order](#the-mission-in-order): [1. parking orbit](#1-from-the-parking-orbit-to-the-transfer-orbit) · [2. transfer](#2-the-transfer-to-the-geostationary-ring) · [3. rendezvous](#3-the-rendezvous) · [4. station and docking](#4-the-station-and-the-docking) · [5. stopping the turn](#5-stopping-the-turn) · [6. slot](#6-the-move-to-the-slot) · [7. Earth pointing](#7-pointing-at-the-earth) · [The control loops](#the-control-loops) · [The equations](#the-equations) · [The servicing mission](#the-servicing-mission): [the result in brief](#the-result-in-brief) · [sizing the wheels](#sizing-the-wheels-for-the-docked-stack) · [what is hard](#what-is-hard-about-it-and-what-is-done) · [how it is checked](#how-the-results-are-checked) · [the campaign](#the-campaign) · [How it is put together](#how-it-is-put-together) · [Limits](#what-it-does-not-do) · [Read more](#read-more)
 
 ## The mission in order
 
@@ -14,7 +14,7 @@ One flight, the nominal mission, told in the order it happens; every number in t
 
 ![From the parking orbit to the geostationary ring](animations/leo_to_geo.gif)
 
-The servicer's path from the parking orbit to the geostationary ring, drawn from the telemetry a line a frame and seen from above the north pole, with the stage's burn in aqua, the servicer's own burns in orange and an inset on the Earth, round which the parking orbit and the stage's burn lie. It runs through this phase and the next, to the arrival on the ring.
+The servicer's path from the parking orbit to the geostationary ring and once round it, drawn from the telemetry a line a frame and seen from above the north pole: the stage's burn in aqua, the servicer's own burns in orange. Beside it each burn's delta-V fills as the burn is flown, with its duration and its propellant once it is over; beneath, the perigee, the apogee and the inclination. It runs through this phase and the next and ends with one revolution on the ring, the meridian that lay under the servicer at its arrival turning with it.
 
 The servicer starts attached to the launcher's upper stage, on a circular parking orbit 253 km up at an inclination of 28.5 deg. The stage makes one burn, at the parking orbit's descending node: 172.7 s and 2,451 m/s, which raise the apogee to the geostationary altitude and turn the plane through 1.5 deg to the transfer orbit's 27.0 deg. Separation is T0, from which every time is counted; the orbit there is the one aimed at to 4.8e-09 km of semi-major axis (B1: within 2 km).
 
@@ -39,11 +39,11 @@ The burns as flown. Ignition and duration are the truth's; the delta-V measured 
 
 ![Separation: the tumble stopped on thrusters](animations/separation.gif)
 
-The first minutes after separation, drawn from the transfer flown on its own by the same bus under the same laws: the thrusters stop the tumble, and the spacecraft turns slowly about its Y axis until the star tracker locks.
+The first minutes after separation, drawn from [the transfer flown on its own](transfer.md) by the same bus under the same laws: the thrusters stop the tumble, and the spacecraft turns slowly about its Y axis until the star tracker locks. One small view shows where it is on the transfer orbit, just past the perigee; the other shows the four reaction wheels in their pyramid, which stand idle here, the tumble's angular momentum being more than they hold, and take the attitude over once the star tracker has locked.
 
 ![The first apogee burn](animations/burn.gif)
 
-The first apogee burn of the transfer flown on its own, by the same bus under the same laws: the slew to the burn attitude, then the first minute after ignition, when the engine's misalignment torque first acts and the thrusters take the attitude back.
+The first apogee burn of [the transfer flown on its own](transfer.md), by the same bus under the same laws: the slew to the burn attitude, then the first minute after ignition, when the engine's misalignment torque first acts and the thrusters take the attitude back.
 
 After the last apogee burn the orbit is 0.51 km from the geostationary radius, with an eccentricity of 2.9e-05 and an inclination of 0.0070 deg (A6: within 50 km, 0.005, 0.15 deg); the transfer has used 1,408.5 kg of propellant (A7: at most 1,440 kg). At T0 + 47 h, pointing at the Earth on its wheels, the servicer deploys its two solar wings.
 
@@ -71,7 +71,7 @@ The final approach as flown, drawn from the true states a telemetry line a frame
 
 ![Stopping the stack's turn](animations/detumble.gif)
 
-The capture in three acts, drawn from the telemetry: the client's turn as the servicer closes, in time-lapse; the capture line by line, from contact to the wheels' take-over; and the stack at rest, then turned to the Earth more slowly than the client turned. The fading trail of a wing tip, the dots fixed behind the scene and the readout of the rate show how fast it turns, and the panels give the rates, the couples' firing and the stack's angular momentum against one wheel's capacity.
+The capture in three acts, drawn from the telemetry: the client's turn as the servicer closes, in time-lapse; the capture line by line, from contact to the wheels' take-over; and the stack at rest, then turned to the Earth more slowly than the client turned. The dots fixed behind the scene and the readout of the rate show how fast it turns, and the panels give the rates, the couples' firing and the stack's angular momentum against one wheel's capacity.
 
 At capture the stack turns as the client did, and the plan puts its angular momentum at 204 N m s (its section 3.8): more than the four wheels can take up about an arbitrary axis, 133 N m s, and twice one wheel's 100 N m s. So the attitude couples stop the turn, with an impulse of 188 N m s in this flight, and the wheels take over only once the rates are small. Every rate of the stack is below 0.05 deg/s 9.3 s after capture, on 0.076 kg of propellant (B6: within 600 s, 1 kg).
 
@@ -83,9 +83,9 @@ When every rate has stayed below 0.05 deg/s for 30 s, 38.5 s after capture, the 
 
 A lower orbit goes round faster than the ring turns. The first slot burn, against the velocity, lowers the stack's semi-major axis to 42,007.5 km, and the stack runs ahead of the ring, east, at 2.02 deg a day; one revolution of that drift orbit later, at the same place, the second burn, along the velocity, puts it back on the ring. Both burns are made on the stack's +Z pair of translation thrusters.
 
-![The slot move](servicer/figures/slot_orbit.png)
+![The move to the slot, seen from the turning Earth](animations/slot_move.gif)
 
-The mean longitude, less the Earth's turn, stays put until the first burn, climbs at a steady rate over the revolution of the drift orbit and levels off at the second burn inside B9's band; beneath, the semi-major axis falls to the drift orbit's at the first burn and returns to the ring's at the second.
+The move as it looks from the Earth, drawn from the telemetry: the distance east of the old slot along the ring against the height relative to the ring, the height drawn larger than the distance. The first burn makes the stack's place the top of a lower orbit: it falls a little behind at first, slower there than the ring, then drops below the ring and runs east. One revolution later it is back at the ring's height, 2.02 deg east, and the second burn keeps it there, inside B9's band. Beneath, the semi-major axis falls at the first burn and returns at the second.
 
 ![The first slot burn](animations/slot_burn.gif)
 
@@ -107,6 +107,281 @@ The stack is settled within 0.0034 and 0.0029 deg of each burn's attitude over t
 From Earth pointing after the first slot burn to the end of the mission, seen from above the north pole, the stack drawn a million times its size with its +Z axis on the Earth's centre. Beside it the pointing error, and two torques read from the telemetry's momenta, each a mean over the ten minutes between two frames: each wheel's, the change of its momentum, and the environment's, the change of the stack's total angular momentum, which the wheels cannot change, turned into body axes. The environment's torque, the gravity gradient and the Sun's radiation, is a fraction of a millinewton metre and swings with the stack's daily turn; the wheels take it up, their momenta wandering over the day, and the second slot burn's slews stand out against it.
 
 The stack points at the Earth within 0.0027 deg per axis from two hours after capture to the slew to the first slot burn (B7: 0.1 deg) and within 0.0043 deg over the last hour (B10: 0.1 deg); its fullest wheel, from capture to the end, holds 30.7 % of its capacity (B7: 80 %).
+
+## The control loops
+
+The flight software closes three loops, ten times a second: the attitude on the reaction wheels, the attitude on the thrusters, and near the client the position on the translation thrusters. Each is one law, flown with the mass properties of the configuration the servicer is in: wings stowed in the transfer, wings deployed from T0 + 47 h, and the docked stack. [The equations](#the-equations) give the laws; this part shows each loop and what its blocks do, and then the two attitude loops built a second time in Simulink.
+
+### The attitude loop on the wheels
+
+![The attitude loop on the wheels](figures/loop_wheels.png)
+
+It holds the attitude in cruise, flies every slew, carries the servicer round the client on station, and holds the stack from the wheels' take-over to the end.
+
+| Block | What it does |
+|---|---|
+| Attitude guidance | builds the reference attitude from two directions, one body axis laid on the first and another as near the second as that allows (in cruise +Y on the Sun, in Earth pointing +Z on the Earth's centre, on station the client's own axes), and turns from one reference to the next about one fixed axis on a trapezoid of rate; it gives the reference's attitude, rate and acceleration |
+| Attitude error | the rotation from the reference to the estimated attitude as a small rotation vector, taken the short way round, and the rate less the reference's |
+| Wheel law | quaternion feedback: a torque in proportion to the attitude error and to the rate error, through the inertia tensor the flight software holds, with the torque the reference's acceleration asks and the gyroscopic torque of the body and its wheels added; on station an integral term takes out a torque that is steady in body axes |
+| Torque distribution | shares the torque among the four wheels by the pseudo-inverse of their axis matrix, scaled as a whole if a motor would pass its limit, so that the torque keeps its direction; the one combination of wheel momenta that the body does not feel is driven to zero |
+| Wheels and body | the motors turn the wheels and, by reaction, the body; the environment's torques act on the body |
+| Gyro, star tracker, attitude filter | the gyro's angle over each cycle and the star tracker's quaternion feed a multiplicative extended Kalman filter, which gives the attitude and the gyro's bias; with the tracker blinded it runs on the gyro alone |
+| Momentum management | when a wheel passes 60 per cent of its capacity, thruster pulses push against the stored momentum while the wheels hold the attitude, until every wheel is below 10 per cent |
+
+The one law in its four settings:
+
+| Configuration | Natural frequency | Damping ratio | Integral time | Slews |
+|---|---|---|---|---|
+| wings stowed, in the transfer | 0.2 rad/s | 0.8 | none | at most 0.3 deg/s and 0.002 deg/s^2 |
+| wings deployed, in the rendezvous and the hold | 0.05 rad/s | 0.8 | none | at most 0.2 deg/s and 0.0005 deg/s^2 |
+| wings deployed, on station and in the final approach | 0.05 rad/s | 0.8 | 100 s | the client's own turn |
+| the docked stack | 0.02 rad/s | 0.8 | none | at most 0.05 deg/s and 0.0001 deg/s^2 |
+
+The loop slows as the wings deploy and again on the stack, to stay well below the first bending frequency of long wings, which the rigid model does not contain.
+
+### The attitude loop on the thrusters
+
+![The attitude loop on the thrusters](figures/loop_thrusters.png)
+
+It acts wherever a torque is beyond the wheels: stopping the tumble at separation and the stack's turn at capture, holding the thrust axis in a burn, unloading the wheels.
+
+| Block | What it does |
+|---|---|
+| Burn guidance | in a burn the reference is the thrust direction, fixed in inertial space; in the transfer's burns it is steered along the velocity still to be gained, the planned delta-V less what the accelerometer has measured, and the engine is cut off when none is left along the thrust axis |
+| Attitude error | as in the wheel loop; in a detumble the rate alone, about the rate commanded |
+| Thruster law | in a burn proportional, rate and integral terms: the integral holds the steady torque of a thrust line that misses the centre of mass; in the transfer its value at one cut-off is the start of the next burn, and a slot burn starts from zero; in a detumble the rate term alone, with nothing asked while the rate error about an axis is below 0.015 deg/s |
+| Pulse modulators | one for each body axis: each cycle the impulse asked is added to what is still owed, the axis's couple fires for the owed impulse divided by its torque, and while that on-time is below 20 ms nothing fires and the debt is carried, so a small torque arrives as an occasional minimum pulse and none is lost |
+| Thruster couples and body | twelve attitude thrusters of 10 N in six couples, one for each sense about each body axis; the engine's offset torque, or on the stack the +Z pair's, acts on the body |
+| Gyro, star tracker, attitude filter | as in the wheel loop; in a detumble the gyro alone |
+
+| Use | Terms | Natural frequency | Damping ratio | Integral time |
+|---|---|---|---|---|
+| the detumble at separation and the stack's at capture | rate | 0.2 rad/s | 0.8 | none |
+| the transfer's burns, on the engine | proportional, rate, integral | 0.4 rad/s | 0.8 | 10 s |
+| the stack's slot burns, on the +Z pair | proportional, rate, integral | 0.1 rad/s | 0.8 | 20 s |
+
+### The position loop near the client
+
+![The position loop near the client](figures/loop_position.png)
+
+It holds the servicer's place relative to the client from the arrival at the 200 m hold point to contact.
+
+| Block | What it does |
+|---|---|
+| Reference | a position relative to the client, with its velocity and acceleration: the hold point on the client's orbit; the way in to the station's circle, the wait there and the taking up of the client's turn; the station on the client's docking axis, turning with the client as estimated; and in the final approach the same point with the gap closing |
+| Position law | an acceleration in proportion to the position error and to the velocity error, with the thrust acceleration that keeps the servicer on the reference added; from taking up the client's turn an integral term, kept in body axes |
+| Pulse modulators | the acceleration turned to body axes and given by each axis's pair of 10 N thrusters as pulses, on a common period of 2 s, so that thrust falls in few cycles |
+| Translation thrusters and relative motion | the pairs' thrust moves the servicer relative to the client, each on its own orbit |
+| Relative navigation | an extended Kalman filter of the servicer's position and velocity relative to the client: it propagates on the difference of the modelled gravity at the two and on the accelerometer, and takes the ground's relative orbit uplinks, the lidar's range and angles and, inside 250 m, the pose sensor's position of the docking point; the lidar's alignment and the client's centre of mass are carried as consider parameters |
+| The client's rotation filter | the pose sensor's attitude of the client feeds a filter of the client's attitude and rate, which turns the station and gives the attitude loop its reference |
+
+It flies at a natural frequency of 0.03 rad/s and a damping ratio of 0.8, with an integral time of 170 s.
+
+### The loops in Simulink
+
+The two attitude loops are built a second time as Simulink block diagrams, by script, and each is flown from the C++'s true state through a case of the mission: a slew on the wheels and the start of a burn on the thrusters, for the bus in the transfer and for the docked stack. The Simulink models see the true attitude and rate, sampled as the flight software samples them; the C++ flies with its sensors and its filter.
+
+![The wheel loop in Simulink](figures/simulink_wheel_loop.png)
+
+The wheel loop as Simulink draws it; the diagram is wide and reads at full size when the image is opened. [The control loops in depth](control_loops.md) names each block and gives the burn loop's diagram.
+
+![The stack's control loops in Simulink against the C++](servicer/figures/stack_simulink_comparison.png)
+
+On the stack: the slew from Earth pointing to the first slot burn's attitude, 60 min on the wheels, in which the Simulink attitude stays within 0.0023 deg of the C++'s (limit 0.01 deg) and each wheel's momentum within 0.0250 N m s (limit 0.1 N m s); and the first 300 s of the first slot burn on the couples, in which the two angles of +Z to the burn's direction differ by at most 0.0012 deg (limit 0.005 deg).
+
+![The control loops in Simulink against the C++](mission/figures/simulink_comparison.png)
+
+In [the transfer flown on its own](transfer.md), by the bus with its smaller wheels: a 150 deg slew, in which the two attitudes differ by at most 0.0022 deg (limit 0.01 deg), and the first 120 s of the first apogee burn, in which the two thrust axis errors differ by at most 0.0024 deg (limit 0.03 deg).
+
+The stability margins of each loop, taken as a sampled loop on each principal axis with the tanks full and empty, or for the stack at capture and at the end of the mission; each line is the smallest over the axes and the mass cases. The plans ask for at least 6 dB and 30 deg, and for a gain-reduction margin of 6 dB as well where an integral term makes a loop conditionally stable:
+
+| Loop | Case | Gain margin [dB] | Gain-reduction margin [dB] | Phase margin [deg] | Crossover [rad/s] |
+|---|---|---|---|---|---|
+| wheel | full tanks | 35.80 | none | 68.09 | 0.342 |
+| wheel | empty tanks | 35.80 | none | 68.09 | 0.342 |
+| burn | full tanks | 28.37 | -20.23 | 63.78 | 0.780 |
+| burn | empty tanks | 28.36 | -20.23 | 63.78 | 0.779 |
+| wheel | slew case, the Simulink model linearised | 35.81 | none | 68.10 | 0.343 |
+| wheel deployed | full tanks | 47.93 | none | 69.42 | 0.085 |
+| wheel deployed | empty tanks | 47.93 | none | 69.42 | 0.085 |
+| wheel station | full tanks | 47.93 | -18.06 | 67.83 | 0.082 |
+| wheel station | empty tanks | 47.93 | -18.06 | 67.83 | 0.082 |
+| wheel stack | the stack at capture | 55.91 | none | 69.68 | 0.034 |
+| wheel stack | the stack at the end | 55.91 | none | 69.67 | 0.034 |
+| burn stack | the stack at capture | 39.50 | -17.55 | 66.18 | 0.217 |
+| burn stack | the stack at the end | 39.50 | -17.55 | 66.17 | 0.217 |
+
+The models block by block, the stack's cases and what the Simulink models leave out: [the control loops in depth](control_loops.md).
+
+## The equations
+
+The mathematics that the simulation and its flight software carry out, in the notation of the two plans, which name the source of each. A vector's subscript is the frame of its components: i inertial (Earth-centred, the J2000 equator and equinox), b body. Units are SI.
+
+### Attitude
+
+The attitude is a unit quaternion, scalar first, with the Hamilton product. $`q = (q_0, \mathbf q_v)`$ turns the components of a vector from inertial to body axes,
+
+```math
+\mathbf v_b = A(q)\,\mathbf v_i , \qquad A(q) = (q_0^2 - \mathbf q_v\cdot\mathbf q_v)\,E + 2\,\mathbf q_v \mathbf q_v^{\mathsf T} - 2\,q_0\,[\mathbf q_v\times] ,
+```
+
+with $`E`$ the identity, and it follows the body's angular velocity $`\boldsymbol\omega`$, relative to the inertial frame and in body axes, by
+
+```math
+\dot q = \tfrac12\; q \otimes (0, \boldsymbol\omega) .
+```
+
+The error of an attitude against its reference is itself a rotation; for a small one it is a rotation vector, taken the short way round:
+
+```math
+\delta q = q_{\mathrm{ref}}^{-1} \otimes q , \qquad \delta\boldsymbol\theta = 2\,\mathrm{sign}(\delta q_0)\,\delta\mathbf q_v .
+```
+
+### Rotation
+
+Euler's equations for a rigid body that carries wheels, with $`I`$ the inertia tensor about the centre of mass and $`\mathbf h`$ the wheels' angular momentum in body axes:
+
+```math
+I\,\dot{\boldsymbol\omega} = -\,\boldsymbol\omega \times (I\boldsymbol\omega + \mathbf h) - \dot{\mathbf h} + \mathbf T_{\mathrm{thrusters}} + \mathbf T_{\mathrm{engine}} + \mathbf T_{\mathrm{gravity\ gradient}} + \mathbf T_{\mathrm{drag}} + \mathbf T_{\mathrm{radiation}} .
+```
+
+The total angular momentum $`I\boldsymbol\omega + \mathbf h`$, turned to inertial axes, changes only by the external torques. The wheels exchange momentum with the body and cannot remove it: that is why thrusters stop a tumble and unload the wheels. The gravity-gradient torque, with $`\hat{\mathbf r}_b`$ the direction from the Earth's centre to the spacecraft in body axes, and the torque of a force $`\mathbf F`$ that acts at a lever $`\mathbf l`$ from the centre of mass (a thruster, the drag, the radiation pressure) are
+
+```math
+\mathbf T_{\mathrm{gravity\ gradient}} = \frac{3\mu}{r^3}\; \hat{\mathbf r}_b \times (I\,\hat{\mathbf r}_b) , \qquad \mathbf T = \mathbf l \times \mathbf F .
+```
+
+The four wheels' spin axes $`\mathbf a_k`$ form a pyramid, each 35.26 deg above the body's X-Y plane, at azimuths of 45, 135, 225 and 315 deg. With the axes as the columns of $`A_w`$ and the wheels' momenta about their axes in $`\mathbf h_w`$,
+
+```math
+\mathbf h = A_w\,\mathbf h_w , \qquad \boldsymbol\tau_w = -A_w^{\mathsf T}\,(A_w A_w^{\mathsf T})^{-1}\,\mathbf T , \qquad A_w\,\mathbf n = 0 \quad\text{for}\quad \mathbf n = \tfrac12\,(1, -1, 1, -1) :
+```
+
+the motor torques $`\boldsymbol\tau_w`$ are the smallest that give the body the torque $`\mathbf T`$, and $`\mathbf n`$ is the one combination of wheel momenta that the body does not feel.
+
+### Translation
+
+Cowell's formulation: the accelerations are summed and integrated as they are,
+
+```math
+\ddot{\mathbf r} = -\frac{\mu}{r^3}\,\mathbf r + \mathbf a_{J_2, J_3, J_4} + \mathbf a_{\mathrm{Sun}} + \mathbf a_{\mathrm{Moon}} + \mathbf a_{\mathrm{drag}} + \mathbf a_{\mathrm{radiation}} + \frac{1}{m}\,A(q)^{\mathsf T} \sum_k \mathbf F_{k,b} , \qquad \dot m = -\sum_k \frac{F_k}{I_{\mathrm{sp},k}\; g_0} ,
+```
+
+each firing thruster's force $`\mathbf F_{k,b}`$ turned from body to inertial axes by the true attitude. Position, velocity, attitude, rate, mass and the wheels' momenta, with the integrals the gyro and the accelerometer sample, go forward together by a fourth-order Runge-Kutta step of one flight software cycle, 0.1 s, split where a valve closes within it.
+
+### The control laws
+
+On the wheels, quaternion feedback with the reference's feed-forward and the gyroscopic term cancelled, for a natural frequency $`\omega_n`$ and a damping ratio $`\zeta`$:
+
+```math
+\mathbf T = -I\,(\omega_n^2\,\delta\boldsymbol\theta + 2\zeta\omega_n\,\delta\boldsymbol\omega) + I\,\dot{\boldsymbol\omega}_{\mathrm{ref}} + \boldsymbol\omega \times (I\boldsymbol\omega + \mathbf h) , \qquad \delta\boldsymbol\omega = \boldsymbol\omega - \boldsymbol\omega_{\mathrm{ref}} .
+```
+
+In Euler's equations, with the tensor the flight software holds equal to the true one, this leaves a small error the equation of a damped oscillator on every axis, $`\delta\ddot\theta + 2\zeta\omega_n\,\delta\dot\theta + \omega_n^2\,\delta\theta = 0`$, whatever the axis's moment of inertia. On station an integral torque $`\boldsymbol\tau_b`$, kept in body axes, is added over each cycle $`\Delta t`$ and subtracted from the law, each of its components held within 0.15 N m:
+
+```math
+\boldsymbol\tau_b \leftarrow \boldsymbol\tau_b + \frac{\omega_n^2}{T_a}\; I\,\delta\boldsymbol\theta\;\Delta t .
+```
+
+On the thrusters in a burn, proportional, rate and integral terms whose three gains place the loop's roots at the pair of $`\omega_n`$ and $`\zeta`$ and at $`-1/T_i`$:
+
+```math
+\mathbf T = -I\,\Big(k_p\,\delta\boldsymbol\theta + k_d\,\delta\boldsymbol\omega + k_i \int \delta\boldsymbol\theta\,dt\Big) , \qquad k_p = \omega_n^2 + \frac{2\zeta\omega_n}{T_i} , \quad k_d = 2\zeta\omega_n + \frac{1}{T_i} , \quad k_i = \frac{\omega_n^2}{T_i} .
+```
+
+A couple gives a fixed torque $`T_c`$ while it fires, so each axis's torque goes through a pulse modulator that keeps the impulse $`J`$ still owed:
+
+```math
+J \leftarrow J + T\,\Delta t , \qquad t_{\mathrm{on}} = \min\!\Big(\frac{|J|}{T_c},\ \Delta t\Big) , \qquad J \leftarrow J - \mathrm{sign}(J)\,T_c\,t_{\mathrm{on}} ,
+```
+
+with nothing fired, and the debt kept, while $`t_{\mathrm{on}}`$ is below the valve's 20 ms; the debt carried to the next cycle is held within $`T_c\,\Delta t`$, so a torque beyond the couple's is not stored up. Near the client the position follows the same pattern, an acceleration through the pairs' pulse modulators:
+
+```math
+\mathbf a = -\omega_n^2\,(\mathbf r - \mathbf r_{\mathrm{ref}}) - 2\zeta\omega_n\,(\mathbf v - \mathbf v_{\mathrm{ref}}) - \mathbf i + \mathbf a_{\mathrm{ref}} , \qquad \mathbf i_b \leftarrow \mathbf i_b + \frac{\omega_n^2}{T_i}\,(\mathbf r - \mathbf r_{\mathrm{ref}})_b\,\Delta t ,
+```
+
+with $`\mathbf a_{\mathrm{ref}}`$ the thrust acceleration that keeps the servicer on the reference and $`\mathbf i`$ the integral $`\mathbf i_b`$ turned to inertial axes, each of its components held within 0.0002 m/s^2.
+
+### The attitude filter
+
+A multiplicative extended Kalman filter. The estimate is a quaternion $`\hat q`$ and a gyro bias $`\hat{\mathbf b}`$; the filter's state is the error of that estimate, a small rotation $`\delta\boldsymbol\theta`$ from the estimated to the true body frame and the bias error $`\delta\mathbf b`$. The gyro carries the estimate forward, $`\hat{\boldsymbol\omega} = \boldsymbol\omega_{\mathrm{gyro}} - \hat{\mathbf b}`$, and the error follows
+
+```math
+\frac{d}{dt}\begin{bmatrix}\delta\boldsymbol\theta\\ \delta\mathbf b\end{bmatrix} = \begin{bmatrix} -[\hat{\boldsymbol\omega}\times] & -E\\ 0 & 0\end{bmatrix} \begin{bmatrix}\delta\boldsymbol\theta\\ \delta\mathbf b\end{bmatrix} + \begin{bmatrix} -\boldsymbol\eta_v\\ \boldsymbol\eta_u \end{bmatrix} ,
+```
+
+with $`\boldsymbol\eta_v`$ the gyro's rate noise and $`\boldsymbol\eta_u`$ the noise that drives its bias. A star tracker sample $`q_{\mathrm{st}}`$ gives the residual $`\mathbf y`$, the rotation vector of $`\hat q^{-1} \otimes q_{\mathrm{st}}`$, which measures $`\delta\boldsymbol\theta`$ itself, $`H = [E\ \ 0]`$:
+
+```math
+K = P H^{\mathsf T}\,(H P H^{\mathsf T} + R)^{-1} , \qquad \begin{bmatrix}\delta\boldsymbol\theta\\ \delta\mathbf b\end{bmatrix} = K\,\mathbf y , \qquad P \leftarrow (E - K H)\,P\,(E - K H)^{\mathsf T} + K R K^{\mathsf T} .
+```
+
+The rotation is then folded into the quaternion, $`\hat q \leftarrow \hat q \otimes \delta q(\delta\boldsymbol\theta)`$, the bias corrected, and the error set back to zero, so the quaternion keeps its unit norm by construction. The filter of the client's rotation is built the same way, with Euler's equations in the gyro's place.
+
+The relative navigation is an extended Kalman filter of position and velocity that takes its measurements one scalar at a time and carries, without estimating them, the parameters a measurement also depends on: the lidar's alignment, or the client's centre of mass. With $`P`$ the state's covariance, $`B`$ the parameters' and $`C`$ the covariance of the one with the other, a scalar measurement of variance $`r`$ and residual $`y`$, sensitive to the state $`\mathbf x`$ by the row $`\mathbf h_x`$ and to the parameters by $`\mathbf h_b`$, gives
+
+```math
+s = \mathbf h_x P\,\mathbf h_x^{\mathsf T} + 2\,\mathbf h_x C\,\mathbf h_b^{\mathsf T} + \mathbf h_b B\,\mathbf h_b^{\mathsf T} + r , \qquad \mathbf k = \frac{P\,\mathbf h_x^{\mathsf T} + C\,\mathbf h_b^{\mathsf T}}{s} , \qquad \mathbf x \leftarrow \mathbf x + \mathbf k\,y ,
+```
+
+```math
+P \leftarrow P - s\,\mathbf k\,\mathbf k^{\mathsf T} , \qquad C \leftarrow C - \mathbf k\,(\mathbf h_x C + \mathbf h_b B) :
+```
+
+the gain and the covariance count what the parameters leave unknown, and $`B`$ stays as it is.
+
+### The manoeuvres
+
+The speed on an orbit of semi-major axis $`a`$ at the radius $`r`$, and the cost of one impulse that changes both the speed and, by $`\Delta i`$, the plane:
+
+```math
+v^2 = \mu\,\Big(\frac{2}{r} - \frac{1}{a}\Big) , \qquad \Delta v = \sqrt{v_1^2 + v_2^2 - 2\,v_1 v_2 \cos\Delta i} .
+```
+
+At the transfer orbit's apogee, from its speed there to the geostationary speed through 27 deg, that is 1,800.3 m/s; three burns along that one direction at three apogees cost the same. What a burn costs in propellant, and how long an engine of thrust $`F`$ takes to give it:
+
+```math
+\Delta v = I_{\mathrm{sp}}\,g_0 \ln\frac{m_0}{m_1} , \qquad t = \frac{(m_0 - m_1)\,I_{\mathrm{sp}}\,g_0}{F} .
+```
+
+In a burn the thrust axis is steered along the velocity still to be gained, the planned delta-V less the accelerometer's integral, and the engine is cut off when none is left along the thrust axis:
+
+```math
+\mathbf v_g(t) = \Delta\mathbf v_{\mathrm{plan}} - \int_{t_{\mathrm{ignition}}}^{t} \mathbf a_{\mathrm{measured}}\,dt .
+```
+
+A small burn $`\Delta v`$ along the velocity at perigee moves the apogee's radius, and a change $`\Delta a`$ of a ring orbit's semi-major axis, which costs $`\Delta v`$ at each end, makes the spacecraft drift along the ring in each revolution by $`\Delta\lambda`$:
+
+```math
+\Delta r_{\mathrm{apogee}} = \frac{4\,a^2\,v_{\mathrm{perigee}}}{\mu}\,\Delta v , \qquad \Delta\lambda = -3\pi\,\frac{\Delta a}{a} , \qquad \Delta v = \frac{v}{2a}\,\Delta a .
+```
+
+### Relative motion and the docking
+
+Near the client the servicer's motion in the client's orbit frame ($`x`$ along the client's radius, $`y`$ along its motion, $`z`$ along the orbit normal), with $`n`$ the client's mean motion and $`\mathbf a`$ the servicer's thrust acceleration, follows the equations of Clohessy and Wiltshire:
+
+```math
+\ddot x - 2n\,\dot y - 3n^2 x = a_x , \qquad \ddot y + 2n\,\dot x = a_y , \qquad \ddot z + n^2 z = a_z .
+```
+
+Their solution over a time is a transition matrix, from which the first impulse of a leg to a hold point follows; the flight software refines it by Newton's method on its own orbit model of both spacecraft, and the second impulse stops the servicer at the hold point:
+
+```math
+\begin{bmatrix}\mathbf r(t)\\ \mathbf v(t)\end{bmatrix} = \begin{bmatrix}\Phi_{rr} & \Phi_{rv}\\ \Phi_{vr} & \Phi_{vv}\end{bmatrix} \begin{bmatrix}\mathbf r_0\\ \mathbf v_0\end{bmatrix} , \qquad \Delta\mathbf v_1 = \Phi_{rv}^{-1}\,(\mathbf r_{\mathrm{hold}} - \Phi_{rr}\,\mathbf r_0) - \mathbf v_0 .
+```
+
+On station the servicer, of mass $`M`$, goes round the client's angular momentum at the client's rate $`\omega`$ on a circle of radius $`D`$, held on it by its thrusters; it takes up that turn at the wheels' slew acceleration $`\alpha`$, in a time $`t`$ and from a lead angle $`\varphi`$:
+
+```math
+F = M\,\omega^2 D , \qquad t = \frac{\omega}{\alpha} , \qquad \varphi = \frac{\omega^2}{2\alpha} .
+```
+
+At contact the two bodies become one. The join keeps their linear momentum and their angular momentum about the common centre of mass, the wheels keeping theirs. The sum is taken in inertial axes: each body's own angular momentum turned by its own attitude, $`A_s`$ the servicer's attitude matrix and $`A_c`$ the client's, and that of the two centres of mass about the common one, with $`\Delta\mathbf r`$ and $`\Delta\mathbf v`$ the servicer's position and velocity relative to the client. The stack's body axes are the servicer's, and its rate follows in them:
+
+```math
+\mathbf H_i = A_s^{\mathsf T}\,(I_s\,\boldsymbol\omega_s + \mathbf h) + A_c^{\mathsf T}\,I_c\,\boldsymbol\omega_c + \frac{m_s\,m_c}{m_s + m_c}\;\Delta\mathbf r \times \Delta\mathbf v , \qquad \boldsymbol\omega_{\mathrm{stack}} = I_{\mathrm{stack}}^{-1}\,(A_s\,\mathbf H_i - \mathbf h) .
+```
 
 ## The servicing mission
 
@@ -182,16 +457,7 @@ Each result below is computed a second time by code that shares nothing with the
 | The stack's wheel loop | the loop built again in Simulink, flown through the slew to the first slot burn's attitude, 60 min from the C++'s state | 0.01 deg in attitude, 0.1 N m s per wheel; measured 0.0023 deg and 0.0250 N m s |
 | The stack's burn loop | the loop built again in Simulink, flown through the first 300 s of the first slot burn | 0.005 deg between the two angles of +Z to the burn's direction; measured 0.0012 deg |
 
-![The stack's control loops in Simulink against the C++](servicer/figures/stack_simulink_comparison.png)
-
-The smallest margins over the three axes of the servicer's sampled loops (the plan asks for 6 dB and 30 deg, and a gain-reduction margin of 6 dB where an integral term makes a loop conditionally stable):
-
-- Wheel loop with the wings deployed, full and empty tanks: gain margin 47.9 dB, phase margin 69.4 deg at 0.085 rad/s.
-- The same loop on station, with its integral term: gain margin 47.9 dB, gain-reduction margin -18.1 dB, phase margin 67.8 deg at 0.082 rad/s.
-- Wheel loop on the stack, at capture and at the end: gain margin 55.9 dB, phase margin 69.7 deg at 0.034 rad/s.
-- Burn loop on the stack: gain margin 39.5 dB, gain-reduction margin -17.5 dB, phase margin 66.2 deg at 0.217 rad/s.
-
-The models, the margins table and both comparisons: [the control loops](control_loops.md#the-servicers-loops).
+The loops, their margins and the comparisons' figures: [the control loops](#the-loops-in-simulink).
 
 ### The campaign
 
@@ -276,56 +542,7 @@ What the campaign shows of the docking and the slot: B5, the docking within the 
 
 ![The station error against the client's rate](servicer_monte_carlo/figures/station_error.png)
 
-### Read more about the servicing mission
-
-- [The servicing mission's report](servicer/report.md): the verdict, the events, every phase from the injection to the slot move, the figures and the run record.
-- [The servicing campaign's report](servicer_monte_carlo/report.md): the distributions, every miss, what drives what, the dispersions as drawn.
-- [The wheel sizing study](wheel_study/report.md): the bodies, the grid of wheel sizes, the cases and the second checks.
-- [The servicing mission's plan](design/servicer_mission_plan.md): the servicer, the client, the guidance, navigation and control, and the acceptance criteria, fixed before the servicer's code ran.
-- [The control loops](control_loops.md): the Simulink models, their margins and the comparisons with the C++.
-- [Code excerpts](code_excerpts.md): short passages that show how the code is written.
-
-## The transfer on its own
-
-The transfer flown on its own, by the spacecraft the servicer is built on: wings stowed, the smaller wheels, no docking system, from its own scenario. The servicing mission above flies this transfer over its first two days with the servicer's mass and wheels, so its numbers for it differ a little from those below.
-
-A simulation, in six degrees of freedom with the attitude as a quaternion, of a geostationary satellite's transfer from the launcher's orbit to geostationary orbit, with its flight software in the loop.
-In the nominal mission the spacecraft ends 0.51 km from the geostationary radius at an inclination of 0.0070 deg, having used 1,408.4 kg of its 1,800 kg of propellant.
-Every one of the 100 dispersed missions of the Monte Carlo campaign meets every acceptance criterion.
-
-[The result in brief](#the-transfers-result-in-brief) · [The mission](#the-mission) · [How it is put together](#how-it-is-put-together) · [What is hard](#what-is-hard-about-the-transfer-and-what-is-done) · [How the results are checked](#how-the-results-of-the-transfer-are-checked) · [Monte Carlo](#the-monte-carlo-campaign) · [Simulink](#the-control-loops-in-simulink) · [Limits](#what-it-does-not-do) · [Read more](#read-more)
-
-### The transfer's result in brief
-
-The mission plan fixes nine acceptance criteria, A1 to A9, before any code ran: A1 to A8 are judged on the nominal mission, A9 on the Monte Carlo campaign. The nominal mission flies a typical delivery: an apogee 80 km low and an argument of perigee 0.2 deg off the launcher's target, a tip-off of (1.5, -2.0, 1.0) deg/s, and an engine whose line of action is 5 mm off and 0.2 deg tilted. All 8 criteria judged on it, A1 to A8, are met.
-
-- **The tumble is stopped.** Every body rate is below 0.05 deg/s 13 s after the thrusters are enabled, on the gyro alone (A1: within 600 s).
-- **The attitude is known.** Five minutes after the star tracker locks, the filter's attitude error is at most 0.0024 deg per axis, and its gyro bias error at most 0.0262 deg/h after 30 min (A2: 0.02 deg and 0.05 deg/h).
-- **The pointing is held.** In cruise on the wheels the pointing error is at most 0.0055 deg per axis (A3: 0.05 deg). In the burns, on thrusters, the thrust axis stays within 0.243 deg of the commanded axis in the first 30 s and within 0.027 deg after (A5: 2 deg and 0.5 deg).
-- **The orbit is reached.** Three apogee burns and one perigee trim, each planned on board. 60 s after the last cut-off the semi-major axis is 42,163.66 km against 42,164.17 km, the eccentricity 2.8e-05 and the inclination 0.0070 deg (A6: within 50 km, 0.005, 0.15 deg).
-- **The propellant suffices.** 1,408.4 kg used, 9.4 kg of it by the attitude thrusters; 391.6 kg is left for the years on station (A7: at most 1,440 kg used).
-- **The design holds under dispersion.** Over the 100 missions of the campaign the largest semi-major axis error is 10.4 km (A6: 50 km) and the largest propellant use 1,429.5 kg (A7: 1,440 kg).
-
-### The mission
-
-![The transfer, animated](animations/transfer.gif)
-
-The whole mission seen from above the north pole, drawn from the telemetry: the orbit as flown, each burn in orange as it happens, and the perigee, the apogee and the inclination beneath.
-
-The burns as flown. Ignition and duration are the truth's; the delta-V measured is the flight software's integration of its accelerometer; the propellant is the engine's and the thrusters' over the burn; the orbit is taken 60 s after the cut-off.
-
-| Burn | Kind | Ignition [h] | Duration | Delta-V planned [m/s] | Delta-V measured [m/s] | Propellant [kg] | a after [km] | e after | i after [deg] |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | apogee | 15.02 | 77.0 min | 728.20 | 728.21 | 666.6 | 27,752.1 | 0.5164 | 11.825 |
-| 2 | perigee trim | 22.06 | 8.9 s | 1.59 | 1.59 | 1.3 | 27,807.0 | 0.5174 | 11.827 |
-| 3 | apogee | 27.98 | 53.3 min | 627.80 | 627.80 | 461.9 | 33,829.8 | 0.2464 | 3.914 |
-| 4 | apogee | 45.34 | 32.2 min | 450.55 | 450.55 | 278.6 | 42,163.7 | 2.8e-05 | 0.0070 |
-
-The four burns use 1,408.38 kg of propellant and the thrusters 0.05 kg outside them, 1,408.43 kg in all.
-
-A burn at a point of the orbit changes the orbit everywhere except at that point's radius, so three burns at the apogee cannot correct an apogee the launcher left too low or too high. The perigee trim, a burn of 8.9 s at the perigee between the first two apogee burns, moves that apogee: without it the on-board plan predicts a radius 82.5 km short of the geostationary radius at the centre of the next apogee burn, with it 0.085 m from it.
-
-### How it is put together
+## How it is put together
 
 ![One cycle of the closed loop, and the three tools](figures/architecture.png)
 
@@ -343,88 +560,28 @@ Each 0.1 s cycle, the simulated world is carried forward under the actuator comm
 | Python | the transfer design; a second, independent implementation of each core result; the verdict on every criterion from the telemetry; the figures, the reports, the campaign and the animations |
 | Simulink | the two attitude control loops built a second time as block diagrams, by script; their stability margins; a slew and a burn flown again and compared with the C++ |
 
-### What is hard about the transfer, and what is done
+## What it does not do
 
-| Difficulty | What the design does | What it gives |
-|---|---|---|
-| A tumble of 2.7 deg/s carries 105 N m s; each wheel holds 70 N m s | the thrusters remove the tumble on the gyro alone, with a rate law and a 0.015 deg/s dead band, before the wheels take over | rates below 0.05 deg/s 13 s after the thrusters are enabled |
-| One star tracker head, blind within 25 deg of the Earth's limb and 35 deg of the Sun | the filter propagates on the gyro alone through each outage, its covariance growing, and corrects again when the tracker returns | the tracker is out for 1.76 h in all; the estimate's error lies inside the filter's three-sigma band on 99.6 % of the samples |
-| The engine's 5 mm offset and 0.2 deg tilt give up to 4.4 N m, twenty times the 0.23 N m the four wheels give about a body axis; 2.6 N m in the nominal mission, where the two partly cancel | the thrusters hold the attitude in a burn with proportional, rate and integral terms; the integral's torque at cut-off is the starting value at the next ignition | thrust axis error in the first 30 s: 0.243 deg in burn 1, 0.0046 and 0.0105 deg in the second and third apogee burns (burns 3 and 4) |
-| Burns up to 77 min long, over 8 to 13 deg of orbit, designed as impulses | each burn is planned on board from the navigated orbit: Newton's method on its duration and two thrust angles in the on-board model, then steered along the velocity still to be gained and cut off on the measured delta-V | burn 1: 728.20 m/s planned, 728.21 m/s measured |
-| An apogee the apogee burns cannot move: 100 km of apogee error stays as an eccentricity of 0.0024 | a trim at the perigee between the first two apogee burns, sized on board by the secant method | trim of 1.59 m/s; final eccentricity 2.8e-05 |
-| One quaternion convention across C++, Python and Simulink | scalar first, Hamilton product, the attitude turning inertial components into body components: the convention of MATLAB's Aerospace Toolbox | MATLAB's functions match it to 1e-14 on 1,000 random quaternions (the check's limit); the Simulink slew stays within 0.0022 deg of the C++ |
-
-### How the results of the transfer are checked
-
-Each result is computed a second time by code that shares nothing with the first. Every test below runs on each change to the repository: the C++ tests with two compilers and again under the address and undefined-behaviour sanitizers, the Python tests on the oldest and a recent supported Python. A passing test means the agreement is within the limit stated, which was fixed before the code ran. A measured value is added where a results file of this folder holds one.
-
-| Result | Second check | Agreement the test requires |
-|---|---|---|
-| Orbit propagation | the same force model written again in Python, integrated by SciPy's DOP853 | 1 m and 1e-3 m/s over one revolution, each force model in turn; 10 m over 48 h with every force |
-| Six-degree-of-freedom truth | its equations written again in Python, integrated by DOP853 | a torque-free tumble for 1 h: 1e-6 rad and 1e-8 rad/s; every force, torque and actuator for 1,200 s: 0.1 m and 1e-5 rad |
-| Rigid-body rotation | conservation of angular momentum and energy over 1 h of torque-free tumble (A8) | 1e-8 of each; measured 5.1e-13 and 1.3e-14 |
-| Rigid-body rotation | the closed-form motion of an axisymmetric body | 1e-10 rad/s over 1 h |
-| Attitude filter | a second filter in Python, with SciPy's matrix exponential, replaying the same sensor samples | 1e-9 rad in attitude, 1e-12 rad/s in bias, 1e-5 of each standard deviation |
-| Attitude filter | its errors against its own covariance over 50 seeds | mean of e^T P^-1 e within 4.5 to 7.5; each component inside three sigma on at least 98 % of samples; measured in the nominal mission, 99.6 % inside three sigma |
-| Burn plans | a second burn guidance in Python, with SciPy's integrator, event location and root finders | ignition and duration within 0.1 s, direction within 0.002 deg |
-| Transfer design | the closed-form values of the mission plan's table | 0.05 m/s per burn |
-| Time, elements, Sun and Moon | Vallado's worked examples | Kepler's equation 1e-10 deg (example 2-1), sidereal time 2e-7 deg (3-5), Sun 3e-6 AU (5-1), Moon 0.01 km (5-3) |
-| Wheel control loop | the loop built again in Simulink, flown through a 150 deg slew from the C++'s state | 0.01 deg in attitude, 0.1 N m s per wheel; measured 0.0022 deg and 0.0070 N m s |
-| Burn control loop | the loop built again in Simulink, flown through the first 120 s of burn 1 | 0.03 deg in thrust axis error; measured 0.0024 deg |
-| The verdict on each criterion | recomputed in Python from the true columns of the telemetry, with its own quaternion arithmetic, Sun model and orbital elements | the final orbit's semi-major axis, eccentricity and inclination within 1 m, 1e-7 and 1e-5 deg of the simulator's own |
-
-### The Monte Carlo campaign
-
-100 missions, each with its own draw of the plan's dispersions: injection, tip-off and attitude at separation, engine thrust, specific impulse, tilt and line of action, each thruster's thrust, mass properties and every sensor's errors. 100 of 100 dispersed missions meet every criterion A1 to A7, so A9 is met. With no miss in 100 cases, the rate of missions that miss a criterion can still be up to 3.0 % at 95 % confidence.
-
-|  | Quantity | Limit | Smallest | Median | 95th percentile | Largest | Cases outside |
-|---|---|---|---|---|---|---|---|
-| A1 | time to every body rate below 0.05 deg/s [s] | at most 600 s | 7.00 | 11.0 | 13.0 | 13.0 | 0 |
-| A2 | attitude knowledge error, largest component [deg] | below 0.02 deg | 0.00226 | 0.00261 | 0.00299 | 0.00323 | 0 |
-| A2 | gyro bias error, largest component [deg/h] | below 0.05 deg/h | 0.0228 | 0.0275 | 0.0393 | 0.0460 | 0 |
-| A3 | cruise pointing error, largest component [deg] | below 0.05 deg | 0.00268 | 0.00497 | 0.00785 | 0.0117 | 0 |
-| A3 | body +Y to the Sun in cruise [deg] | below 0.075 deg | 0.00313 | 0.00465 | 0.00744 | 0.0105 | 0 |
-| A4 | burn attitude error before ignition, largest component [deg] | below 0.1 deg | 0.00338 | 0.00430 | 0.00499 | 0.00534 | 0 |
-| A4 | largest wheel momentum [% of capacity] | at most 80 % of capacity | 9.52 | 11.3 | 12.5 | 13.7 | 0 |
-| A5 | thrust axis error, first 30 s of a burn [deg] | below 2 deg | 0.0130 | 0.232 | 0.524 | 0.686 | 0 |
-| A5 | thrust axis error, 30 s to cut-off [deg] | below 0.5 deg | 0.00629 | 0.0269 | 0.0609 | 0.0778 | 0 |
-| A6 | semi-major axis from 42,164.17 km, absolute [km] | at most 50 km | 0.0454 | 2.06 | 6.44 | 10.4 | 0 |
-| A6 | eccentricity | at most 0.005 | 2.19e-05 | 1.14e-04 | 2.42e-04 | 3.19e-04 | 0 |
-| A6 | inclination [deg] | at most 0.15 deg | 0.00133 | 0.00587 | 0.00847 | 0.0103 | 0 |
-| A7 | propellant used, engine and thrusters [kg] | at most 1,440 kg | 1,396.3 | 1,409.3 | 1,420.3 | 1,429.5 | 0 |
-
-![The final orbits of the campaign](monte_carlo/figures/final_orbit.png)
-
-### The control loops in Simulink
-
-![The control loops in Simulink against the C++](mission/figures/simulink_comparison.png)
-
-A 150 deg slew on the wheels and the first 120 s of burn 1 on thrusters, each flown by the Simulink model and by the C++: the two attitudes differ by at most 0.0022 deg in the slew, and the two thrust axis errors by at most 0.0024 deg in the burn.
-
-The smallest margins over the three axes, with full and with empty tanks (the plan asks for 6 dB and 30 deg):
-
-- Wheel loop: gain margin 35.8 dB, phase margin 68.1 deg at 0.342 rad/s.
-- Burn loop: gain margin 28.4 dB, gain-reduction margin -20.2 dB (its integral term makes it conditionally stable), phase margin 63.8 deg at 0.779 rad/s.
-
-The two models, the margins table and the comparison with the C++: [the control loops](control_loops.md).
-
-### What it does not do
-
-- **Gravity has zonal terms only, J2 to J4.** The tesseral terms act over weeks; station acquisition and station keeping, which they drive, are outside the mission.
+- **Gravity has zonal terms only, J2 to J4.** The tesseral terms act over weeks; station keeping, which they drive, is outside the mission.
 - **The Earth turns by sidereal time only, and the Sun and Moon come from low-precision series** (about 0.01 and 0.3 deg). The burns are planned from the navigated orbit, which absorbs both; a propagation over months would need better models.
-- **The propellant is rigid.** Slosh is a real driver of thruster activity in a burn; with it, the burn hold would use more thruster propellant and its gains would need a slosh margin.
-- **The solar wings stay stowed.** There are no flexible modes, so nothing limits the loops' bandwidth from that side.
-- **Thruster pulses are rectangular and the couples are ideal.** Real valves have rise and tail-off times, and a couple's two thrusts differ, which pushes the orbit.
-- **One star tracker head.** A real spacecraft carries two or three so that one is always clear of the Sun and the Earth; here the filter runs on the gyro alone through each outage.
-- **The orbit knowledge is a model of the ground's answer**, the true orbit plus an error, not an orbit determination from tracking.
-- **No failure detection, no safe mode, no flight software timing, memory or redundancy management.**
-- **The trim sets the apogee's radius once.** What the Sun and the Moon do to it over the following day stays in the final orbit as an eccentricity of the order of 1e-4.
+- **Every body is rigid, and the propellant with it.** Slosh is a real driver of thruster activity in a burn, and wings 25 and 31 m across have bending modes; the loops are slowed on the deployed wings and on the stack to stay below those modes, which is an assumption of the design, not a result.
+- **The launcher's stage flies a burn planned beforehand** on the simulation's own force model. A real stage steers in closed loop; its errors are represented by the error of its aim. The phasing of the transfer with the client's longitude is not flown.
+- **Thruster pulses are rectangular, the couples are ideal, and there is no plume.** Real valves have rise and tail-off times, a couple's two thrusts differ, which pushes the orbit, and the translation thrusters that brake the approach fire toward the client.
+- **The join is instantaneous.** A real mechanism captures, pulls in and latches over minutes, and its loads set the contact conditions; here the conditions are assumed.
+- **The lidar and the pose sensor are models of their outputs**, and the pose sensor works from any side and in any light. The orbit uplinks are models of the ground's answer, the true orbit plus an error, not an orbit determination from tracking.
+- **The accelerometer's bias is constant in a flight**, so the average the flight software takes in coast leaves only the instrument's noise; a real bias wanders with temperature.
+- **The flight software knows the client's nominal mass properties** and does not estimate the true ones after docking.
+- **The wings deploy in one step and do not turn to follow the Sun.**
+- **The approach is not designed to be passively safe, and no failure is simulated**: no failure detection, no safe mode, no flight software timing, memory or redundancy management.
 
-### Read more
+## Read more
 
-- [The nominal mission's report](mission/report.md): the verdict, the events, the burns, nine figures and the run record.
-- [The Monte Carlo campaign's report](monte_carlo/report.md): the distributions, every miss, what drives what, the dispersions as drawn.
-- [The control loops](control_loops.md): the two Simulink models, their margins and the comparison with the C++.
+- [The servicing mission's report](servicer/report.md): the verdict, the events, every phase from the injection to the slot move, the figures and the run record.
+- [The servicing campaign's report](servicer_monte_carlo/report.md): the distributions, every miss, what drives what, the dispersions as drawn.
+- [The wheel sizing study](wheel_study/report.md): the bodies, the grid of wheel sizes, the cases and the second checks.
+- [The servicing mission's plan](design/servicer_mission_plan.md): the servicer, the client, the guidance, navigation and control, and the acceptance criteria, fixed before the servicer's code ran.
+- [The control loops in depth](control_loops.md): the Simulink models block by block, their margins and the comparisons with the C++.
+- [The transfer on its own](transfer.md): the transfer flown by the bus alone, with its verdict, its burns, its checks and its Monte Carlo campaign.
 - [The mission plan](design/mission_plan.md): the design baseline and the acceptance criteria, fixed before any code ran.
 - [Code excerpts](code_excerpts.md): short passages that show how the code is written.
 - [Notice](NOTICE.md): what this folder is, its rights and its references.
