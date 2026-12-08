@@ -1,6 +1,6 @@
 # Code excerpts
 
-Six short passages of the C++, chosen to show how the code is written: each function states the physics or mathematics it carries out, the equation in plain text, its source, and the unit and frame of every quantity. Each passage is copied from the source exactly; a line `[...]` marks lines left out. The source code itself is not part of this folder.
+Nine short passages of the C++, chosen to show how the code is written: each function states the physics or mathematics it carries out, the equation in plain text, its source, and the unit and frame of every quantity. Each passage is copied from the source exactly; a line `[...]` marks lines left out. The source code itself is not part of this folder.
 
 ## 1. The quaternion convention, stated once
 
@@ -77,7 +77,7 @@ Matrix6 error_transition(const Vec3& w_b, double dt) {
 
 ## 3. The pulse modulator
 
-A thruster couple gives a fixed torque, and a valve cannot open for less than its minimum on-time. The modulator keeps the impulse still owed and pays it in pulses, so a small torque arrives as an occasional minimum pulse and none of it is lost; the limit on the debt stops a long saturation from firing for many cycles afterwards. The header states the algorithm; the step function carries it out.
+A thruster couple gives a fixed torque, and a valve cannot open for less than its minimum on-time. The modulator keeps the impulse still owed and pays it in pulses, so a small torque arrives as an occasional minimum pulse and none of it is lost; the limit on the debt stops a long saturation from firing for many cycles afterwards. The header states the algorithm; the step function carries it out. For the attitude couples every cycle begins a period; the translation pairs, from the start of the transfer to the station, say which cycles do, so that a pulse shorter than a cycle starts only at the start of their common period.
 
 ```cpp
 // The pulse modulator: a torque asked about one body axis, delivered by that axis's thruster
@@ -100,13 +100,14 @@ A thruster couple gives a fixed torque, and a valve cannot open for less than it
 // Test C2 checks each of these.
 ```
 ```cpp
-double PulseModulator::step(double torque) {
+double PulseModulator::step(double torque, bool period_start) {
     owed_ += torque * cycle_;
     const double sign = (owed_ < 0.0) ? -1.0 : 1.0;
     const double couple = (owed_ < 0.0) ? torque_minus_ : torque_plus_;
 
     double on = std::fabs(owed_) / couple;
     if (on > cycle_) on = cycle_;
+    if (on < cycle_ && !period_start) on = 0.0;
     if (on < min_on_time_) on = 0.0;
     owed_ -= sign * on * couple;
 
@@ -210,4 +211,110 @@ A constant torque from rest about a principal axis has a closed-form answer, but
             const double wz = 21.0 * simpson([&](double u) { return 1.0 / izz(u); }, 0.0, s.t, 200);
             CHECK_NEAR(wz, s.x.w_b.z, 1e-10 * wz);
         }
+```
+
+## 7. The slot burn's plan
+
+The docked stack's two slot burns are planned on board, each from the orbit uplinked with its command: the time of the burn's middle, its sense and the semi-major axis it must leave. The direction is the velocity's at the middle, fixed in inertial space; the duration is the root of the residual below, the relative error of the semi-major axis the on-board model predicts after a burn of that length centred on the middle, found by the secant method from a first guess by vis-viva and the rocket equation.
+
+```cpp
+    // 2. The prediction for a duration T: the burn centred on t_m, then a by vis-viva. A
+    // duration that is not positive, or that would burn more than the mass, is NaN, which ends
+    // the iteration unconverged.
+    const auto residual = [&](double duration) {
+        if (duration == 0.0) return (a_0 - a_t) / a_t;
+        if (!(duration > 0.0) || !(mass - flow * duration > 0.0)) return std::nan("");
+        const OrbitModelState start = orbit_model_coast(x, t_m - 0.5 * duration - t,
+                                                        params.coast_step);
+        const OrbitModelState end =
+            orbit_model_burn(start, duration, d, params.thrust, mass, flow, params.burn_step);
+        return (semi_major_axis(end) - a_t) / a_t;
+    };
+
+    // 3. The first guess, from vis-viva at the middle's radius, and the sense's check.
+    const double dv = kMuEarth * (a_t - a_0) / (2.0 * a_0 * a_0 * norm(x_m.v));
+    plan.sense_ok = dv * sense > 0.0;
+    if (!plan.sense_ok) return plan;
+    double t0 = 0.0, g0 = residual(0.0);
+    double t1 = mass * (1.0 - std::exp(-std::fabs(dv) / c)) / flow;
+    double g1 = residual(t1);
+
+    // 4. The secant method on T, from the pair (0, T_0):
+    //   T_{k+1} = T_k - f_k (T_k - T_{k-1}) / (f_k - f_{k-1})
+    // The semi-major axis is nearly linear in T, so it converges in a few steps.
+    while (std::isfinite(g1) && !(std::fabs(g1) < params.tolerance) &&
+           plan.iterations < params.max_iterations && g1 != g0) {
+        const double t2 = t1 - g1 * (t1 - t0) / (g1 - g0);
+        t0 = t1;
+        g0 = g1;
+        t1 = t2;
+        g1 = residual(t1);
+        ++plan.iterations;
+    }
+```
+
+## 8. The braking ramp's reference
+
+When the attitude couples have taken out the stack's rotation, the wheels take over a stack that still turns, at rates below the detumble's 0.05 deg/s. Their reference starts where the stack is and turning as it turns, so that the take-over has no step in the error, and slows to rest at the stack's slew acceleration limit; the comment in the header derives the angle turned, W^2 / (2 a).
+
+```cpp
+BrakingRamp::BrakingRamp(double t_b, const Quat& q_b, const Vec3& w_b, double accel_max)
+    : t_b_(t_b), q_b_(q_b), w_b_(w_b), accel_(accel_max) {
+    if (!(accel_max > 0.0)) {
+        throw std::invalid_argument("BrakingRamp: the acceleration limit must be > 0");
+    }
+    const double w = norm(w_b);
+    if (w >= kRateFloor) {
+        rate_ = w;
+        axis_ = w_b / w;
+        duration_ = w / accel_max;
+        angle_ = w * w / (2.0 * accel_max);
+        rest_ = multiply(q_b, from_axis_angle(axis_, angle_));
+    } else {
+        rest_ = q_b;
+    }
+}
+
+ReferencePoint BrakingRamp::at(double t) const {
+    ReferencePoint ref;
+    const double tau = t - t_b_;
+    if (rate_ == 0.0 || !(tau < duration_)) {
+        ref.q_i2b = rest_;
+        return ref;
+    }
+    if (!(tau > 0.0)) {
+        ref.q_i2b = q_b_;
+        ref.w_b = axis_ * rate_;
+        ref.dw_b = axis_ * -accel_;
+        return ref;
+    }
+    ref.q_i2b = multiply(q_b_, from_axis_angle(axis_, rate_ * tau - 0.5 * accel_ * tau * tau));
+    ref.w_b = axis_ * (rate_ - accel_ * tau);
+    ref.dw_b = axis_ * -accel_;
+    return ref;
+}
+```
+
+## 9. The relative filter's consider update
+
+The pose sensor sees the client's docking point, not its centre of mass, which the flight software knows to 2 cm per axis. The relative filter carries that centre of mass as three consider parameters: it does not estimate them, but it keeps their cross-covariance C_c with its six states, so that the innovation's variance s and the gain k count what the unknown centre of mass does to each measurement.
+
+```cpp
+// 4b. The pose sensor's position of the client's docking point, if the filter has started: three
+//    scalar measurements, the components x, y, z of p_meas [m, docking frame axes], each
+//    linearised about the state the one before left. With A_s = A(q_i2b), A_c = A(q_i2c), c_c the
+//    client's nominal centre of mass [m, client frame, whose origin is the docking point] and p_d
+//    the servicer's docking point [m, geometry frame], the docking point predicted is (the pose
+//    sensor's own geometry, sensors/pose_sensor.hpp, with the estimates in place of the truth)
+//      p = A_s (-d - A_c^T c_c) - (p_d - c_s)
+//    and, row j of each matrix for scalar j,
+//      h_x = (-A_s, 0)        (3 x 6)
+//      h_c = -A_s A_c^T       (3 x 3): a true centre of mass at c_c + c moves the docking point
+//                             seen by -A_s A_c^T c
+//      r   = sigma_0^2 + (k_p |p_meas|)^2   per axis
+//    Then, as for the lidar with C_c and sigma_c in the place of C and sigma_b,
+//      s = h_x P h_x^T + 2 h_x C_c h_c^T + sigma_c^2 h_c h_c^T + r,   y = z - predicted
+//    a scalar with y^2 / s above the pose gate is refused and counted; otherwise
+//      m = P h_x^T + C_c h_c^T,   k = m / s,   x <- x + k y,
+//      P <- P - k m^T,   C <- C - k h_x C,   C_c <- C_c - k (h_x C_c + sigma_c^2 h_c)
 ```
