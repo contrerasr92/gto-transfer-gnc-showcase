@@ -2,7 +2,7 @@
 
 ## What this folder is
 
-This folder holds the results of a simulation of a servicing mission in geostationary orbit, from a parking orbit through the transfer, the rendezvous and the docking with a client satellite to the move of the docked stack to a new slot, and the reasoning behind its design: the two mission plans, the two nominal missions' reports, the two Monte Carlo campaigns' reports, the wheel sizing study, the control loops page, the figures and the animations, and short excerpts of the code.
+This folder holds the results of a simulation of a servicing mission in geostationary orbit, from a parking orbit through the transfer, the rendezvous and the docking with a client satellite to the relocation of the docked stack to a new longitude, and the reasoning behind its design: the mission architecture and its concept of operations, the guidance, navigation and control, the two mission plans, the two nominal missions' reports, the two Monte Carlo reports, the wheel sizing study, the control loops in Simulink, the figures and the animations, and short excerpts of the code.
 
 It does not hold the source code. File, function and command names in the reports and the plan refer to that source code, which is not part of this folder. Every result on these pages is filled in from the results files of the runs it comes from; the design values are those of the mission plan.
 

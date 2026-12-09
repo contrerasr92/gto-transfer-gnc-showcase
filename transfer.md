@@ -1,4 +1,4 @@
-# The transfer on its own
+# The orbital transfer on its own
 
 The transfer flown on its own, by the spacecraft the servicer is built on: wings stowed, the smaller wheels, no docking system, from its own scenario. The servicing mission ([the front page](README.md)) flies this transfer over its first two days with the servicer's mass and wheels, so its numbers for it differ a little from those here.
 
@@ -6,7 +6,7 @@ A simulation, in six degrees of freedom with the attitude as a quaternion, of a 
 In the nominal mission the spacecraft ends 0.51 km from the geostationary radius at an inclination of 0.0070 deg, having used 1,408.4 kg of its 1,800 kg of propellant.
 Every one of the 100 dispersed missions of the Monte Carlo campaign meets every acceptance criterion.
 
-[The result in brief](#the-result-in-brief) · [The mission](#the-mission) · [How it is put together](README.md#how-it-is-put-together) · [Design drivers](#design-drivers-and-how-they-are-met) · [How the results are checked](#how-the-results-are-checked) · [Monte Carlo](#the-monte-carlo-campaign) · [Simulink](README.md#the-loops-in-simulink) · [Limits](#what-it-does-not-do) · [Read more](#read-more)
+[The result in brief](#the-result-in-brief) · [The mission](#the-mission) · [System architecture](README.md#system-architecture) · [Design drivers](#design-drivers-and-how-they-are-met) · [Verification methodology](#verification-methodology) · [Monte Carlo](#monte-carlo-robustness-assessment) · [Simulink](gnc.md#the-loops-in-simulink) · [Model fidelity](#model-fidelity-and-scope-limitations) · [Read more](#read-more)
 
 ## The result in brief
 
@@ -38,7 +38,7 @@ The four burns use 1,408.38 kg of propellant and the thrusters 0.05 kg outside t
 
 A burn at a point of the orbit changes the orbit everywhere except at that point's radius, so three burns at the apogee cannot correct an apogee the launcher left too low or too high. The perigee trim, a burn of 8.9 s at the perigee between the first two apogee burns, moves that apogee: without it the on-board plan predicts a radius 82.5 km short of the geostationary radius at the centre of the next apogee burn, with it 0.085 m from it.
 
-How the simulation is put together, one cycle of its closed loop and its three tools: [on the front page](README.md#how-it-is-put-together).
+How the simulation is put together, one cycle of its closed loop and its three tools: [on the front page](README.md#system-architecture).
 
 ## Design drivers and how they are met
 
@@ -51,7 +51,7 @@ How the simulation is put together, one cycle of its closed loop and its three t
 | An apogee the apogee burns cannot move: 100 km of apogee error stays as an eccentricity of 0.0024 | a trim at the perigee between the first two apogee burns, sized on board by the secant method | trim of 1.59 m/s; final eccentricity 2.8e-05 |
 | One quaternion convention across C++, Python and Simulink | scalar first, Hamilton product, the attitude turning inertial components into body components: the convention of MATLAB's Aerospace Toolbox | MATLAB's functions match it to 1e-14 on 1,000 random quaternions (the check's limit); the Simulink slew stays within 0.0022 deg of the C++ |
 
-## How the results are checked
+## Verification methodology
 
 Each result is computed a second time by code that shares nothing with the first. Every test below runs on each change to the repository: the C++ tests with two compilers and again under the address and undefined-behaviour sanitizers, the Python tests on the oldest and a recent supported Python. A passing test means the agreement is within the limit stated, which was fixed before the code ran. A measured value is added where a results file of this folder holds one.
 
@@ -70,7 +70,7 @@ Each result is computed a second time by code that shares nothing with the first
 | Burn control loop | the loop built again in Simulink, flown through the first 120 s of burn 1 | 0.03 deg in thrust axis error; measured 0.0024 deg |
 | The verdict on each criterion | recomputed in Python from the true columns of the telemetry, with its own quaternion arithmetic, Sun model and orbital elements | the final orbit's semi-major axis, eccentricity and inclination within 1 m, 1e-7 and 1e-5 deg of the simulator's own |
 
-## The Monte Carlo campaign
+## Monte Carlo robustness assessment
 
 100 missions, each with its own draw of the plan's dispersions: injection, tip-off and attitude at separation, engine thrust, specific impulse, tilt and line of action, each thruster's thrust, mass properties and every sensor's errors. 100 of 100 dispersed missions meet every criterion A1 to A7, so A9 is met. With no miss in 100 cases, the rate of missions that miss a criterion can still be up to 3.0 % at 95 % confidence.
 
@@ -92,7 +92,7 @@ Each result is computed a second time by code that shares nothing with the first
 
 ![The final orbits of the campaign](monte_carlo/figures/final_orbit.png)
 
-## What it does not do
+## Model fidelity and scope limitations
 
 - **Gravity has zonal terms only, J2 to J4.** The tesseral terms act over weeks; station acquisition and station keeping, which they drive, are outside the mission.
 - **The Earth turns by sidereal time only, and the Sun and Moon come from low-precision series** (about 0.01 and 0.3 deg). The burns are planned from the navigated orbit, which absorbs both; a propagation over months would need better models.
@@ -107,7 +107,8 @@ Each result is computed a second time by code that shares nothing with the first
 ## Read more
 
 - [The nominal mission's report](mission/report.md): the verdict, the events, the burns, nine figures and the run record.
-- [The Monte Carlo campaign's report](monte_carlo/report.md): the distributions, every miss, what drives what, the dispersions as drawn.
+- [The Monte Carlo report](monte_carlo/report.md): the distributions, every miss, what drives what, the dispersions as drawn.
 - [The mission plan](design/mission_plan.md): the design baseline and the acceptance criteria, fixed before any code ran.
-- [The control loops in depth](control_loops.md): the two Simulink models, their margins and the comparison with the C++.
-- [The servicing mission](README.md): the mission this transfer opens.
+- [Guidance, navigation and control](gnc.md): the control loops and the equations.
+- [The control loops in Simulink](control_loops.md): the two Simulink models, their margins and the comparison with the C++.
+- [The servicing mission](README.md): the mission this transfer opens, with its architecture, its feasibility assessment and its verification evidence.
