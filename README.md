@@ -4,7 +4,7 @@ A simulation, in six degrees of freedom with the attitude as a quaternion and it
 Of the 100 dispersed servicing missions of its Monte Carlo campaign, 92 meet every criterion and 8 miss at least one (criterion B3 in 6, and B4 in 2), so the campaign's criterion, B13, is missed; all 100 dock within the contact conditions and reach the slot.
 The transfer flown on its own, by the bus the servicer is built on, has [a page of its own](transfer.md) and its own campaign, which judges criterion A9: 100 of 100 dispersed missions meet every criterion A1 to A7, so A9 is met.
 
-The mission in order: [1. parking orbit](#1-from-the-parking-orbit-to-the-transfer-orbit) · [2. transfer](#2-the-transfer-to-geo) · [3. rendezvous](#3-the-rendezvous) · [4. station and docking](#4-the-station-and-the-docking) · [5. stopping the turn](#5-stopping-the-turn) · [6. slot](#6-the-move-to-the-slot) · [7. a day at the slot](#7-a-day-at-the-new-slot) · [The control loops](#the-control-loops) · [The equations](#the-equations) · [The servicing mission](#the-servicing-mission): [the result in brief](#the-result-in-brief) · [sizing the wheels](#sizing-the-wheels-for-the-docked-stack) · [what is hard](#what-is-hard-about-it-and-what-is-done) · [how it is checked](#how-the-results-are-checked) · [the campaign](#the-campaign) · [How it is put together](#how-it-is-put-together) · [Limits](#what-it-does-not-do) · [Read more](#read-more)
+The mission in order: [1. parking orbit](#1-from-the-parking-orbit-to-the-transfer-orbit) · [2. transfer](#2-the-transfer-to-geo) · [3. rendezvous](#3-the-rendezvous) · [4. station and docking](#4-the-station-and-the-docking) · [5. stopping the turn](#5-stopping-the-turn) · [6. slot](#6-the-move-to-the-slot) · [7. a day at the slot](#7-a-day-at-the-new-slot) · [The control loops](#the-control-loops) · [The equations](#the-equations) · [The servicing mission](#the-servicing-mission): [the result in brief](#the-result-in-brief) · [sizing the wheels](#sizing-the-wheels-for-the-docked-stack) · [design drivers](#design-drivers-and-how-they-are-met) · [how it is checked](#how-the-results-are-checked) · [the campaign](#the-campaign) · [How it is put together](#how-it-is-put-together) · [Limits](#what-it-does-not-do) · [Read more](#read-more)
 
 ### 1. From the parking orbit to the transfer orbit
 
@@ -424,9 +424,9 @@ The servicer flies 100 N m s and 0.2 N m per wheel, a size of the study's list. 
 
 In the nominal mission the fullest wheel from capture to the end, slews and slot burns included, holds 34.2 % of its capacity, and on station, carrying the servicer round with the client, 22.4 %. Over the campaign the stack's fullest wheel reaches 60.1 % (case 68) and the station's 43.7 % (case 21), against B7's and B4's 80 %. The study: [the wheel sizing study](wheel_study/report.md).
 
-### What is hard about it, and what is done
+### Design drivers and how they are met
 
-| Difficulty | What the design does | What it gives |
+| Design driver | What the design does | What it gives |
 |---|---|---|
 | A client that turns, and docks only along its own docking axis | the client's attitude, measured by the relative position and attitude sensor, feeds a filter of the client's attitude and rate; the station is the point 30 m out on the client's docking axis, turning with the client as estimated, and the servicer takes up the turn and flies round on it with its +Z along the axis | the client's attitude known within 0.110 deg and its rate within 0.0029 deg/s; the docking point within 0.053 m of its station over a whole turn |
 | The +Z pair that holds the servicer on its circle turns it when its two thrusters differ in thrust | the wheel law has an integral term on station, with an integral time of 100 s, which takes out a torque steady in body axes | without it the plan (section 6.6) expects a steady misalignment of 0.17 deg per sigma of thrust difference at 0.2 deg/s and 0.39 deg at 0.3 deg/s, against B4's 0.5 deg; with it the misalignment on station is 0.089 deg in the nominal mission and at most 0.291 deg over the campaign (case 28) |

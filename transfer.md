@@ -6,7 +6,7 @@ A simulation, in six degrees of freedom with the attitude as a quaternion, of a 
 In the nominal mission the spacecraft ends 0.51 km from the geostationary radius at an inclination of 0.0070 deg, having used 1,408.4 kg of its 1,800 kg of propellant.
 Every one of the 100 dispersed missions of the Monte Carlo campaign meets every acceptance criterion.
 
-[The result in brief](#the-result-in-brief) · [The mission](#the-mission) · [How it is put together](README.md#how-it-is-put-together) · [What is hard](#what-is-hard-and-what-is-done) · [How the results are checked](#how-the-results-are-checked) · [Monte Carlo](#the-monte-carlo-campaign) · [Simulink](README.md#the-loops-in-simulink) · [Limits](#what-it-does-not-do) · [Read more](#read-more)
+[The result in brief](#the-result-in-brief) · [The mission](#the-mission) · [How it is put together](README.md#how-it-is-put-together) · [Design drivers](#design-drivers-and-how-they-are-met) · [How the results are checked](#how-the-results-are-checked) · [Monte Carlo](#the-monte-carlo-campaign) · [Simulink](README.md#the-loops-in-simulink) · [Limits](#what-it-does-not-do) · [Read more](#read-more)
 
 ## The result in brief
 
@@ -40,9 +40,9 @@ A burn at a point of the orbit changes the orbit everywhere except at that point
 
 How the simulation is put together, one cycle of its closed loop and its three tools: [on the front page](README.md#how-it-is-put-together).
 
-## What is hard, and what is done
+## Design drivers and how they are met
 
-| Difficulty | What the design does | What it gives |
+| Design driver | What the design does | What it gives |
 |---|---|---|
 | A tumble of 2.7 deg/s carries 105 N m s; each wheel holds 70 N m s | the thrusters remove the tumble on the gyro alone, with a rate law and a 0.015 deg/s dead band, before the wheels take over | rates below 0.05 deg/s 13 s after the thrusters are enabled |
 | One star tracker head, blind within 25 deg of the Earth's limb and 35 deg of the Sun | the filter propagates on the gyro alone through each outage, its covariance growing, and corrects again when the tracker returns | the tracker is out for 1.76 h in all; the estimate's error lies inside the filter's three-sigma band on 99.6 % of the samples |
