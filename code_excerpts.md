@@ -297,7 +297,7 @@ ReferencePoint BrakingRamp::at(double t) const {
 
 ## 9. The relative filter's consider update
 
-The pose sensor sees the client's docking point, not its centre of mass, which the flight software knows to 2 cm per axis. The relative filter carries that centre of mass as three consider parameters: it does not estimate them, but it keeps their cross-covariance C_c with its six states, so that the innovation's variance s and the gain k count what the unknown centre of mass does to each measurement.
+The relative position and attitude sensor, `pose` in the code, sees the client's docking point, not its centre of mass, which the flight software knows to 2 cm per axis. The relative filter carries that centre of mass as three consider parameters: it does not estimate them, but it keeps their cross-covariance C_c with its six states, so that the innovation's variance s and the gain k count what the unknown centre of mass does to each measurement.
 
 ```cpp
 // 4b. The pose sensor's position of the client's docking point, if the filter has started: three

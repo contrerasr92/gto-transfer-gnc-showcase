@@ -48,7 +48,7 @@ moved two degrees east along the geostationary belt and pointed at the Earth.
 1. An injection from the parking orbit by a stage's finite burn, to the orbit the launcher aims at.
 2. The transfer of the transfer plan flown by the servicer, judged by that plan's criteria.
 3. Relative navigation in three ranges: orbits determined on the ground, a lidar's range and
-   bearing, and a pose sensor's position and attitude of the client.
+   bearing, and a sensor's measurement of the client's relative position and attitude.
 4. A rendezvous by two-impulse transfers between hold points, flown on translation thrusters.
 5. A client's turn estimated and followed in attitude and in position, and a docking within
    stated contact conditions.
@@ -181,7 +181,7 @@ face, goes round once in 30 minutes.
 
 | Step | What happens | Numbers |
 |---|---|---|
-| Inspection hold | at H3, held in closed loop; the pose sensor measures the client's attitude and the flight software estimates its rotation | 1.5 h, three turns of the client |
+| Inspection hold | at H3, held in closed loop; the relative position and attitude sensor measures the client's attitude and the flight software estimates its rotation | 1.5 h, three turns of the client |
 | Transfer to the station | in three parts. To the station's circle: the servicer moves in to the station's distance and round to the nearest point of the circle that the station describes about the client's angular momentum, turning about its line of sight to the attitude it needs there. The wait: at rest there relative to the client's centre of mass, until the docking axis is the lead angle behind. Taking up the turn: the servicer starts round at the wheels' slew acceleration while the docking axis catches it up | 30 min; up to one turn of the client; `w / alpha`, 6.7 min at 0.2 deg/s, from a lead angle of `w^2 / (2 alpha)`, 40 deg. The centres of mass never closer than 30 m |
 | Synchronised station | on the client's docking axis, the two docking planes 30 m apart (centres of mass 34.75 m apart), body axes parallel to the client's, going round with it | one turn, 30 min; 12.1 cm/s; 0.75 N of thrust on average to hold the circle |
 | Final approach | along the docking axis at 0.05 m/s to a gap of 5 m, then at 0.02 m/s | 750 s and the ramps between the speeds |
@@ -255,7 +255,7 @@ Times from T0, the separation. The transfer's events are those of the transfer p
 | 66.5 h | The servicer turns its +Z to the client | target pointing |
 | 67.0 h, 72.24 h, 72.98 h | Leg R2: departure, correction, arrival at H2; the lidar acquires at 5 km, 63 min before the arrival | rendezvous |
 | 73.5 h, 76.12 h, 76.49 h | Leg R3: departure, correction, arrival at H3 | rendezvous |
-| 76.5 h to 78.0 h | Inspection hold at 200 m; the pose sensor acquires at 250 m | position hold |
+| 76.5 h to 78.0 h | Inspection hold at 200 m; the relative position and attitude sensor acquires at 250 m | position hold |
 | 78.0 h | Transfer to the station: to the station's circle | synchronisation |
 | 78.5 h | The wait on the circle, about 18 min in the nominal mission and at most one turn of the client | synchronisation |
 | 78.8 h | The client's turn taken up | synchronisation |
@@ -368,11 +368,12 @@ The gyro, the accelerometer and the orbit uplink of the transfer plan (3.5), and
 | Star tracker, two heads, 2 Hz each | each as the transfer plan's head; each has its own availability | head 1 along (-1, 0, -1)/sqrt(2) as in the transfer plan; head 2 along (0, -0.940, -0.342), its X axis along body +X: 20 deg from the -Y axis, which lies along the orbit normal whenever the servicer points at the Earth or at the client, so that head sees neither the Earth nor, within 46 deg, the Sun |
 | Relative orbit uplink | the ground's orbit determination of both spacecraft, uplinked 30 min before every burn of legs R1 and R2 and at T0 + 48 h: the client's orbit and the servicer's position and velocity relative to it | client's orbit 150 m and 0.02 m/s per axis; relative position 50 m, relative velocity 2 mm/s per axis |
 | Lidar, 1 Hz | range and two angles to the client's centre of mass in the sensor frame; available within 5 km and within 10 deg of the servicer's +Z axis | range 0.05 m and 0.1 % of the range; each angle 0.02 deg; a fixed misalignment of 0.02 deg per axis |
-| Pose sensor, 2 Hz | position of the client's docking point and attitude of the client's body, both relative to the servicer's docking frame; available with the docking planes within 250 m of each other and the client within 15 deg of the servicer's +Z axis | position 0.005 m and 0.2 % of the distance, per axis; attitude 0.2 deg per axis |
+| Relative position and attitude sensor, 2 Hz | position of the client's docking point and attitude of the client's body, both relative to the servicer's docking frame; available with the docking planes within 250 m of each other and the client within 15 deg of the servicer's +Z axis | position 0.005 m and 0.2 % of the distance, per axis; attitude 0.2 deg per axis |
 
-The lidar and the pose sensor are at the centre of the docking plane, (0, 0, 3.40) m, and report
-without delay. The pose sensor is taken to measure the client's attitude from any side: the
-client's shape is known to it.
+The lidar and the relative position and attitude sensor are at the centre of the docking plane, (0,
+0, 3.40) m, and report without delay. The relative position and attitude sensor is taken to measure
+the client's attitude from any side: the client's shape is known to it. The scenario's keys, the
+telemetry's columns and the code call this sensor `pose`.
 
 ### 3.6 The client
 
@@ -423,14 +424,13 @@ off the centre line in x and in y.
 | Momentum of the stack at capture | 204 N m s at 0.2 deg/s about X | capture |
 | Momentum the wheels carry while the servicer follows the client | 42 N m s at 0.2 deg/s about X | synchronisation |
 
-The environment's torque on the stack is the worst case of its two parts together. The
-radiation force on the stack's 136.9 m^2 (section 5.7) is 8.4e-4 N with the Sun at its nearest,
-and it acts 0.64 m from the stack's centre of mass at capture, along the stack: 5.3e-4 N m with
-the Sun square to the stack's long axis. The gravity gradient gives at most 3 mu / (2 r^3) times the
-difference of the largest and the smallest principal moments of inertia, with the long axis
-45 deg from the radius: 2.3e-4 N m at geostationary altitude and 2.4e-4 N m at the lowest point of the drift
-orbit (section 2.6). Over a day of Earth pointing most of it averages out, and 2 N m s is what
-stays.
+The environment's torque on the stack is the worst case of its two parts together. The radiation
+force on the stack's 136.9 m^2 (section 5.7) is 8.4e-4 N with the Sun at its nearest, and it acts
+0.64 m from the stack's centre of mass at capture, along the stack: 5.3e-4 N m with the Sun square
+to the stack's long axis. The gravity gradient gives at most 3 mu / (2 r^3) times the difference of
+the largest and the smallest principal moments of inertia, with the long axis 45 deg from the
+radius: 2.3e-4 N m at geostationary altitude and 2.4e-4 N m at the lowest point of the drift orbit
+(section 2.6). Over a day of Earth pointing most of it averages out, and 2 N m s is what stays.
 
 ---
 
@@ -487,10 +487,10 @@ torque and the solar radiation torque of its 89.3 m^2 acting at their area-weigh
 
 ### 5.5 Relative sensors
 
-The relative orbit uplink is the true client orbit and the true relative state at the uplink
-time, each plus an error drawn for that uplink. The lidar and the pose sensor measure the true
-relative geometry at the sample time, turned into the sensor frame by the true attitudes, plus
-their noise; each sensor's errors come from its own stream of the scenario's seed.
+The relative orbit uplink is the true client orbit and the true relative state at the uplink time,
+each plus an error drawn for that uplink. The lidar and the relative position and attitude sensor
+measure the true relative geometry at the sample time, turned into the sensor frame by the true
+attitudes, plus their noise; each sensor's errors come from its own stream of the scenario's seed.
 
 ### 5.6 Contact and the join
 
@@ -521,18 +521,18 @@ The algorithms of the transfer plan (6), at the same 10 Hz, and:
 | Attached | none | none | separation |
 | The transfer plan's modes | | | Earth pointing at T0 + 46.5 h; the wings deploy at T0 + 47 h |
 | Rendezvous | gyro, star trackers, relative uplink, lidar when available, accelerometer in a burn | wheels; in a burn the translation thrusters, and the attitude thrusters for the burn's torque | the arrival burn at H3 has ended |
-| Position hold | gyro, star trackers, lidar, pose sensor | wheels, translation thrusters | T0 + 78.0 h, with the client's rotation estimated |
-| Synchronisation | gyro, star trackers, pose sensor | wheels, translation thrusters | on station for one turn of the client within the limits of criterion B4 |
-| Final approach | gyro, star trackers, pose sensor | wheels, translation thrusters | contact |
+| Position hold | gyro, star trackers, lidar, relative position and attitude sensor | wheels, translation thrusters | T0 + 78.0 h, with the client's rotation estimated |
+| Synchronisation | gyro, star trackers, relative position and attitude sensor | wheels, translation thrusters | on station for one turn of the client within the limits of criterion B4 |
+| Final approach | gyro, star trackers, relative position and attitude sensor | wheels, translation thrusters | contact |
 | Stack coast | gyro, star trackers | none | 300 s after capture |
 | Stack detumble | gyro | attitude thrusters | every rate below 0.05 deg/s for 30 s |
 | Stack hold, stack slew, stack Earth pointing | gyro, star trackers | wheels | as the transfer plan's hold, slew and Earth pointing |
 | Stack burn | gyro, star trackers, accelerometer | the +Z translation pair, attitude thrusters | measured delta-V reaches the target |
 
-Up to H1 the servicer points at the Earth; from H1 to the transfer to the station it points
-its +Z axis, with the lidar and the pose sensor, at the client. The rendezvous is a schedule of
-burns that the flight software flies beside whichever of these two attitude modes is in force:
-the attitude has no mode of its own for it.
+Up to H1 the servicer points at the Earth; from H1 to the transfer to the station it points its +Z
+axis, with the lidar and the relative position and attitude sensor, at the client. The rendezvous is
+a schedule of burns that the flight software flies beside whichever of these two attitude modes is
+in force: the attitude has no mode of its own for it.
 
 **Momentum unloading** follows the transfer plan (6.1), with a torque of up to 0.08 N m per
 axis. It is held off in synchronisation and in the final approach: there the wheels carry the
@@ -579,15 +579,15 @@ relative orbit uplink and takes each later one as a measurement of its six state
 uplink that arrives while the lidar tracks does not undo what the lidar has given; it propagates
 with the difference of the modelled gravity at the two spacecraft and the accelerometer's
 measured acceleration during a burn; and it takes the lidar's range and angles, turned to
-inertial axes by the estimated attitude. Inside 250 m it takes the pose
+inertial axes by the estimated attitude. Inside 250 m it takes the relative position and attitude
 sensor's position of the docking point instead, referred to the client's centre of mass with
 the estimated attitude of the client.
 
-The pose sensor sees the client's docking point and not its centre of mass, which the flight
-software knows to 2 cm per axis (section 8). The filter carries the three components of that
-centre of mass as consider parameters, as it carries the lidar's alignment below. Its position
-of the client's centre of mass is therefore no better than those 2 cm; its position of the
-client's docking point, which the approach steers by, is as good as the sensor gives it.
+The relative position and attitude sensor sees the client's docking point and not its centre of
+mass, which the flight software knows to 2 cm per axis (section 8). The filter carries the three
+components of that centre of mass as consider parameters, as it carries the lidar's alignment below.
+Its position of the client's centre of mass is therefore no better than those 2 cm; its position of
+the client's docking point, which the approach steers by, is as good as the sensor gives it.
 
 The lidar's misalignment is fixed, so its effect does not average out as noise does: 0.02 deg
 at 3 km is 1 m, and a filter that counted it as noise would claim a tenth of a metre where the
@@ -606,11 +606,11 @@ remains: 0.5 micro-g acting for the burn's duration, the instrument's noise, and
 of the velocity gained, for the scale factor and for the attitude that turns the gain to
 inertial axes.
 
-**The client's rotation**: a filter of six states, the client's attitude error and its angular
-rate, built as the attitude filter is. It propagates the client's attitude and rate with
-Euler's equations and the client's nominal tensor, and takes the pose sensor's attitude
-combined with the servicer's estimated attitude. It starts at the pose sensor's first sample
-with no knowledge of the rate: 0.5 deg/s per axis, one sigma.
+**The client's rotation**: a filter of six states, the client's attitude error and its angular rate,
+built as the attitude filter is. It propagates the client's attitude and rate with Euler's equations
+and the client's nominal tensor, and takes the relative position and attitude sensor's attitude
+combined with the servicer's estimated attitude. It starts at the relative position and attitude
+sensor's first sample with no knowledge of the rate: 0.5 deg/s per axis, one sigma.
 
 The model leaves out the torques on the client and the error of its tensor. Products of inertia
 of 200 kg m^2 at 0.2 deg/s act as a torque of 2.4e-3 N m fixed in the client's axes, an angular
@@ -816,7 +816,7 @@ rest of the mission:
 |---|---|---|
 | B1 | Injection: the orbit at T0 against the orbit the launcher aims at in that run | semi-major axis within 2 km; eccentricity within 1e-4; inclination within 0.005 deg; argument of perigee within 0.02 deg |
 | B2 | Rendezvous: distance from the hold point and speed relative to it, at the end of each leg's arrival burn | H1: 1 km and 0.1 m/s; H2: 100 m and 0.02 m/s; H3: 5 m and 0.01 m/s |
-| B3 | Relative navigation error | on the lidar, from 5 minutes after it acquires until the pose sensor's limits apply: position within 1 % of the range or 0.5 m, whichever is larger, and velocity within 5 mm/s; on the pose sensor, from 10 minutes after it acquires: the position of the client's docking point relative to the servicer's within 0.02 m and 0.1 % of the distance, root sum square, velocity within 2 mm/s, the client's attitude within 0.5 deg and its rate within 0.01 deg/s |
+| B3 | Relative navigation error | on the lidar, from 5 minutes after it acquires until the relative position and attitude sensor's limits apply: position within 1 % of the range or 0.5 m, whichever is larger, and velocity within 5 mm/s; on the relative position and attitude sensor, from 10 minutes after it acquires: the position of the client's docking point relative to the servicer's within 0.02 m and 0.1 % of the distance, root sum square, velocity within 2 mm/s, the client's attitude within 0.5 deg and its rate within 0.01 deg/s |
 | B4 | Synchronised station, over one turn of the client | the servicer's docking point within 0.10 m of its station; misalignment at most 0.5 deg; wheel momentum at most 80 % of capacity |
 | B5 | Approach and contact | before the final approach the centres of mass never closer than 30 m; in the final approach a lateral offset of at most 0.10 m and 2 % of the gap, root sum square; at contact a lateral offset of at most 0.05 m, a closing speed of 0.01 to 0.04 m/s, a lateral speed of at most 0.01 m/s, a misalignment of at most 1.0 deg and a relative rate of at most 0.05 deg/s |
 | B6 | Stack detumble | every rate below 0.05 deg/s within 10 minutes of capture, with at most 1 kg of propellant |
@@ -843,7 +843,7 @@ thrusters), the servicer's mass properties and its sensors. In addition, one sig
 | Client's orbit | eccentricity uniform up to 0.0004; inclination uniform up to 0.1 deg; node and argument of perigee uniform over the circle; 300 km ahead with 10 km |
 | Client's motion | rate about its X axis uniform from 0.1 to 0.3 deg/s; that axis's direction uniform over all directions; rate across it uniform up to a tenth of the rate about it; attitude about it uniform |
 | Client's mass properties, against what the flight software knows | mass 20 kg; centre of mass 2 cm in each axis; each principal inertia 3 %; products of inertia 100 kg m^2 |
-| Relative orbit uplinks, lidar, pose sensor | the values of section 3.5 |
+| Relative orbit uplinks, lidar, relative position and attitude sensor | the values of section 3.5 |
 
 The nominal mission uses the fixed values of sections 2.3 and 3.6.
 
@@ -880,9 +880,9 @@ hosted run.
 |---|---|---|
 | 8. Wheel sizing study | the stack's mass properties, the wheel flights on a grid of sizes, their second checks | every second check reported; the wheel of section 3.4 chosen from it |
 | 9. Servicer and injection | the servicer's scenario and mass properties in both wing configurations, the wheels of section 3.4, the second star tracker head, wing deployment, the stage and the injection leg, the transfer flown by the servicer | mass table of section 3.2 reproduced; B1 met; the stage burn agrees with the rocket equation; A1 to A8 met by the servicer's transfer |
-| 10. Client, relative motion, translation | the client's orbit and rotation, the translation thrusters, the relative uplink, the lidar and the pose sensor, relative telemetry | the client's torque-free rotation conserves momentum and energy and agrees with SciPy; relative motion agrees with the closed form and with Python; a translation burn obeys the rocket equation; each sensor's errors have their stated size |
+| 10. Client, relative motion, translation | the client's orbit and rotation, the translation thrusters, the relative uplink, the lidar and the relative position and attitude sensor, relative telemetry | the client's torque-free rotation conserves momentum and energy and agrees with SciPy; relative motion agrees with the closed form and with Python; a translation burn obeys the rocket equation; each sensor's errors have their stated size |
 | 11. Relative navigation and rendezvous | the client's orbit on board, the relative filter, leg targeting, burns on translation thrusters, target pointing, the three legs | B2 met; B3 met on the lidar; the filter consistent with its covariance |
-| 12. Proximity and docking | the client rotation filter, position control, the transfer to the station, the synchronised station, the final approach, contact and the join | B3 met on the pose sensor; B4, B5 and the join of B12 met |
+| 12. Proximity and docking | the client rotation filter, position control, the transfer to the station, the synchronised station, the final approach, contact and the join | B3 met on the relative position and attitude sensor; B4, B5 and the join of B12 met |
 | 13. Docked operations | the stack's mass properties on board, the stack coast, stack detumble, the wheels' take-over, stack slews, slot-move guidance and burns, Earth pointing, the day at the slot, the mission report and verdict | B6 to B11 met in the nominal mission |
 | 14. Simulink | the wheel loop with wings deployed and docked, the stack burn loop | margins met; a stack slew agrees with the C++ |
 | 15. Monte Carlo and showcase | 100 dispersed missions, figures, animations of the docking and of the stack, the showcase, a release | B13 met or its misses reported; showcase built |
@@ -906,8 +906,8 @@ Those of the transfer plan (11) where they apply, and:
 - The join is instantaneous and rigid. A real mechanism captures, pulls in and latches over
   minutes, and its loads set the contact conditions; here the conditions are assumed, and the
   300 s of the stack coast (section 6.7) stand for the time the mechanism takes.
-- The lidar and the pose sensor are models of their outputs. The pose sensor works from any
-  side and in any light.
+- The lidar and the relative position and attitude sensor are models of their outputs. That
+  sensor works from any side and in any light.
 - The approach is not designed to be passively safe, and no failure is simulated.
 - The relative orbit uplink is a model of the ground's answer, not an orbit determination.
 - The accelerometer's bias is constant in a flight, so the average that the flight software

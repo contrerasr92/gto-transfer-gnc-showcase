@@ -45,7 +45,7 @@ After the last apogee burn the orbit is 0.51 km from the geostationary radius, w
 
 At T0 + 48 h the client is at GEO, 302 km ahead of the servicer, with a tumble of 0.2 deg/s. Three legs bring the servicer to hold points 20 km, 2 km and 200 m behind it. Each leg is a pair of impulses on the 10 N translation thrusters, a departure burn and an arrival burn, with a correction late in the leg, each planned on board from the navigated relative state; in a leg's burns the attitude thrusters hold the attitude.
 
-What the servicer navigates on changes as it closes: the ground's uplinks of the two orbits first, then the lidar's range and bearing from 5 km, then, from 253 m, the pose sensor's position and attitude of the client. Each arrival at its hold point is within H1: 51.73 m, 3.82 mm/s; H2: 7.68 m, 2.21 mm/s; H3: 0.26 m, 1.14 mm/s.
+What the servicer navigates on changes as it closes: the ground's uplinks of the two orbits first, then the lidar's range and bearing from 5 km, then, from 253 m, a sensor that measures the client's relative position and attitude. Each arrival at its hold point is within H1: 51.73 m, 3.82 mm/s; H2: 7.68 m, 2.21 mm/s; H3: 0.26 m, 1.14 mm/s.
 
 ![The servicer's path relative to the client](servicer/figures/rendezvous_path.png)
 
@@ -53,7 +53,7 @@ The servicer's true path relative to the client, in the client's orbit frame, wi
 
 ### 4. The station and the docking
 
-At the 200 m hold the pose sensor measures the client's attitude and the flight software estimates its turn, over 90 min; the estimate's attitude stays within 0.110 deg of the truth and its rate within 0.0029 deg/s. The servicer then moves to its station, the point 30 m out on the client's docking axis, and goes round with the client on it, its +Z along the axis. Over a whole turn of the client counted on station the servicer's docking point stays within 0.053 m of its station, its axes within 0.089 deg of the client's, and its wheels within 22.4 % of capacity.
+At the 200 m hold the relative position and attitude sensor measures the client's attitude and the flight software estimates its turn, over 90 min; the estimate's attitude stays within 0.110 deg of the truth and its rate within 0.0029 deg/s. The servicer then moves to its station, the point 30 m out on the client's docking axis, and goes round with the client on it, its +Z along the axis. Over a whole turn of the client counted on station the servicer's docking point stays within 0.053 m of its station, its axes within 0.089 deg of the client's, and its wheels within 22.4 % of capacity.
 
 Then the final approach along the axis. 784 s after it starts, the docking points meet 0.0060 m apart across the axis, closing at 0.0200 m/s, the axes 0.085 deg apart and turning 0.0029 deg/s relative to each other, and the two are joined into one rigid body, the stack.
 
@@ -170,8 +170,8 @@ It holds the servicer's place relative to the client from the arrival at the 200
 | Position law | an acceleration in proportion to the position error and to the velocity error, with the thrust acceleration that keeps the servicer on the reference added; from taking up the client's turn an integral term, kept in body axes |
 | Pulse modulators | the acceleration turned to body axes and given by each axis's pair of 10 N thrusters as pulses, on a common period of 2 s, so that thrust falls in few cycles |
 | Translation thrusters and relative motion | the pairs' thrust moves the servicer relative to the client, each on its own orbit |
-| Relative navigation | an extended Kalman filter of the servicer's position and velocity relative to the client: it propagates on the difference of the modelled gravity at the two and on the accelerometer, and takes the ground's relative orbit uplinks, the lidar's range and angles and, inside 250 m, the pose sensor's position of the docking point; the lidar's alignment and the client's centre of mass are carried as consider parameters |
-| The client's rotation filter | the pose sensor's attitude of the client feeds a filter of the client's attitude and rate, which turns the station and gives the attitude loop its reference |
+| Relative navigation | an extended Kalman filter of the servicer's position and velocity relative to the client: it propagates on the difference of the modelled gravity at the two and on the accelerometer, and takes the ground's relative orbit uplinks, the lidar's range and angles and, inside 250 m, the relative position and attitude sensor's position of the docking point; the lidar's alignment and the client's centre of mass are carried as consider parameters |
+| The client's rotation filter | the client's attitude, measured by the relative position and attitude sensor, feeds a filter of the client's attitude and rate, which turns the station and gives the attitude loop its reference |
 
 It flies at a natural frequency of 0.03 rad/s and a damping ratio of 0.8, with an integral time of 170 s.
 
@@ -389,7 +389,7 @@ The servicer is the transfer's spacecraft, the same bus, tanks, engine, thruster
 
 The servicer's plan adds criteria B1 to B13 to the transfer's A1 to A8, all fixed before any code of the servicer ran; B13 is judged on the campaign, the others on the nominal mission. All 20 criteria judged on it, A1 to B12, are met.
 
-**Under dispersion.** 92 of 100 dispersed missions meet every criterion A1 to A7 and B1 to B11; cases missing a criterion: B3 in 6, B4 in 2, so B13 is missed. The worst values: B3's pose part 110.2 % of its limit (case 99), B4's station error 0.1011 m against 0.1 m (case 16).
+**Under dispersion.** 92 of 100 dispersed missions meet every criterion A1 to A7 and B1 to B11; cases missing a criterion: B3 in 6, B4 in 2, so B13 is missed. The worst values: B3's part on the relative position and attitude sensor 110.2 % of its limit (case 99), B4's station error 0.1011 m against 0.1 m (case 16).
 
 Each criterion as the mission's report judges it:
 
@@ -405,7 +405,7 @@ Each criterion as the mission's report judges it:
 | A8 | numerical health: quaternion norm error, mission and tumble; momentum and energy over 1 h of tumble | 2.2e-16; 5.5e-13 and 2.1e-14 | 1e-9; 1e-8 | met |
 | B1 | injection: orbit at T0 against the aim: semi-major axis, eccentricity, inclination, argument of perigee | -4.8e-09 km; -7.4e-14; 4.2e-13 deg; 6.2e-11 deg | 2 km; 1e-4; 0.005 deg; 0.02 deg | met |
 | B2 | rendezvous: distance from the hold point and speed relative to it at the end of each arrival burn | H1: 51.73 m, 3.82 mm/s; H2: 7.68 m, 2.21 mm/s; H3: 0.26 m, 1.14 mm/s | H1: 1 km, 0.1 m/s; H2: 100 m, 0.02 m/s; H3: 5 m, 0.01 m/s | met |
-| B3 | relative navigation. Lidar, from 5 min after it acquires to 10 min after the pose sensor's first sample: position error to the larger of 1 % of the range and 0.5 m; velocity error. Pose sensor, after that: docking point error to sqrt(0.02^2 + (0.001 d)^2) m; velocity error; client's attitude and rate errors | lidar: 6.6 % of the limit, 1.83 mm/s; pose: 72.9 % of the limit, 1.08 mm/s, 0.110 deg, 0.0029 deg/s | lidar: 100 %, 5 mm/s; pose: 100 %, 2 mm/s, 0.5 deg, 0.01 deg/s | met |
+| B3 | relative navigation. Lidar, from 5 min after it acquires to 10 min after the relative position and attitude sensor's first sample: position error to the larger of 1 % of the range and 0.5 m; velocity error. That sensor, after that: docking point error to sqrt(0.02^2 + (0.001 d)^2) m; velocity error; client's attitude and rate errors | lidar: 6.6 % of the limit, 1.83 mm/s; position and attitude sensor: 72.9 % of the limit, 1.08 mm/s, 0.110 deg, 0.0029 deg/s | lidar: 100 %, 5 mm/s; position and attitude sensor: 100 %, 2 mm/s, 0.5 deg, 0.01 deg/s | met |
 | B4 | the station, over the turn of the client that ends when the flight software has counted one turn: docking point from its station; misalignment; wheel momentum | 0.053 m; 0.089 deg; 22.4 % of capacity; smallest distance between the centres of mass before the final approach 34.68 m | 0.10 m; 0.5 deg; 80 % | met |
 | B5 | approach and contact: centres of mass before the final approach; lateral offset in it; at contact lateral offset, closing speed, lateral speed, misalignment, relative rate | 34.68 m; 0.028 m, 9 % of the limit; at contact 0.0060 m, 0.0200 m/s, 5.5e-05 m/s, 0.085 deg, 0.0029 deg/s; captured | 30 m; sqrt(0.10^2 + (0.02 gap)^2) m; 0.05 m, 0.01 to 0.04 m/s, 0.01 m/s, 1.0 deg, 0.05 deg/s | met |
 | B6 | the stack's detumble: every true rate below 0.05 deg/s, from within 600 s of capture to the wheels' take-over; the attitude thrusters' propellant to it | 309.3 s after capture; 0.078 kg; take-over 338.4 s after capture | 600 s; 1 kg | met |
@@ -428,9 +428,9 @@ In the nominal mission the fullest wheel from capture to the end, slews and slot
 
 | Difficulty | What the design does | What it gives |
 |---|---|---|
-| A client that turns, and docks only along its own docking axis | the pose sensor's attitude of the client feeds a filter of the client's attitude and rate; the station is the point 30 m out on the client's docking axis, turning with the client as estimated, and the servicer takes up the turn and flies round on it with its +Z along the axis | the client's attitude known within 0.110 deg and its rate within 0.0029 deg/s; the docking point within 0.053 m of its station over a whole turn |
+| A client that turns, and docks only along its own docking axis | the client's attitude, measured by the relative position and attitude sensor, feeds a filter of the client's attitude and rate; the station is the point 30 m out on the client's docking axis, turning with the client as estimated, and the servicer takes up the turn and flies round on it with its +Z along the axis | the client's attitude known within 0.110 deg and its rate within 0.0029 deg/s; the docking point within 0.053 m of its station over a whole turn |
 | The +Z pair that holds the servicer on its circle turns it when its two thrusters differ in thrust | the wheel law has an integral term on station, with an integral time of 100 s, which takes out a torque steady in body axes | without it the plan (section 6.6) expects a steady misalignment of 0.17 deg per sigma of thrust difference at 0.2 deg/s and 0.39 deg at 0.3 deg/s, against B4's 0.5 deg; with it the misalignment on station is 0.089 deg in the nominal mission and at most 0.291 deg over the campaign (case 28) |
-| A docking point 2.8 m from the client's centre of mass, which the flight software knows to 2 cm per axis | the relative filter navigates the docking point the pose sensor sees, and carries the client's centre of mass as consider parameters: it does not estimate them, but its covariance and its gain count them | B3's pose part at 72.9 % of its limit in the nominal mission; over the campaign its median is 83.0 % and its largest 110.2 %, above the limit in 6 cases |
+| A docking point 2.8 m from the client's centre of mass, which the flight software knows to 2 cm per axis | the relative filter navigates the docking point the relative position and attitude sensor sees, and carries the client's centre of mass as consider parameters: it does not estimate them, but its covariance and its gain count them | B3's part on that sensor at 72.9 % of its limit in the nominal mission; over the campaign its median is 83.0 % and its largest 110.2 %, above the limit in 6 cases |
 | Contact within centimetres and millimetres per second, on 10 N thrusters | the position law's pulses go on a common period of 2 s for the three pairs, so that thrust falls in few cycles and the navigation's velocity is spoiled in few; the gap closes at 5 cm/s, then at 2 cm/s from 5 m | the lateral offset in the approach at most 9 % of its limit; at contact 0.0060 m across the axis and 0.0200 m/s closing |
 | A stack of twice the servicer's mass on the same actuators | the flight software forms the stack on board at the latch, from its own mass table and the client's nominal build; after the free turn the couples take out the stack's rate with a rate-only law, then the wheels bring it to rest on a braking ramp at the stack's slew acceleration before the turn to the Earth | the stack's rates below 0.05 deg/s 9.3 s after the couples start; the on-board centre of mass 0.037 m from the true; the ramp 238 s long |
 | A burn through a centre of mass that is not on the thrust line | the couples hold the stack in the slot burns with proportional, rate and integral terms at 0.1 rad/s and an integral time of 20 s, the stack's tensor in the law | the thrust axis within 0.050 deg of the burn's direction, on 0.42 kg of the couples' propellant in the first burn |
@@ -445,7 +445,7 @@ Each result below is computed a second time by code that shares nothing with the
 | The stage's burn into the transfer orbit | the leg flown again from the burn's controls with SciPy's DOP853 and the force model written again, the start and the thrust direction from rotations of its own | 1 m and 1 mm/s at separation; measured 7.0e-05 m and 1.0e-07 m/s |
 | The client's rotation | Euler's equations written again and integrated by DOP853 over six hours; with its torques, a second model of the client from its placement to T0 + 72 h | 1e-6 rad and 1e-9 rad/s; with the torques 1e-4 rad and 1e-8 rad/s |
 | Rendezvous burns | each impulse computed again from the navigated states the burn log records | 1e-6 m/s per component |
-| Relative navigation and the client's rotation filter | both filters replayed from the mission's navigation log, with the pose update and the consider parameters of the client's centre of mass | states and standard deviations within 1e-9 of their size |
+| Relative navigation and the client's rotation filter | both filters replayed from the mission's navigation log, with the relative position and attitude sensor's update and the consider parameters of the client's centre of mass | states and standard deviations within 1e-9 of their size |
 | The station and the final approach | their references formed again on every line from the line's estimates | 1e-9 of their size |
 | The join | the two bodies joined again from the contact log | linear and angular momentum 1e-9 of their size; the stack's mass properties 1e-12 |
 | The on-board stack and the braking ramp | the stack built again from the mass table and the client's nominal build; the ramp formed again from the take-over's state | 1e-9 of their size; the ramp's attitude within 1e-9 rad |
@@ -465,12 +465,12 @@ Every miss:
 
 |  | Value that misses | Cases outside | Worst | Limit | Cases that miss it and meet every later criterion |
 |---|---|---|---|---|---|
-| B3 | pose sensor: docking point error, share of its limit | 6: 14, 61, 62, 79, 88, 99 | 110.2 % (case 99) | at most 100 % | 6 of 6 |
+| B3 | position and attitude sensor: docking point error, share of its limit | 6: 14, 61, 62, 79, 88, 99 | 110.2 % (case 99) | at most 100 % | 6 of 6 |
 | B4 | docking point from its station | 2: 16, 52 | 0.101 m (case 16) | at most 0.1 m | 2 of 2 |
 
 What the campaign's report says drives them:
 
-- **B3's pose part.** From the pose sensor's first sample the docking point's error is the relative filter's own average of the sensor's noise; a miss is a large excursion of that average, which neither the client's true mass properties nor the time spent near the client foretells. Of the drawn values the one that correlates most with the share of the limit, Ixz [kg m^2], does so at only -0.23.
+- **B3's part on the relative position and attitude sensor.** From that sensor's first sample the docking point's error is the relative filter's own average of the sensor's noise; a miss is a large excursion of that average, which neither the client's true mass properties nor the time spent near the client foretells. Of the drawn values the one that correlates most with the share of the limit, Ixz [kg m^2], does so at only -0.23.
 - **B4's station error.** The docking point is judged from the truth, while the servicer flies its station on the client's attitude as the rotation filter estimates it, and an error in that attitude moves the station over the 32 m from the client's docking point to the servicer's centre of mass. The station error correlates with the largest error of the estimated client attitude at +0.37, and with the client's rate at +0.05.
 
 What the campaign shows of the docking and the slot: B5, the docking within the contact conditions, is met in 100 of the 100 cases, and B9, the slot reached, in 100; the mean longitude gained lies between 1.9749 and 2.0196 deg.
@@ -505,10 +505,10 @@ What the campaign shows of the docking and the slot: B5, the docking within the 
 | B2 | H3: speed relative to the hold point [mm/s] | at most 10 mm/s | 0.546 | 1.28 | 61 | 12.8 % | 0 |
 | B3 | lidar: position error, share of its limit [%] | at most 100 % | 6.11 | 8.81 | 13 | 8.8 % | 0 |
 | B3 | lidar: velocity error [mm/s] | at most 5 mm/s | 1.94 | 3.72 | 1 | 74.4 % | 0 |
-| B3 | pose sensor: docking point error, share of its limit [%] | at most 100 % | 83.0 | 110.2 | 99 | 110.2 % | 6 |
-| B3 | pose sensor: velocity error [mm/s] | at most 2 mm/s | 0.902 | 1.24 | 82 | 61.9 % | 0 |
-| B3 | pose sensor: client's attitude error [deg] | at most 0.5 deg | 0.119 | 0.150 | 66 | 30.1 % | 0 |
-| B3 | pose sensor: client's rate error [deg/s] | at most 0.01 deg/s | 0.00262 | 0.00482 | 66 | 48.2 % | 0 |
+| B3 | position and attitude sensor: docking point error, share of its limit [%] | at most 100 % | 83.0 | 110.2 | 99 | 110.2 % | 6 |
+| B3 | position and attitude sensor: velocity error [mm/s] | at most 2 mm/s | 0.902 | 1.24 | 82 | 61.9 % | 0 |
+| B3 | position and attitude sensor: client's attitude error [deg] | at most 0.5 deg | 0.119 | 0.150 | 66 | 30.1 % | 0 |
+| B3 | position and attitude sensor: client's rate error [deg/s] | at most 0.01 deg/s | 0.00262 | 0.00482 | 66 | 48.2 % | 0 |
 | B4 | docking point from its station [m] | at most 0.1 m | 0.0649 | 0.101 | 16 | 101.1 % | 2 |
 | B4 | misalignment [deg] | at most 0.5 deg | 0.118 | 0.291 | 28 | 58.1 % | 0 |
 | B4 | largest wheel momentum [% of capacity] | at most 80 % of capacity | 28.4 | 43.7 | 21 | 54.6 % | 0 |
@@ -536,7 +536,7 @@ What the campaign shows of the docking and the slot: B5, the docking within the 
 | B12 | angular momentum through the join, relative change | at most 1e-09 | 3.14e-16 | 9.63e-16 | 4 | 0.0 % | 0 |
 | B12 | client's quaternion norm error | below 1e-09 | 4.44e-16 | 4.44e-16 | 1 | 0.0 % | 0 |
 
-![B3's pose part over the campaign](servicer_monte_carlo/figures/pose_error.png)
+![B3's part on the relative position and attitude sensor over the campaign](servicer_monte_carlo/figures/pose_error.png)
 
 ![The station error against the client's rate](servicer_monte_carlo/figures/station_error.png)
 
@@ -566,7 +566,7 @@ Each 0.1 s cycle, the simulated world is carried forward under the actuator comm
 - **The launcher's stage flies a burn planned beforehand** on the simulation's own force model. A real stage steers in closed loop; its errors are represented by the error of its aim. The phasing of the transfer with the client's longitude is not flown.
 - **Thruster pulses are rectangular, the couples are ideal, and there is no plume.** Real valves have rise and tail-off times, a couple's two thrusts differ, which pushes the orbit, and the translation thrusters that brake the approach fire toward the client.
 - **The join is instantaneous and rigid.** A real mechanism captures, pulls in and latches over minutes, and its loads set the contact conditions; here the conditions are assumed, and the five minutes for which the stack is left to turn freely stand for the time the mechanism takes.
-- **The lidar and the pose sensor are models of their outputs**, and the pose sensor works from any side and in any light. The orbit uplinks are models of the ground's answer, the true orbit plus an error, not an orbit determination from tracking.
+- **The lidar and the relative position and attitude sensor are models of their outputs**, and that sensor works from any side and in any light. The orbit uplinks are models of the ground's answer, the true orbit plus an error, not an orbit determination from tracking.
 - **The accelerometer's bias is constant in a flight**, so the average the flight software takes in coast leaves only the instrument's noise; a real bias wanders with temperature.
 - **The flight software knows the client's nominal mass properties** and does not estimate the true ones after docking.
 - **The wings deploy in one step and do not turn to follow the Sun.**
