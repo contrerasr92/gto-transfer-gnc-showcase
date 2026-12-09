@@ -71,13 +71,15 @@ The final approach as flown, drawn from the true states a telemetry line a frame
 
 ![Stopping the stack's turn](animations/detumble.gif)
 
-The capture in three acts, drawn from the telemetry: the client's turn as the servicer closes, in time-lapse; the capture line by line, from contact to the wheels' take-over; and the stack at rest, then turned to the Earth more slowly than the client turned. The dots fixed behind the scene and the readout of the rate show how fast it turns, and the panels give the rates, the couples' firing and the stack's angular momentum against one wheel's capacity.
+The capture in four acts, drawn from the telemetry: the client's turn as the servicer closes, in time-lapse; the stack turning freely after contact, as the client did, with nothing commanded; the attitude couples stopping the turn, line by line; and the stack at rest on the wheels, then turned to the Earth more slowly than the client turned. The dots fixed behind the scene and the readout of the rate show how fast it turns, and the panels give the rates, the couples' firing and the stack's angular momentum against one wheel's capacity.
 
-At capture the stack turns as the client did, and the plan puts its angular momentum at 204 N m s (its section 3.8): more than the four wheels can take up about an arbitrary axis, 133 N m s, and twice one wheel's 100 N m s. So the attitude couples stop the turn, with an impulse of 188 N m s in this flight, and the wheels take over only once the rates are small. Every rate of the stack is below 0.05 deg/s 9.3 s after capture, on 0.076 kg of propellant (B6: within 600 s, 1 kg).
+At capture the two become one body, and it turns as the client did. For 300 s the flight software commands nothing: a real docking mechanism takes minutes to make the joint rigid, and no thruster should load it before then. In that time the stack turns through 60 deg, at 0.199 deg/s when it starts and 0.200 deg/s when it ends, and its angular momentum, body and wheels together, changes by 0.149 N m s, the environment's torque alone.
 
-The last panel's curve is the momentum of the stack and its wheels together, which only the thrusters can change. It starts below the plan's figure because the servicer's wheels, which turned it with the client before contact, hold their share the other way; it passes close to zero where the two cancel; and what is left when the wheels take over is what they hold from then on.
+The plan puts the stack's angular momentum at 204 N m s (its section 3.8): more than the four wheels can take up about an arbitrary axis, 133 N m s, and twice one wheel's 100 N m s. So the attitude couples stop the turn, with an impulse of 187 N m s in this flight, and the wheels take over only once the rates are small. Every rate of the stack is below 0.05 deg/s 9.3 s after the couples start, 309.3 s after capture, on 0.078 kg of propellant (B6: within 600 s of capture, 1 kg).
 
-When every rate has stayed below 0.05 deg/s for 30 s, 38.5 s after capture, the wheels take the stack over: a braking ramp of 195 s brings it to rest, and a slew of 119 deg turns it to the Earth, which it points at 0.87 h after capture.
+The last panel's curve is the momentum of the stack and its wheels together, which only the thrusters can change: level through the free turn, it falls as the couples fire. It lies below the plan's figure because the servicer's wheels, which turned it with the client before contact, hold their share the other way; it passes close to zero where the two cancel; and what is left when the wheels take over is what they hold from then on.
+
+When every rate has stayed below 0.05 deg/s for 30 s, 38.4 s after the couples start, the wheels take the stack over: a braking ramp of 238 s brings it to rest, and a slew of 140 deg turns it to the Earth, which it points at 1.08 h after capture.
 
 ### 6. The move to the slot
 
@@ -95,8 +97,8 @@ The two slot burns as flown. The duration and the delta-V planned are the on-boa
 
 | Burn | Ignition [h] | Duration planned [s] | Delta-V planned [m/s] | Delta-V measured [m/s] | +Z pair's propellant [kg] | Couples' propellant [kg] | Thrust axis error [deg] |
 |---|---|---|---|---|---|---|---|
-| 1 | 83.85 | 1,083.1 | 5.734 | 5.734 | 7.62 | 0.423 | 0.050 |
-| 2 | 107.65 | 1,084.3 | 5.753 | 5.753 | 7.62 | 0.424 | 0.050 |
+| 1 | 83.85 | 1,083.1 | 5.734 | 5.734 | 7.62 | 0.424 | 0.050 |
+| 2 | 107.65 | 1,084.3 | 5.753 | 5.753 | 7.62 | 0.427 | 0.050 |
 
 The stack is settled within 0.0034 and 0.0029 deg of each burn's attitude over the 5 minutes before its ignition, and its thrust axis within 0.050 and 0.050 deg of the burn's direction (B8: 0.1 deg, 1 deg). 60 s after the second burn the stack has gained 2.0196 deg of mean longitude, on an orbit of semi-major axis 42,164.60 km and eccentricity 2.5e-04 (B9: 2.0 +/- 0.05 deg, 42,164.17 +/- 2 km, 0.001).
 
@@ -106,7 +108,7 @@ The stack is settled within 0.0034 and 0.0029 deg of each burn's attitude over t
 
 From Earth pointing after the first slot burn to the end of the mission, seen from above the north pole, the stack drawn a million times its size with its +Z axis on the Earth's centre. Beside it the pointing error, and two torques read from the telemetry's momenta, each a mean over the ten minutes between two frames: each wheel's, the change of its momentum, and the environment's, the change of the stack's total angular momentum, which the wheels cannot change, turned into body axes. The environment's torque, the gravity gradient and the Sun's radiation, is a fraction of a millinewton metre and swings with the stack's daily turn; the wheels take it up, their momenta wandering over the day, and the second slot burn's slews stand out against it.
 
-The stack points at the Earth within 0.0027 deg per axis from two hours after capture to the slew to the first slot burn (B7: 0.1 deg) and within 0.0043 deg over the last hour (B10: 0.1 deg); its fullest wheel, from capture to the end, holds 30.7 % of its capacity (B7: 80 %).
+The stack points at the Earth within 0.0027 deg per axis from two hours after capture to the slew to the first slot burn (B7: 0.1 deg) and within 0.0043 deg over the last hour (B10: 0.1 deg); its fullest wheel, from capture to the end, holds 34.2 % of its capacity (B7: 80 %).
 
 ## The control loops
 
@@ -143,7 +145,7 @@ The loop slows as the wings deploy and again on the stack, to stay well below th
 
 ![The attitude loop on the thrusters](figures/loop_thrusters.png)
 
-It acts wherever a torque is beyond the wheels: stopping the tumble at separation and the stack's turn at capture, holding the thrust axis in a burn, unloading the wheels.
+It acts wherever a torque is beyond the wheels: stopping the tumble at separation and the stack's turn after capture, holding the thrust axis in a burn, unloading the wheels.
 
 | Block | What it does |
 |---|---|
@@ -156,7 +158,7 @@ It acts wherever a torque is beyond the wheels: stopping the tumble at separatio
 
 | Use | Terms | Natural frequency | Damping ratio | Integral time |
 |---|---|---|---|---|
-| the detumble at separation and the stack's at capture | rate | 0.2 rad/s | 0.8 | none |
+| the detumble at separation and the stack's after capture | rate | 0.2 rad/s | 0.8 | none |
 | the transfer's burns, on the engine | proportional, rate, integral | 0.4 rad/s | 0.8 | 10 s |
 | the stack's slot burns, on the +Z pair | proportional, rate, integral | 0.1 rad/s | 0.8 | 20 s |
 
@@ -187,7 +189,7 @@ The wheel loop as Simulink draws it; the diagram is wide and reads at full size 
 
 ![The stack's control loops in Simulink against the C++](servicer/figures/stack_simulink_comparison.png)
 
-On the stack: the slew from Earth pointing to the first slot burn's attitude, 60 min on the wheels, in which the Simulink attitude stays within 0.0023 deg of the C++'s (limit 0.01 deg) and each wheel's momentum within 0.0250 N m s (limit 0.1 N m s); and the first 300 s of the first slot burn on the couples, in which the two angles of +Z to the burn's direction differ by at most 0.0012 deg (limit 0.005 deg).
+On the stack: the slew from Earth pointing to the first slot burn's attitude, 60 min on the wheels, in which the Simulink attitude stays within 0.0023 deg of the C++'s (limit 0.01 deg) and each wheel's momentum within 0.0249 N m s (limit 0.1 N m s); and the first 300 s of the first slot burn on the couples, in which the two angles of +Z to the burn's direction differ by at most 0.0012 deg (limit 0.005 deg).
 
 ![The control loops in Simulink against the C++](mission/figures/simulink_comparison.png)
 
@@ -410,8 +412,8 @@ Each criterion as the mission's report judges it:
 | B3 | relative navigation. Lidar, from 5 min after it acquires to 10 min after the pose sensor's first sample: position error to the larger of 1 % of the range and 0.5 m; velocity error. Pose sensor, after that: docking point error to sqrt(0.02^2 + (0.001 d)^2) m; velocity error; client's attitude and rate errors | lidar: 6.6 % of the limit, 1.83 mm/s; pose: 72.9 % of the limit, 1.08 mm/s, 0.110 deg, 0.0029 deg/s | lidar: 100 %, 5 mm/s; pose: 100 %, 2 mm/s, 0.5 deg, 0.01 deg/s | met |
 | B4 | the station, over the turn of the client that ends when the flight software has counted one turn: docking point from its station; misalignment; wheel momentum | 0.053 m; 0.089 deg; 22.4 % of capacity; smallest distance between the centres of mass before the final approach 34.68 m | 0.10 m; 0.5 deg; 80 % | met |
 | B5 | approach and contact: centres of mass before the final approach; lateral offset in it; at contact lateral offset, closing speed, lateral speed, misalignment, relative rate | 34.68 m; 0.028 m, 9 % of the limit; at contact 0.0060 m, 0.0200 m/s, 5.5e-05 m/s, 0.085 deg, 0.0029 deg/s; captured | 30 m; sqrt(0.10^2 + (0.02 gap)^2) m; 0.05 m, 0.01 to 0.04 m/s, 0.01 m/s, 1.0 deg, 0.05 deg/s | met |
-| B6 | the stack's detumble: every true rate below 0.05 deg/s, from within 600 s of capture to the wheels' take-over; the attitude thrusters' propellant to it | 9.3 s after capture; 0.076 kg; take-over 38.5 s after capture | 600 s; 1 kg | met |
-| B7 | the stack's Earth pointing per axis from capture + 2 h to the first slot slew; wheel momentum from capture to the end | 0.0027 deg; 30.7 % of capacity | 0.1 deg; 80 % | met |
+| B6 | the stack's detumble: every true rate below 0.05 deg/s, from within 600 s of capture to the wheels' take-over; the attitude thrusters' propellant to it | 309.3 s after capture; 0.078 kg; take-over 338.4 s after capture | 600 s; 1 kg | met |
+| B7 | the stack's Earth pointing per axis from capture + 2 h to the first slot slew; wheel momentum from capture to the end | 0.0027 deg; 34.2 % of capacity | 0.1 deg; 80 % | met |
 | B8 | the burn attitude from 5 min before each slot burn; the true +Z to the burn's direction from 30 s after its ignition to its cut-off | 0.0034 deg; 0.050 deg (2 burns) | 0.1 deg; 1.0 deg | met |
 | B9 | 60 s after the second slot burn: mean longitude east of that at T0 + 82 h; semi-major axis; eccentricity | 2.0196 deg; 42,164.60 km; 2.5e-04 | 2.0 +/- 0.05 deg; 42,164.17 +/- 2 km; 0.001 | met |
 | B10 | the stack's Earth pointing per axis over the last hour | 0.0043 deg | 0.1 deg | met |
@@ -424,7 +426,7 @@ The transfer's wheels hold 70 N m s and give 0.1 N m each; the stack weighs 3,76
 
 The servicer flies 100 N m s and 0.2 N m per wheel, a size of the study's list. With it the stack's 180 deg turn is done in 53 min against the transfer wheel's 76; the four wheels stop a stack turning at up to 0.2 deg/s on their own; and a capture with one wheel out takes the wheels alone to 76 % of capacity, where the transfer's wheel would reach 107 %.
 
-In the nominal mission the fullest wheel from capture to the end, slews and slot burns included, holds 30.7 % of its capacity, and on station, carrying the servicer round with the client, 22.4 %. Over the campaign the stack's fullest wheel reaches 60.0 % (case 81) and the station's 43.7 % (case 21), against B7's and B4's 80 %. The study: [the wheel sizing study](wheel_study/report.md).
+In the nominal mission the fullest wheel from capture to the end, slews and slot burns included, holds 34.2 % of its capacity, and on station, carrying the servicer round with the client, 22.4 %. Over the campaign the stack's fullest wheel reaches 60.1 % (case 68) and the station's 43.7 % (case 21), against B7's and B4's 80 %. The study: [the wheel sizing study](wheel_study/report.md).
 
 ### What is hard about it, and what is done
 
@@ -434,7 +436,7 @@ In the nominal mission the fullest wheel from capture to the end, slews and slot
 | The +Z pair that holds the servicer on its circle turns it when its two thrusters differ in thrust | the wheel law has an integral term on station, with an integral time of 100 s, which takes out a torque steady in body axes | without it the plan (section 6.6) expects a steady misalignment of 0.17 deg per sigma of thrust difference at 0.2 deg/s and 0.39 deg at 0.3 deg/s, against B4's 0.5 deg; with it the misalignment on station is 0.089 deg in the nominal mission and at most 0.291 deg over the campaign (case 28) |
 | A docking point 2.8 m from the client's centre of mass, which the flight software knows to 2 cm per axis | the relative filter navigates the docking point the pose sensor sees, and carries the client's centre of mass as consider parameters: it does not estimate them, but its covariance and its gain count them | B3's pose part at 72.9 % of its limit in the nominal mission; over the campaign its median is 83.0 % and its largest 110.2 %, above the limit in 6 cases |
 | Contact within centimetres and millimetres per second, on 10 N thrusters | the position law's pulses go on a common period of 2 s for the three pairs, so that thrust falls in few cycles and the navigation's velocity is spoiled in few; the gap closes at 5 cm/s, then at 2 cm/s from 5 m | the lateral offset in the approach at most 9 % of its limit; at contact 0.0060 m across the axis and 0.0200 m/s closing |
-| A stack of twice the servicer's mass on the same actuators | the flight software forms the stack on board at the latch, from its own mass table and the client's nominal build; the couples take out the stack's rate with a rate-only law, then the wheels bring it to rest on a braking ramp at the stack's slew acceleration before the turn to the Earth | the stack's rates below 0.05 deg/s 9.3 s after capture; the on-board centre of mass 0.037 m from the true; the ramp 195 s long |
+| A stack of twice the servicer's mass on the same actuators | the flight software forms the stack on board at the latch, from its own mass table and the client's nominal build; after the free turn the couples take out the stack's rate with a rate-only law, then the wheels bring it to rest on a braking ramp at the stack's slew acceleration before the turn to the Earth | the stack's rates below 0.05 deg/s 9.3 s after the couples start; the on-board centre of mass 0.037 m from the true; the ramp 238 s long |
 | A burn through a centre of mass that is not on the thrust line | the couples hold the stack in the slot burns with proportional, rate and integral terms at 0.1 rad/s and an integral time of 20 s, the stack's tensor in the law | the thrust axis within 0.050 deg of the burn's direction, on 0.42 kg of the couples' propellant in the first burn |
 | An on-board orbit that drifts between uplinks: each burn leaves what the accelerometer misses in it | the ground uplinks the orbit once the docking is over, before the stack's pointing is judged, and with each slot burn's command | the Earth-pointing reference 0.0080 deg from the true orbit's frame just before the uplink after the docking, 0.0006 deg just after it |
 
@@ -451,10 +453,10 @@ Each result below is computed a second time by code that shares nothing with the
 | The station and the final approach | their references formed again on every line from the line's estimates | 1e-9 of their size |
 | The join | the two bodies joined again from the contact log | linear and angular momentum 1e-9 of their size; the stack's mass properties 1e-12 |
 | The on-board stack and the braking ramp | the stack built again from the mass table and the client's nominal build; the ramp formed again from the take-over's state | 1e-9 of their size; the ramp's attitude within 1e-9 rad |
-| Slot burn plans | each plan made again with its own J2 model, an eighth-order integrator and its own root finding | duration within 1e-5 of the plan's, direction within 1e-9 rad; measured 4.4e-10 and 7.7e-14 rad for the first burn |
+| Slot burn plans | each plan made again with its own J2 model, an eighth-order integrator and its own root finding | duration within 1e-5 of the plan's, direction within 1e-9 rad; measured 4.4e-10 and 7.6e-14 rad for the first burn |
 | The longitude gained | the classical mean longitude from Kepler's equation against the verdict's from equinoctial elements | 1e-9 rad |
 | The animations | the docking points as the docking animation draws them, each body turned by its own true attitude about its own centre of mass, against the gap and lateral offset the simulator writes | 1e-6 m on every line of the final approach |
-| The stack's wheel loop | the loop built again in Simulink, flown through the slew to the first slot burn's attitude, 60 min from the C++'s state | 0.01 deg in attitude, 0.1 N m s per wheel; measured 0.0023 deg and 0.0250 N m s |
+| The stack's wheel loop | the loop built again in Simulink, flown through the slew to the first slot burn's attitude, 60 min from the C++'s state | 0.01 deg in attitude, 0.1 N m s per wheel; measured 0.0023 deg and 0.0249 N m s |
 | The stack's burn loop | the loop built again in Simulink, flown through the first 300 s of the first slot burn | 0.005 deg between the two angles of +Z to the burn's direction; measured 0.0012 deg |
 
 The loops, their margins and the comparisons' figures: [the control loops](#the-loops-in-simulink).
@@ -521,19 +523,19 @@ What the campaign shows of the docking and the slot: B5, the docking within the 
 | B5 | lateral speed at contact [m/s] | at most 0.01 m/s | 1.54e-04 | 3.94e-04 | 75 | 3.9 % | 0 |
 | B5 | misalignment at contact [deg] | at most 1 deg | 0.0513 | 0.108 | 88 | 10.8 % | 0 |
 | B5 | relative rate at contact [deg/s] | at most 0.05 deg/s | 0.00170 | 0.00432 | 57 | 8.6 % | 0 |
-| B6 | time from capture to every rate below 0.05 deg/s [s] | at most 600 s | 10.0 | 15.2 | 83 | 2.5 % | 0 |
-| B6 | attitude thrusters' propellant to the take-over [kg] | at most 1 kg | 0.0828 | 0.119 | 49 | 11.9 % | 0 |
+| B6 | time from capture to every rate below 0.05 deg/s [s] | at most 600 s | 310.0 | 315.2 | 83 | 52.5 % | 0 |
+| B6 | attitude thrusters' propellant to the take-over [kg] | at most 1 kg | 0.0837 | 0.126 | 26 | 12.6 % | 0 |
 | B7 | Earth pointing error, largest component [deg] | at most 0.1 deg | 0.00219 | 0.00296 | 72 | 3.0 % | 0 |
-| B7 | largest wheel momentum from capture [% of capacity] | at most 80 % of capacity | 37.0 | 60.0 | 81 | 75.0 % | 0 |
-| B8 | slot burn 1: burn attitude error before ignition [deg] | at most 0.1 deg | 0.00293 | 0.00488 | 54 | 4.9 % | 0 |
+| B7 | largest wheel momentum from capture [% of capacity] | at most 80 % of capacity | 37.6 | 60.1 | 68 | 75.1 % | 0 |
+| B8 | slot burn 1: burn attitude error before ignition [deg] | at most 0.1 deg | 0.00293 | 0.00487 | 54 | 4.9 % | 0 |
 | B8 | slot burn 1: thrust axis error [deg] | at most 1 deg | 0.0246 | 0.108 | 79 | 10.8 % | 0 |
-| B8 | slot burn 2: burn attitude error before ignition [deg] | at most 0.1 deg | 0.00285 | 0.00389 | 73 | 3.9 % | 0 |
+| B8 | slot burn 2: burn attitude error before ignition [deg] | at most 0.1 deg | 0.00287 | 0.00389 | 73 | 3.9 % | 0 |
 | B8 | slot burn 2: thrust axis error [deg] | at most 1 deg | 0.0241 | 0.109 | 79 | 10.9 % | 0 |
 | B9 | mean longitude gained [deg] | 2.0 +/- 0.05 deg | 2.00 | 1.97 | 42 | 50.2 % | 0 |
-| B9 | semi-major axis [km] | 42,164.17 +/- 2 km | 42,164.1 | 42,162.7 | 81 | 75.5 % | 0 |
-| B9 | eccentricity | at most 0.001 | 2.00e-04 | 4.41e-04 | 82 | 44.1 % | 0 |
-| B10 | Earth pointing error over the last hour, largest component [deg] | at most 0.1 deg | 0.00408 | 0.00725 | 96 | 7.3 % | 0 |
-| B11 | propellant from T0 + 48 h [kg] | at most 45 kg | 24.9 | 28.6 | 75 | 63.6 % | 0 |
+| B9 | semi-major axis [km] | 42,164.17 +/- 2 km | 42,164.1 | 42,162.7 | 81 | 75.6 % | 0 |
+| B9 | eccentricity | at most 0.001 | 1.99e-04 | 4.42e-04 | 82 | 44.2 % | 0 |
+| B10 | Earth pointing error over the last hour, largest component [deg] | at most 0.1 deg | 0.00409 | 0.00725 | 96 | 7.2 % | 0 |
+| B11 | propellant from T0 + 48 h [kg] | at most 45 kg | 24.9 | 28.7 | 75 | 63.7 % | 0 |
 | B12 | linear momentum through the join, relative change | at most 1e-09 | 8.04e-17 | 2.24e-16 | 91 | 0.0 % | 0 |
 | B12 | angular momentum through the join, relative change | at most 1e-09 | 3.14e-16 | 9.63e-16 | 4 | 0.0 % | 0 |
 | B12 | client's quaternion norm error | below 1e-09 | 4.44e-16 | 4.44e-16 | 1 | 0.0 % | 0 |
@@ -567,7 +569,7 @@ Each 0.1 s cycle, the simulated world is carried forward under the actuator comm
 - **Every body is rigid, and the propellant with it.** Slosh is a real driver of thruster activity in a burn, and wings 25 and 31 m across have bending modes; the loops are slowed on the deployed wings and on the stack to stay below those modes, which is an assumption of the design, not a result.
 - **The launcher's stage flies a burn planned beforehand** on the simulation's own force model. A real stage steers in closed loop; its errors are represented by the error of its aim. The phasing of the transfer with the client's longitude is not flown.
 - **Thruster pulses are rectangular, the couples are ideal, and there is no plume.** Real valves have rise and tail-off times, a couple's two thrusts differ, which pushes the orbit, and the translation thrusters that brake the approach fire toward the client.
-- **The join is instantaneous.** A real mechanism captures, pulls in and latches over minutes, and its loads set the contact conditions; here the conditions are assumed.
+- **The join is instantaneous and rigid.** A real mechanism captures, pulls in and latches over minutes, and its loads set the contact conditions; here the conditions are assumed, and the five minutes for which the stack is left to turn freely stand for the time the mechanism takes.
 - **The lidar and the pose sensor are models of their outputs**, and the pose sensor works from any side and in any light. The orbit uplinks are models of the ground's answer, the true orbit plus an error, not an orbit determination from tracking.
 - **The accelerometer's bias is constant in a flight**, so the average the flight software takes in coast leaves only the instrument's noise; a real bias wanders with temperature.
 - **The flight software knows the client's nominal mass properties** and does not estimate the true ones after docking.

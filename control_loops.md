@@ -99,7 +99,7 @@ The two Simulink models above are built a second time by the same scripts from t
 | Case | Compared | Limit of the check | Measured |
 |---|---|---|---|
 | Stack slew, from Earth pointing to the first slot burn's attitude, 632 lines of the C++ history over 60 min | the angle between the Simulink attitude and the C++ true attitude | 0.01 deg | 0.0023 deg |
-| Stack slew | each wheel's momentum | 0.1 N m s | 0.0250 N m s |
+| Stack slew | each wheel's momentum | 0.1 N m s | 0.0249 N m s |
 | Stack burn, the first 300 s of the first slot burn, 3,001 lines 0.1 s apart | the angle between body +Z and the burn's direction, Simulink against the C++ | 0.005 deg | 0.0012 deg |
 | Stack burn | the largest such angle in the first 60 s | within 0.005 deg of each other | Simulink 0.0539 deg, C++ 0.0534 deg |
 | Stack burn | the angle from 120 s on, both runs | below 0.005 deg | at most 0.0012 deg |

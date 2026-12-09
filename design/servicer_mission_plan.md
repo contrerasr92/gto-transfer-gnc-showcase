@@ -25,8 +25,9 @@ of the transfer plan and releases it. The servicer flies that plan's transfer to
 height, deploys its solar wings and closes on its client: a two-tonne communications satellite
 at the end of its life, turning at 0.2 deg/s. The servicer measures the client's turn, flies
 round with it on the line of the client's docking point, closes and docks. The joined pair (the
-stack) keeps the client's turn; thrusters stop it, the wheels take over, and the stack is moved
-two degrees east along the geostationary belt and pointed at the Earth.
+stack) keeps the client's turn and is left to it for five minutes, the time a docking mechanism
+takes to make the joint rigid; then thrusters stop it, the wheels take over, and the stack is
+moved two degrees east along the geostationary belt and pointed at the Earth.
 
 | Quantity | Value |
 |---|---|
@@ -50,7 +51,8 @@ two degrees east along the geostationary belt and pointed at the Earth.
 4. A rendezvous by two-impulse transfers between hold points, flown on translation thrusters.
 5. A client's turn estimated and followed in attitude and in position, and a docking within
    stated contact conditions.
-6. The stack's rotation stopped on thrusters and taken over by wheels sized for the stack.
+6. The stack turning freely after capture, then its rotation stopped on thrusters and taken
+   over by wheels sized for the stack.
 7. The stack turned on its wheels, held on thrusters through two burns, and moved to its slot 2 deg east.
 8. The stack pointing at the Earth, nominally and in 100 dispersed runs.
 
@@ -248,7 +250,8 @@ Times from T0, the separation. The transfer's events are those of the transfer p
 | 78.8 h | The client's turn taken up | synchronisation |
 | 78.9 h to 79.4 h | Synchronised station | synchronisation |
 | 79.4 h to 79.65 h | Final approach and contact | final approach |
-| 79.65 h | Capture; the stack's rotation stopped | stack detumble |
+| 79.65 h | Capture; the stack turns freely for 5 min | stack coast |
+| 79.73 h | The stack's rotation stopped | stack detumble |
 | 79.85 h to 81.05 h | The wheels take over; slew to the Earth | stack hold, stack slew |
 | 81.0 h | Orbit uplink | stack slew or stack Earth pointing |
 | 82.0 h | Orbit uplink and the first slot-burn command | stack Earth pointing |
@@ -400,12 +403,21 @@ off the centre line in x and in y.
 
 | Source | Size | Where |
 |---|---|---|
-| Solar radiation and gravity-gradient torque on the stack | up to 5e-4 N m; 2 N m s a day | docked, always |
+| Solar radiation and gravity-gradient torque on the stack | up to 7.7e-4 N m; 2 N m s a day | docked, always |
 | A translation pair with the centre of mass 5 mm off its line | 0.1 N m while it fires | rendezvous burns |
 | The +Z pair on the stack, centre of mass 2.7 cm off | 0.53 N m about X and about Y | slot burns |
 | One minimum pulse of an attitude couple | 0.36 N m s about X, 0.42 N m s about Y and Z | unloading, stack detumble |
 | Momentum of the stack at capture | 204 N m s at 0.2 deg/s about X | capture |
 | Momentum the wheels carry while the servicer follows the client | 42 N m s at 0.2 deg/s about X | synchronisation |
+
+The environment's torque on the stack is the worst case of its two parts together. The
+radiation force on the stack's 136.9 m^2 (section 5.7) is 8.4e-4 N with the Sun at its nearest,
+and it acts 0.64 m from the stack's centre of mass at capture, along the stack: 5.3e-4 N m with
+the Sun square to the stack's long axis. The gravity gradient gives at most 3 mu / (2 r^3) times the
+difference of the largest and the smallest principal moments of inertia, with the long axis
+45 deg from the radius: 2.3e-4 N m on the ring and 2.4e-4 N m at the lowest point of the drift
+orbit (section 2.6). Over a day of Earth pointing most of it averages out, and 2 N m s is what
+stays.
 
 ---
 
@@ -499,6 +511,7 @@ The algorithms of the transfer plan (6), at the same 10 Hz, and:
 | Position hold | gyro, star trackers, lidar, pose sensor | wheels, translation thrusters | T0 + 78.0 h, with the client's rotation estimated |
 | Synchronisation | gyro, star trackers, pose sensor | wheels, translation thrusters | on station for one turn of the client within the limits of criterion B4 |
 | Final approach | gyro, star trackers, pose sensor | wheels, translation thrusters | contact |
+| Stack coast | gyro, star trackers | none | 300 s after capture |
 | Stack detumble | gyro | attitude thrusters | every rate below 0.05 deg/s for 30 s |
 | Stack hold, stack slew, stack Earth pointing | gyro, star trackers | wheels | as the transfer plan's hold, slew and Earth pointing |
 | Stack burn | gyro, star trackers, accelerometer | the +Z translation pair, attitude thrusters | measured delta-V reaches the target |
@@ -742,10 +755,24 @@ and a pair at 0.74 wn with a damping ratio of 0.83.
 ### 6.7 After contact
 
 The flight software learns of capture from the docking mechanism's latch signal, which it has
-from the first cycle after the join. At capture the translation thrusters stop and the stack
-detumble starts: the attitude couples take out the stack's rate. When every rate has stayed
-below 0.05 deg/s for 30 s the wheels take over, bring the stack to rest on the braking ramp of
-the stack's slew limits, hold it, and turn it to the Earth.
+from the first cycle after the join. At capture the translation thrusters stop, and the stack
+coast starts: for 300 s the flight software commands nothing. No thruster fires, the wheels are
+given no torque and keep their momentum, and the stack turns freely with the angular momentum
+that the two spacecraft brought to it. A real mechanism takes minutes from capture to a rigid
+joint (section 11), and a thruster fired in that time would load a joint that is not yet made;
+the coast stands for that time, and it shows the stack's own motion before any control acts on
+it. At 0.2 deg/s the stack turns through 60 deg in the coast, and at the 0.1 to 0.3 deg/s of
+section 8 through 30 to 90 deg. The client turns about its axis of largest inertia, which is
+the stack's as well (section 3.7), so the turn stays close to that axis, while the rate across
+it wanders by some hundredths of a degree per second: the free motion of a body whose turn is
+not exactly about a principal axis and whose wheels carry momentum. The stack's angular
+momentum, body and wheels, changes in the coast only by the environment's torque, at most
+0.23 N m s (section 3.8). The attitude filter runs through the coast, and the momentum
+unloading does not start in it. The coast's 300 s count in the ten minutes of criterion B6.
+
+Then the stack detumble starts: the attitude couples take out the stack's rate. When every
+rate has stayed below 0.05 deg/s for 30 s the wheels take over, bring the stack to rest on the
+braking ramp of the stack's slew limits, hold it, and turn it to the Earth.
 
 ### 6.8 Slot-move guidance
 
@@ -842,7 +869,7 @@ hosted run.
 | 10. Client, relative motion, translation | the client's orbit and rotation, the translation thrusters, the relative uplink, the lidar and the pose sensor, relative telemetry | the client's torque-free rotation conserves momentum and energy and agrees with SciPy; relative motion agrees with the closed form and with Python; a translation burn obeys the rocket equation; each sensor's errors have their stated size |
 | 11. Relative navigation and rendezvous | the client's orbit on board, the relative filter, leg targeting, burns on translation thrusters, target pointing, the three legs | B2 met; B3 met on the lidar; the filter consistent with its covariance |
 | 12. Proximity and docking | the client rotation filter, position control, the transfer to the station, the synchronised station, the final approach, contact and the join | B3 met on the pose sensor; B4, B5 and the join of B12 met |
-| 13. Docked operations | the stack's mass properties on board, stack detumble, the wheels' take-over, stack slews, slot-move guidance and burns, Earth pointing, the mission report and verdict | B6 to B11 met in the nominal mission |
+| 13. Docked operations | the stack's mass properties on board, the stack coast, stack detumble, the wheels' take-over, stack slews, slot-move guidance and burns, Earth pointing, the mission report and verdict | B6 to B11 met in the nominal mission |
 | 14. Simulink | the wheel loop with wings deployed and docked, the stack burn loop | margins met; a stack slew agrees with the C++ |
 | 15. Monte Carlo and showcase | 100 dispersed missions, figures, animations of the docking and of the stack, the showcase, a release | B13 met or its misses reported; showcase built |
 
@@ -859,8 +886,9 @@ Those of the transfer plan (11) where they apply, and:
   of section 6.6 are meant to stay below; that is an assumption of the design, not a result.
 - The wings deploy in one step and do not turn to follow the Sun.
 - No plume: the translation thrusters that brake the approach fire toward the client.
-- The join is instantaneous. A real mechanism captures, pulls in and latches over minutes, and
-  its loads set the contact conditions; here the conditions are assumed.
+- The join is instantaneous and rigid. A real mechanism captures, pulls in and latches over
+  minutes, and its loads set the contact conditions; here the conditions are assumed, and the
+  300 s of the stack coast (section 6.7) stand for the time the mechanism takes.
 - The lidar and the pose sensor are models of their outputs. The pose sensor works from any
   side and in any light.
 - The approach is not designed to be passively safe, and no failure is simulated.

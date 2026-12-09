@@ -52,19 +52,19 @@ Each case is judged as the servicer's mission report judges the nominal mission 
 | B5 | lateral speed at contact [m/s] | at most 0.01 m/s | 1.54e-04 | 3.94e-04 | 75 | 3.9 % | 0 |
 | B5 | misalignment at contact [deg] | at most 1 deg | 0.0513 | 0.108 | 88 | 10.8 % | 0 |
 | B5 | relative rate at contact [deg/s] | at most 0.05 deg/s | 0.00170 | 0.00432 | 57 | 8.6 % | 0 |
-| B6 | time from capture to every rate below 0.05 deg/s [s] | at most 600 s | 10.0 | 15.2 | 83 | 2.5 % | 0 |
-| B6 | attitude thrusters' propellant to the take-over [kg] | at most 1 kg | 0.0828 | 0.119 | 49 | 11.9 % | 0 |
+| B6 | time from capture to every rate below 0.05 deg/s [s] | at most 600 s | 310 | 315 | 83 | 52.5 % | 0 |
+| B6 | attitude thrusters' propellant to the take-over [kg] | at most 1 kg | 0.0837 | 0.126 | 26 | 12.6 % | 0 |
 | B7 | Earth pointing error, largest component [deg] | at most 0.1 deg | 0.00219 | 0.00296 | 72 | 3.0 % | 0 |
-| B7 | largest wheel momentum from capture [% of capacity] | at most 80 % of capacity | 37.0 | 60.0 | 81 | 75.0 % | 0 |
-| B8 | slot burn 1: burn attitude error before ignition [deg] | at most 0.1 deg | 0.00293 | 0.00488 | 54 | 4.9 % | 0 |
+| B7 | largest wheel momentum from capture [% of capacity] | at most 80 % of capacity | 37.6 | 60.1 | 68 | 75.1 % | 0 |
+| B8 | slot burn 1: burn attitude error before ignition [deg] | at most 0.1 deg | 0.00293 | 0.00487 | 54 | 4.9 % | 0 |
 | B8 | slot burn 1: thrust axis error [deg] | at most 1 deg | 0.0246 | 0.108 | 79 | 10.8 % | 0 |
-| B8 | slot burn 2: burn attitude error before ignition [deg] | at most 0.1 deg | 0.00285 | 0.00389 | 73 | 3.9 % | 0 |
+| B8 | slot burn 2: burn attitude error before ignition [deg] | at most 0.1 deg | 0.00287 | 0.00389 | 73 | 3.9 % | 0 |
 | B8 | slot burn 2: thrust axis error [deg] | at most 1 deg | 0.0241 | 0.109 | 79 | 10.9 % | 0 |
 | B9 | mean longitude gained [deg] | 2.0 +/- 0.05 deg | 2.0007 | 1.9749 | 42 | 50.2 % | 0 |
-| B9 | semi-major axis [km] | 42,164.17 +/- 2 km | 42,164.14 | 42,162.66 | 81 | 75.5 % | 0 |
-| B9 | eccentricity | at most 0.001 | 2.00e-04 | 4.41e-04 | 82 | 44.1 % | 0 |
-| B10 | Earth pointing error over the last hour, largest component [deg] | at most 0.1 deg | 0.00408 | 0.00725 | 96 | 7.3 % | 0 |
-| B11 | propellant from T0 + 48 h [kg] | at most 45 kg | 24.9 | 28.6 | 75 | 63.6 % | 0 |
+| B9 | semi-major axis [km] | 42,164.17 +/- 2 km | 42,164.14 | 42,162.66 | 81 | 75.6 % | 0 |
+| B9 | eccentricity | at most 0.001 | 1.99e-04 | 4.42e-04 | 82 | 44.2 % | 0 |
+| B10 | Earth pointing error over the last hour, largest component [deg] | at most 0.1 deg | 0.00409 | 0.00725 | 96 | 7.2 % | 0 |
+| B11 | propellant from T0 + 48 h [kg] | at most 45 kg | 24.9 | 28.7 | 75 | 63.7 % | 0 |
 | B12 | linear momentum through the join, relative change | at most 1e-09 | 8.04e-17 | 2.24e-16 | 91 | 0.0 % | 0 |
 | B12 | angular momentum through the join, relative change | at most 1e-09 | 3.14e-16 | 9.63e-16 | 4 | 0.0 % | 0 |
 | B12 | client's quaternion norm error | below 1e-09 | 4.44e-16 | 4.44e-16 | 1 | 0.0 % | 0 |
@@ -106,7 +106,7 @@ B4's station error, the docking point's largest distance from its station over t
 
 ### The time to the stack's Earth pointing
 
-From the transfer to the station's start t_0 (T0 + 78.00 h) to the stack's first line in Earth pointing takes 1.78 to 3.41 h (median 2.50 h; correlation with the client's rate -0.47). The time holds the wait on the station's circle, the turn counted on station, which lasts at least one turn of the client, the final approach, the detumble and the slew to the Earth. 100 cases are in Earth pointing before the first slot burn's command at T0 + 82.0 h, the latest of them (case 53) 0.59 h before it.
+From the transfer to the station's start t_0 (T0 + 78.00 h) to the stack's first line in Earth pointing takes 1.91 to 3.34 h (median 2.61 h; correlation with the client's rate -0.43). The time holds the wait on the station's circle, the turn counted on station, which lasts at least one turn of the client, the final approach, the stack coast, the detumble and the slew to the Earth. 100 cases are in Earth pointing before the first slot burn's command at T0 + 82.0 h, the latest of them (case 53) 0.66 h before it.
 
 ![The time to the stack's Earth pointing](figures/earth_pointing_time.png)
 
@@ -125,14 +125,14 @@ Each time is the first line on which the event is seen (T0 + hh:mm:ss); the slot
 | the transfer to the station's start t_0 | 78:00:00 | 78:00:00 | 78:00:00 |
 | `ready`, one turn counted on station | 79:00:47 | 79:19:13 | 80:11:09 |
 | contact | 79:13:51 | 79:32:16 | 80:24:13 |
-| the wheels' take-over of the stack | 79:14:35 | 79:32:56 | 80:24:46 |
-| the stack's first line in Earth pointing | 79:46:48 | 80:29:58 | 81:24:42 |
+| the wheels' take-over of the stack | 79:19:35 | 79:37:56 | 80:29:46 |
+| the stack's first line in Earth pointing | 79:54:48 | 80:36:46 | 81:20:16 |
 | slot burn 1, ignition | 83:50:58 | 83:51:03 | 83:51:10 |
 | slot burn 1, cut-off | 84:08:16 | 84:08:53 | 84:10:20 |
 | slot burn 2, ignition | 107:39:05 | 107:39:10 | 107:39:20 |
 | slot burn 2, cut-off | 107:56:21 | 107:56:58 | 107:58:23 |
 
-The propellant from T0 + 48 h by phase [kg], which adds up to B11's (median 24.9 kg, largest 28.6 kg of 45). A phase's propellant is a difference of the true propellant left at its two ends, so a phase in which no thruster fires shows that difference's rounding, of order 1e-9 kg; it is written 0 below 1e-06 kg:
+The propellant from T0 + 48 h by phase [kg], which adds up to B11's (median 24.9 kg, largest 28.7 kg of 45). A phase's propellant is a difference of the true propellant left at its two ends, so a phase in which no thruster fires shows that difference's rounding, of order 1e-9 kg; it is written 0 below 1e-06 kg:
 
 | Phase | Smallest | Median | Largest |
 |---|---|---|---|
@@ -142,12 +142,12 @@ The propellant from T0 + 48 h by phase [kg], which adds up to B11's (median 24.9
 | the inspection hold, to t_0 | 0.0850 | 0.0984 | 0.109 |
 | the transfer to the station and the station, to the final approach | 0.672 | 1.12 | 1.63 |
 | the final approach, to contact | 0.131 | 0.324 | 0.486 |
-| the stack's detumble, to the take-over | 0.0375 | 0.0825 | 0.118 |
+| the stack coast and the stack's detumble, from contact to the take-over | 0.0374 | 0.0842 | 0.126 |
 | slot burn 1, the +Z pair | 7.42 | 7.56 | 7.68 |
-| slot burn 1, the attitude couples | 0.0280 | 0.200 | 0.546 |
+| slot burn 1, the attitude couples | 0.0277 | 0.199 | 0.544 |
 | slot burn 2, the +Z pair | 7.37 | 7.54 | 7.70 |
-| slot burn 2, the attitude couples | 0.0268 | 0.199 | 0.546 |
-| the stack besides the slot burns, from the take-over to the end | 0 | 0 | 0.0439 |
+| slot burn 2, the attitude couples | 0.0280 | 0.200 | 0.548 |
+| the stack besides the slot burns, from the take-over to the end | 0 | 0 | 0.0443 |
 
 ## How much of a row is the machine's
 
@@ -197,19 +197,19 @@ The nominal mission is flown as a case, and twice more with `srp_coefficient` ch
 | B5 | lateral speed at contact [m/s] | 5.51e-05 | 8.20e-09 | 8.2e-05 % | 0 |
 | B5 | misalignment at contact [deg] | 0.0850 | 1.52e-06 | 0.00015 % | 0 |
 | B5 | relative rate at contact [deg/s] | 0.00287 | 8.25e-08 | 0.00016 % | 0 |
-| B6 | time from capture to every rate below 0.05 deg/s [s] | 9.30 | 0 | 0 % | 0 |
-| B6 | attitude thrusters' propellant to the take-over [kg] | 0.0764 | 1.53e-07 | 1.5e-05 % | 0 |
-| B7 | Earth pointing error, largest component [deg] | 0.00269 | 9.13e-07 | 0.00091 % | 0 |
-| B7 | largest wheel momentum from capture [% of capacity] | 30.7 | 0.206 | 0.26 % | 0 |
-| B8 | slot burn 1: burn attitude error before ignition [deg] | 0.00343 | 3.23e-08 | 3.2e-05 % | 0 |
-| B8 | slot burn 1: thrust axis error [deg] | 0.0500 | 1.70e-07 | 1.7e-05 % | 0 |
-| B8 | slot burn 2: burn attitude error before ignition [deg] | 0.00287 | 7.18e-07 | 0.00072 % | 0 |
-| B8 | slot burn 2: thrust axis error [deg] | 0.0502 | 1.68e-07 | 1.7e-05 % | 0 |
-| B9 | mean longitude gained [deg] | 2.0196 | 9.88e-09 | 2e-05 % | 0 |
-| B9 | semi-major axis [km] | 42,164.60 | 1.26e-04 | 0.0063 % | 0 |
-| B9 | eccentricity | 2.53e-04 | 1.06e-10 | 1.1e-05 % | 0 |
-| B10 | Earth pointing error over the last hour, largest component [deg] | 0.00433 | 1.11e-07 | 0.00011 % | 0 |
-| B11 | propellant from T0 + 48 h [kg] | 26.1 | 0.00450 | 0.01 % | 0 |
+| B6 | time from capture to every rate below 0.05 deg/s [s] | 309 | 0 | 0 % | 0 |
+| B6 | attitude thrusters' propellant to the take-over [kg] | 0.0781 | 5.49e-05 | 0.0055 % | 0 |
+| B7 | Earth pointing error, largest component [deg] | 0.00269 | 8.20e-07 | 0.00082 % | 0 |
+| B7 | largest wheel momentum from capture [% of capacity] | 34.2 | 0.355 | 0.44 % | 0 |
+| B8 | slot burn 1: burn attitude error before ignition [deg] | 0.00344 | 5.05e-07 | 0.0005 % | 0 |
+| B8 | slot burn 1: thrust axis error [deg] | 0.0500 | 4.94e-07 | 4.9e-05 % | 0 |
+| B8 | slot burn 2: burn attitude error before ignition [deg] | 0.00286 | 4.99e-07 | 0.0005 % | 0 |
+| B8 | slot burn 2: thrust axis error [deg] | 0.0502 | 3.79e-07 | 3.8e-05 % | 0 |
+| B9 | mean longitude gained [deg] | 2.0196 | 6.53e-09 | 1.3e-05 % | 0 |
+| B9 | semi-major axis [km] | 42,164.60 | 8.16e-05 | 0.0041 % | 0 |
+| B9 | eccentricity | 2.53e-04 | 3.71e-11 | 3.7e-06 % | 0 |
+| B10 | Earth pointing error over the last hour, largest component [deg] | 0.00433 | 4.87e-07 | 0.00049 % | 0 |
+| B11 | propellant from T0 + 48 h [kg] | 26.1 | 0.00229 | 0.0051 % | 0 |
 | B12 | linear momentum through the join, relative change | 8.01e-17 | 6.98e-23 | 7e-12 % | 0 |
 | B12 | angular momentum through the join, relative change | 2.18e-16 | 3.39e-17 | 3.4e-06 % | 0 |
 | B12 | client's quaternion norm error | 4.44e-16 | 0 | 0 % | 0 |
@@ -316,4 +316,4 @@ Each case draws its own dispersions (`python/gto_tools/servicer_monte_carlo.py`,
 | Python and packages | Python 3.10.9, numpy 1.25.2, scipy 1.15.3, matplotlib 3.8.2 |
 | Compiler | Apple clang version 16.0.0 (clang-1600.0.26.6); flags -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off |
 | Machine | Apple M1, 8 GB |
-| Run time | 23.3 min for the campaign, about 27 s of one worker per flight |
+| Run time | 29.8 min for the campaign, about 35 s of one worker per flight |
