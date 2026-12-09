@@ -609,7 +609,7 @@ From t_b to the first slot burn's slew at 82:50:58: the size of the attitude's e
 
 ## The slot move
 
-From T0 + 82.0 h the ground moves the stack 2.0 deg east along the geostationary ring (servicer plan, sections 2.6 and 6.8) with two burns of the +Z translation pair, each commanded with an orbit uplink in the same cycle: the first against the velocity to a lower, faster drift orbit, the second along it, at the same place a drift later, back to the geostationary radius. The flight software plans each burn on board when the command arrives: from the on-board orbit it coasts its own model (point-mass gravity and J2) to the burn's middle t_m, takes the thrust direction d along or against the velocity there, and finds the duration T whose burn, centred on t_m with the pair's 2 F along d and the mass falling, leaves the semi-major axis a_T asked, by the secant method from the impulsive guess.
+From T0 + 82.0 h the ground moves the stack 2.0 deg east in geostationary orbit (servicer plan, sections 2.6 and 6.8) with two burns of the +Z translation pair, each commanded with an orbit uplink in the same cycle: the first against the velocity to a lower, faster drift orbit, the second along it, at the same place a drift later, back to the geostationary radius. The flight software plans each burn on board when the command arrives: from the on-board orbit it coasts its own model (point-mass gravity and J2) to the burn's middle t_m, takes the thrust direction d along or against the velocity there, and finds the duration T whose burn, centred on t_m with the pair's 2 F along d and the mass falling, leaves the semi-major axis a_T asked, by the secant method from the impulsive guess.
 
 | Burn | Command | Sense | a_0 to a_T | Middle | Ignition | Duration | Delta-V | Steps, residual |
 |---|---|---|---|---|---|---|---|---|
@@ -778,4 +778,4 @@ The pointing error and the wheels from 10 min before the deployment at 47.000 h 
 | Python and packages | Python 3.10.9, numpy 1.25.2, scipy 1.15.3, matplotlib 3.8.2 |
 | Compiler | Apple clang version 16.0.0 (clang-1600.0.26.6); flags -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off |
 | Machine | Apple M1, 8 GB |
-| Run time | flying the 134 h mission took 22.3 s; the whole command, the short runs and the figures included, 43 s |
+| Run time | flying the 134 h mission took 22.1 s; the whole command, the short runs and the figures included, 43 s |

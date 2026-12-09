@@ -428,7 +428,7 @@ radiation force on the stack's 136.9 m^2 (section 5.7) is 8.4e-4 N with the Sun 
 and it acts 0.64 m from the stack's centre of mass at capture, along the stack: 5.3e-4 N m with
 the Sun square to the stack's long axis. The gravity gradient gives at most 3 mu / (2 r^3) times the
 difference of the largest and the smallest principal moments of inertia, with the long axis
-45 deg from the radius: 2.3e-4 N m on the ring and 2.4e-4 N m at the lowest point of the drift
+45 deg from the radius: 2.3e-4 N m at geostationary altitude and 2.4e-4 N m at the lowest point of the drift
 orbit (section 2.6). Over a day of Earth pointing most of it averages out, and 2 N m s is what
 stays.
 

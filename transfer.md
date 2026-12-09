@@ -12,12 +12,12 @@ Every one of the 100 dispersed missions of the Monte Carlo campaign meets every 
 
 The mission plan fixes nine acceptance criteria, A1 to A9, before any code ran: A1 to A8 are judged on the nominal mission, A9 on the Monte Carlo campaign. The nominal mission flies a typical delivery: an apogee 80 km low and an argument of perigee 0.2 deg off the launcher's target, a tip-off of (1.5, -2.0, 1.0) deg/s, and an engine whose line of action is 5 mm off and 0.2 deg tilted. All 8 criteria judged on it, A1 to A8, are met.
 
-- **The tumble is stopped.** Every body rate is below 0.05 deg/s 13 s after the thrusters are enabled, on the gyro alone (A1: within 600 s).
-- **The attitude is known.** Five minutes after the star tracker locks, the filter's attitude error is at most 0.0024 deg per axis, and its gyro bias error at most 0.0262 deg/h after 30 min (A2: 0.02 deg and 0.05 deg/h).
-- **The pointing is held.** In cruise on the wheels the pointing error is at most 0.0055 deg per axis (A3: 0.05 deg). In the burns, on thrusters, the thrust axis stays within 0.243 deg of the commanded axis in the first 30 s and within 0.027 deg after (A5: 2 deg and 0.5 deg).
-- **The orbit is reached.** Three apogee burns and one perigee trim, each planned on board. 60 s after the last cut-off the semi-major axis is 42,163.66 km against 42,164.17 km, the eccentricity 2.8e-05 and the inclination 0.0070 deg (A6: within 50 km, 0.005, 0.15 deg).
-- **The propellant suffices.** 1,408.4 kg used, 9.4 kg of it by the attitude thrusters; 391.6 kg is left for the years on station (A7: at most 1,440 kg used).
-- **The design holds under dispersion.** Over the 100 missions of the campaign the largest semi-major axis error is 10.4 km (A6: 50 km) and the largest propellant use 1,429.5 kg (A7: 1,440 kg).
+- **The tumble is stopped.** Every body rate is below 0.05 deg/s 13 s after the thrusters are enabled, on the gyro alone.
+- **The attitude is known.** Five minutes after the star tracker locks, the filter's attitude error is at most 0.0024 deg per axis, and its gyro bias error at most 0.0262 deg/h after 30 min.
+- **The pointing is held.** In cruise on the wheels the pointing error is at most 0.0055 deg per axis. In the burns, on thrusters, the thrust axis stays within 0.243 deg of the commanded axis in the first 30 s and within 0.027 deg after.
+- **The orbit is reached.** Three apogee burns and one perigee trim, each planned on board. 60 s after the last cut-off the semi-major axis is 42,163.66 km against 42,164.17 km, the eccentricity 2.8e-05 and the inclination 0.0070 deg.
+- **The propellant suffices.** 1,408.4 kg used, 9.4 kg of it by the attitude thrusters; 391.6 kg is left for the years on station.
+- **The design holds under dispersion.** Over the 100 missions of the campaign the largest semi-major axis error is 10.4 km and the largest propellant use 1,429.5 kg.
 
 ## The mission
 
