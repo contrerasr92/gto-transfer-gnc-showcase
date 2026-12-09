@@ -40,7 +40,8 @@ moved two degrees east along the geostationary belt and pointed at the Earth.
 | Stack | 3,760 kg, 9.0 m long, largest moment of inertia 58,500 kg m^2 |
 | Wheels | four in a pyramid, 100 N m s and 0.2 N m each |
 | Slot move | 2.0 deg east in one revolution: two burns of 5.7 m/s |
-| Simulated time | 110 h 50 min |
+| At the slot | one revolution pointing at the Earth after the move |
+| Simulated time | 134 h 50 min |
 
 ### What the simulation must show
 
@@ -54,7 +55,8 @@ moved two degrees east along the geostationary belt and pointed at the Earth.
 6. The stack turning freely after capture, then its rotation stopped on thrusters and taken
    over by wheels sized for the stack.
 7. The stack turned on its wheels, held on thrusters through two burns, and moved to its slot 2 deg east.
-8. The stack pointing at the Earth, nominally and in 100 dispersed runs.
+8. The stack at its new slot for one revolution, pointing at the Earth on its wheels, nominally
+   and in 100 dispersed runs.
 
 ### Out of scope
 
@@ -227,6 +229,15 @@ engine, so the engine's 0.2 deg of tilt alone gives 6.3 N m, and a client's cent
 closed form of the engine's line). The +Z pair gives 0.53 N m at the same offset, which the
 couples hold with a few per cent of their time.
 
+**A day at the slot.** After the second burn the stack turns back to the Earth, and the mission
+goes on for one more revolution, to T0 + 134 h. It shows the stack as it works from then on: at
+its new slot, pointing at the Earth on its wheels, which take up the environment's torque
+(section 3.8) as the stack goes round. The ground uplinks the orbit once more at T0 + 110 h, as
+it does after a manoeuvre, and the day at the slot is counted from that uplink. Criterion B10
+judges the last hour of the day, B7's wheel momentum and B11's propellant run to its end, and
+the report gives the pointing on every line of the revolution. The stack's place is not kept in
+that day (section 11).
+
 ### 2.7 Timeline
 
 Times from T0, the separation. The transfer's events are those of the transfer plan (2.4).
@@ -262,7 +273,9 @@ Times from T0, the separation. The transfer's events are those of the transfer p
 | 106.65 h | Slew to the second burn attitude | stack slew |
 | 107.65 h to 107.95 h | Slot burn 2, along the velocity | stack burn |
 | 107.95 h | The wheels take over; slew back to the Earth | stack hold, stack slew, stack Earth pointing |
-| 110.0 h | End of the simulated mission | |
+| 110.0 h | Orbit uplink | stack Earth pointing |
+| 110.0 h to 134.0 h | One revolution at the new slot | stack Earth pointing |
+| 134.0 h | End of the simulated mission | |
 
 ---
 
@@ -554,7 +567,8 @@ Between two uplinks the on-board orbit carries what the accelerometer leaves of 
 the last apogee burn some 0.1 m/s, which is 2.7 km of semi-major axis and 26 km along the orbit in
 each revolution, some tens of kilometres and up to 0.1 deg of Earth pointing a day and a half
 later. The ground therefore uplinks the orbit at T0 + 81.0 h, when the docking is over and before
-the stack's pointing is judged (B7), and with each slot-burn command.
+the stack's pointing is judged (B7), with each slot-burn command, and at T0 + 110 h, after the
+second slot burn, for the day at the slot (section 2.6).
 
 **The client's orbit** is propagated on board from its uplink with the same point-mass and J2
 model.
@@ -869,7 +883,7 @@ hosted run.
 | 10. Client, relative motion, translation | the client's orbit and rotation, the translation thrusters, the relative uplink, the lidar and the pose sensor, relative telemetry | the client's torque-free rotation conserves momentum and energy and agrees with SciPy; relative motion agrees with the closed form and with Python; a translation burn obeys the rocket equation; each sensor's errors have their stated size |
 | 11. Relative navigation and rendezvous | the client's orbit on board, the relative filter, leg targeting, burns on translation thrusters, target pointing, the three legs | B2 met; B3 met on the lidar; the filter consistent with its covariance |
 | 12. Proximity and docking | the client rotation filter, position control, the transfer to the station, the synchronised station, the final approach, contact and the join | B3 met on the pose sensor; B4, B5 and the join of B12 met |
-| 13. Docked operations | the stack's mass properties on board, the stack coast, stack detumble, the wheels' take-over, stack slews, slot-move guidance and burns, Earth pointing, the mission report and verdict | B6 to B11 met in the nominal mission |
+| 13. Docked operations | the stack's mass properties on board, the stack coast, stack detumble, the wheels' take-over, stack slews, slot-move guidance and burns, Earth pointing, the day at the slot, the mission report and verdict | B6 to B11 met in the nominal mission |
 | 14. Simulink | the wheel loop with wings deployed and docked, the stack burn loop | margins met; a stack slew agrees with the C++ |
 | 15. Monte Carlo and showcase | 100 dispersed missions, figures, animations of the docking and of the stack, the showcase, a release | B13 met or its misses reported; showcase built |
 
@@ -882,6 +896,9 @@ Those of the transfer plan (11) where they apply, and:
 - The stage's guidance is a burn planned beforehand on the simulation's own force model. A real
   stage steers in closed loop; its errors are represented by the error of its aim.
 - The phasing of the transfer with the client's longitude is not flown (section 2.3).
+- The stack's place at the slot is not kept. No station-keeping burn is made, and over the day
+  at the slot the stack moves with what the two slot burns leave: the orbit's eccentricity,
+  which swings its longitude once a revolution, and the drift of its semi-major axis.
 - Every body is rigid. Deployed wings 25 and 31 m across have bending modes that the slow loops
   of section 6.6 are meant to stay below; that is an assumption of the design, not a result.
 - The wings deploy in one step and do not turn to follow the Sun.

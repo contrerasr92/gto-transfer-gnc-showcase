@@ -63,13 +63,15 @@ Each case is judged as the servicer's mission report judges the nominal mission 
 | B9 | mean longitude gained [deg] | 2.0 +/- 0.05 deg | 2.0007 | 1.9749 | 42 | 50.2 % | 0 |
 | B9 | semi-major axis [km] | 42,164.17 +/- 2 km | 42,164.14 | 42,162.66 | 81 | 75.6 % | 0 |
 | B9 | eccentricity | at most 0.001 | 1.99e-04 | 4.42e-04 | 82 | 44.2 % | 0 |
-| B10 | Earth pointing error over the last hour, largest component [deg] | at most 0.1 deg | 0.00409 | 0.00725 | 96 | 7.2 % | 0 |
+| B10 | Earth pointing error over the last hour, largest component [deg] | at most 0.1 deg | 0.0245 | 0.0411 | 100 | 41.1 % | 0 |
 | B11 | propellant from T0 + 48 h [kg] | at most 45 kg | 24.9 | 28.7 | 75 | 63.7 % | 0 |
 | B12 | linear momentum through the join, relative change | at most 1e-09 | 8.04e-17 | 2.24e-16 | 91 | 0.0 % | 0 |
 | B12 | angular momentum through the join, relative change | at most 1e-09 | 3.14e-16 | 9.63e-16 | 4 | 0.0 % | 0 |
 | B12 | client's quaternion norm error | below 1e-09 | 4.44e-16 | 4.44e-16 | 1 | 0.0 % | 0 |
 
 Cases meeting each criterion, of 100: A1 100, A2 100, A3 100, A4 100, A5 100, A6 100, A7 100, A8 100, B1 100, B2 100, B3 94, B4 98, B5 100, B6 100, B7 100, B8 100, B9 100, B10 100, B11 100, B12 100. A8 and B12, numerical health, are judged on each case too and are not part of B13.
+
+Each mission ends with a day at the new slot, one revolution pointing at the Earth on the wheels from the orbit uplink at T0 + 110.0 h to the end at T0 + 134.0 h (servicer plan, section 2.6), whose last hour B10 judges. Over the whole day, on every line, the largest component of the error of the true attitude to the Earth-pointing frame of the true orbit (the summary's `day_error_deg`, a quantity reported per case, not a criterion) is 0.00630 to 0.0412 deg (median 0.0251 deg, the largest in case 100) in the 100 of 100 cases that fly the day.
 
 ## Every miss
 
@@ -208,7 +210,7 @@ The nominal mission is flown as a case, and twice more with `srp_coefficient` ch
 | B9 | mean longitude gained [deg] | 2.0196 | 6.53e-09 | 1.3e-05 % | 0 |
 | B9 | semi-major axis [km] | 42,164.60 | 8.16e-05 | 0.0041 % | 0 |
 | B9 | eccentricity | 2.53e-04 | 3.71e-11 | 3.7e-06 % | 0 |
-| B10 | Earth pointing error over the last hour, largest component [deg] | 0.00433 | 4.87e-07 | 0.00049 % | 0 |
+| B10 | Earth pointing error over the last hour, largest component [deg] | 0.0269 | 2.51e-07 | 0.00025 % | 0 |
 | B11 | propellant from T0 + 48 h [kg] | 26.1 | 0.00229 | 0.0051 % | 0 |
 | B12 | linear momentum through the join, relative change | 8.01e-17 | 6.98e-23 | 7e-12 % | 0 |
 | B12 | angular momentum through the join, relative change | 2.18e-16 | 3.39e-17 | 3.4e-06 % | 0 |
@@ -316,4 +318,4 @@ Each case draws its own dispersions (`python/gto_tools/servicer_monte_carlo.py`,
 | Python and packages | Python 3.10.9, numpy 1.25.2, scipy 1.15.3, matplotlib 3.8.2 |
 | Compiler | Apple clang version 16.0.0 (clang-1600.0.26.6); flags -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off |
 | Machine | Apple M1, 8 GB |
-| Run time | 29.8 min for the campaign, about 35 s of one worker per flight |
+| Run time | 70.8 min for the campaign, about 82 s of one worker per flight |

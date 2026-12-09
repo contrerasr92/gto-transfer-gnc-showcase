@@ -1,10 +1,10 @@
 # Servicing a satellite in geostationary orbit: guidance, navigation and control
 
-A simulation, in six degrees of freedom with the attitude as a quaternion and its flight software in the loop, of a servicing mission. A servicer leaves a circular parking orbit 253 km up, flies the transfer to the geostationary ring, meets a client satellite that turns at 0.2 deg/s, docks to it, stops the stack's rotation, moves the stack 2.02 deg east along the ring and points it at the Earth; the nominal mission meets 20 of the 20 criteria it is judged on.
+A simulation, in six degrees of freedom with the attitude as a quaternion and its flight software in the loop, of a servicing mission. A servicer leaves a circular parking orbit 253 km up, flies the transfer to the geostationary ring, meets a client satellite that turns at 0.2 deg/s, docks to it, stops the stack's rotation, moves the stack 2.02 deg east along the ring, and flies one revolution at the new slot pointing at the Earth; the nominal mission meets 20 of the 20 criteria it is judged on.
 Of the 100 dispersed servicing missions of its Monte Carlo campaign, 92 meet every criterion and 8 miss at least one (B3 in 6, B4 in 2), so the campaign's criterion, B13, is missed; all 100 dock within the contact conditions and reach the slot.
 The transfer flown on its own, by the bus the servicer is built on, has [a page of its own](transfer.md) and its own campaign, which judges criterion A9: 100 of 100 dispersed missions meet every criterion A1 to A7, so A9 is met.
 
-[The mission in order](#the-mission-in-order): [1. parking orbit](#1-from-the-parking-orbit-to-the-transfer-orbit) · [2. transfer](#2-the-transfer-to-the-geostationary-ring) · [3. rendezvous](#3-the-rendezvous) · [4. station and docking](#4-the-station-and-the-docking) · [5. stopping the turn](#5-stopping-the-turn) · [6. slot](#6-the-move-to-the-slot) · [7. Earth pointing](#7-pointing-at-the-earth) · [The control loops](#the-control-loops) · [The equations](#the-equations) · [The servicing mission](#the-servicing-mission): [the result in brief](#the-result-in-brief) · [sizing the wheels](#sizing-the-wheels-for-the-docked-stack) · [what is hard](#what-is-hard-about-it-and-what-is-done) · [how it is checked](#how-the-results-are-checked) · [the campaign](#the-campaign) · [How it is put together](#how-it-is-put-together) · [Limits](#what-it-does-not-do) · [Read more](#read-more)
+[The mission in order](#the-mission-in-order): [1. parking orbit](#1-from-the-parking-orbit-to-the-transfer-orbit) · [2. transfer](#2-the-transfer-to-the-geostationary-ring) · [3. rendezvous](#3-the-rendezvous) · [4. station and docking](#4-the-station-and-the-docking) · [5. stopping the turn](#5-stopping-the-turn) · [6. slot](#6-the-move-to-the-slot) · [7. a day at the slot](#7-a-day-at-the-new-slot) · [The control loops](#the-control-loops) · [The equations](#the-equations) · [The servicing mission](#the-servicing-mission): [the result in brief](#the-result-in-brief) · [sizing the wheels](#sizing-the-wheels-for-the-docked-stack) · [what is hard](#what-is-hard-about-it-and-what-is-done) · [how it is checked](#how-the-results-are-checked) · [the campaign](#the-campaign) · [How it is put together](#how-it-is-put-together) · [Limits](#what-it-does-not-do) · [Read more](#read-more)
 
 ## The mission in order
 
@@ -102,13 +102,15 @@ The two slot burns as flown. The duration and the delta-V planned are the on-boa
 
 The stack is settled within 0.0034 and 0.0029 deg of each burn's attitude over the 5 minutes before its ignition, and its thrust axis within 0.050 and 0.050 deg of the burn's direction (B8: 0.1 deg, 1 deg). 60 s after the second burn the stack has gained 2.0196 deg of mean longitude, on an orbit of semi-major axis 42,164.60 km and eccentricity 2.5e-04 (B9: 2.0 +/- 0.05 deg, 42,164.17 +/- 2 km, 0.001).
 
-### 7. Pointing at the Earth
+### 7. A day at the new slot
 
-![The stack pointing at the Earth, with its torques](animations/earth_pointing.gif)
+![One revolution at the new slot, pointing at the Earth, with the torques](animations/earth_pointing.gif)
 
-From Earth pointing after the first slot burn to the end of the mission, seen from above the north pole, the stack drawn a million times its size with its +Z axis on the Earth's centre. Beside it the pointing error, and two torques read from the telemetry's momenta, each a mean over the ten minutes between two frames: each wheel's, the change of its momentum, and the environment's, the change of the stack's total angular momentum, which the wheels cannot change, turned into body axes. The environment's torque, the gravity gradient and the Sun's radiation, is a fraction of a millinewton metre and swings with the stack's daily turn; the wheels take it up, their momenta wandering over the day, and the second slot burn's slews stand out against it.
+The move done, the mission goes on for one more revolution: the stack as it works from then on, at its new slot, pointing at the Earth on its wheels. The animation shows that revolution, from the orbit uplink at T0 + 110 h to the end of the mission, seen from above the north pole, the stack drawn a million times its size with its +Z axis on the Earth's centre. Beside it the pointing error to the Earth-pointing frame of the true orbit, with criterion B10's limit dashed, and two torques read from the telemetry's momenta, each a mean over the ten minutes between two frames: each wheel's, the change of its momentum, and the environment's, the change of the stack's total angular momentum, which the wheels cannot change, turned into body axes. The environment's torque is a fraction of a millinewton metre and almost all of it the Sun's radiation, since the stack's long axis lies along the radius, where the gravity gradient is close to nothing. It swings once as the stack goes round; the wheels take it up, their momenta wandering over the day and coming back close to where they started. For 53 minutes the stack crosses the Earth's shadow, grey in the view and in the panels, and there the torque falls to nothing.
 
-The stack points at the Earth within 0.0027 deg per axis from two hours after capture to the slew to the first slot burn (B7: 0.1 deg) and within 0.0043 deg over the last hour (B10: 0.1 deg); its fullest wheel, from capture to the end, holds 34.2 % of its capacity (B7: 80 %).
+Over the whole revolution the stack points at the Earth within 0.0272 deg per axis, and within 0.0269 deg over its last hour, which is what criterion B10 judges (0.1 deg). The wheels hold the stack within 0.0047 deg of the flight software's own Earth-pointing frame all day. The rest, the slow growth about y, is that frame parting from the true orbit's: the flight software carries its orbit forward from the uplink without the pull of the Sun and the Moon and without the radiation pressure, and its frame, 0.0003 deg from the true one on the uplink's line, stands 0.0235 deg from it at the end of the day. No thruster fires in the day: 0.0 s of firing and 0.000 kg of propellant. The environment's torque moves the stack's angular momentum by up to 9.3 N m s on the way and leaves 1.6 N m s after the revolution; the fullest wheel in the day holds 25.4 % of its capacity.
+
+Before the move, the stack points at the Earth within 0.0027 deg per axis from two hours after capture to the slew to the first slot burn (B7: 0.1 deg), and its fullest wheel, from capture to the end of the mission, holds 34.2 % of its capacity (B7: 80 %).
 
 ## The control loops
 
@@ -416,7 +418,7 @@ Each criterion as the mission's report judges it:
 | B7 | the stack's Earth pointing per axis from capture + 2 h to the first slot slew; wheel momentum from capture to the end | 0.0027 deg; 34.2 % of capacity | 0.1 deg; 80 % | met |
 | B8 | the burn attitude from 5 min before each slot burn; the true +Z to the burn's direction from 30 s after its ignition to its cut-off | 0.0034 deg; 0.050 deg (2 burns) | 0.1 deg; 1.0 deg | met |
 | B9 | 60 s after the second slot burn: mean longitude east of that at T0 + 82 h; semi-major axis; eccentricity | 2.0196 deg; 42,164.60 km; 2.5e-04 | 2.0 +/- 0.05 deg; 42,164.17 +/- 2 km; 0.001 | met |
-| B10 | the stack's Earth pointing per axis over the last hour | 0.0043 deg | 0.1 deg | met |
+| B10 | the stack's Earth pointing per axis over the last hour | 0.0269 deg | 0.1 deg | met |
 | B11 | propellant from T0 + 48 h to the end | 26.07 kg | 45 kg | met |
 | B12 | numerical health: the client's quaternion norm error; linear and angular momentum through the join | 4.4e-16; 8.0e-17 and 2.2e-16 | 1e-9; 1e-9 | met |
 
@@ -534,7 +536,7 @@ What the campaign shows of the docking and the slot: B5, the docking within the 
 | B9 | mean longitude gained [deg] | 2.0 +/- 0.05 deg | 2.00 | 1.97 | 42 | 50.2 % | 0 |
 | B9 | semi-major axis [km] | 42,164.17 +/- 2 km | 42,164.1 | 42,162.7 | 81 | 75.6 % | 0 |
 | B9 | eccentricity | at most 0.001 | 1.99e-04 | 4.42e-04 | 82 | 44.2 % | 0 |
-| B10 | Earth pointing error over the last hour, largest component [deg] | at most 0.1 deg | 0.00409 | 0.00725 | 96 | 7.2 % | 0 |
+| B10 | Earth pointing error over the last hour, largest component [deg] | at most 0.1 deg | 0.0245 | 0.0411 | 100 | 41.1 % | 0 |
 | B11 | propellant from T0 + 48 h [kg] | at most 45 kg | 24.9 | 28.7 | 75 | 63.7 % | 0 |
 | B12 | linear momentum through the join, relative change | at most 1e-09 | 8.04e-17 | 2.24e-16 | 91 | 0.0 % | 0 |
 | B12 | angular momentum through the join, relative change | at most 1e-09 | 3.14e-16 | 9.63e-16 | 4 | 0.0 % | 0 |

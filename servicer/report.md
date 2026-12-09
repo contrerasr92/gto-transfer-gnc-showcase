@@ -2,7 +2,7 @@
 
 *File, function and command names in this page refer to the source code of the simulation, which is not part of this folder.*
 
-The `servicer_mission` scenario (`config/servicer_mission.txt`) starts 50 min before separation in a parking orbit, attached to the launcher's stage, whose burn aims at a perigee altitude of 250 km, an apogee altitude of 35,850 km, an inclination of 27 deg, a right ascension of the ascending node of 345 deg and an argument of perigee of 179.8 deg, with a tip-off of (1.5, -2, 1) deg/s, and flies 110 h from separation in six degrees of freedom; the sensors draw from seed 20270301. All 20 criteria judged here, A1 to A8 and B1 to B12, are met. The transfer's final orbit, 45.89 h after separation, has a semi-major axis of 42,163.66 km (0.51 km below the geostationary radius), an eccentricity of 2.9e-05 and an inclination of 0.0070 deg. The client is docked at 79:37:45; 60 s after the second of two burns of the translation pair the stack is 2.020 deg east of its place at T0 + 82.0 h, its semi-major axis 42,164.60 km and its eccentricity 2.5e-04, and it points at the Earth to the end; from T0 + 48 h the mission uses 26.07 kg of propellant.
+The `servicer_mission` scenario (`config/servicer_mission.txt`) starts 50 min before separation in a parking orbit, attached to the launcher's stage, whose burn aims at a perigee altitude of 250 km, an apogee altitude of 35,850 km, an inclination of 27 deg, a right ascension of the ascending node of 345 deg and an argument of perigee of 179.8 deg, with a tip-off of (1.5, -2, 1) deg/s, and flies 134 h from separation in six degrees of freedom; the sensors draw from seed 20270301. All 20 criteria judged here, A1 to A8 and B1 to B12, are met. The transfer's final orbit, 45.89 h after separation, has a semi-major axis of 42,163.66 km (0.51 km below the geostationary radius), an eccentricity of 2.9e-05 and an inclination of 0.0070 deg. The client is docked at 79:37:45; 60 s after the second of two burns of the translation pair the stack is 2.020 deg east of its place at T0 + 82.0 h, its semi-major axis 42,164.60 km and its eccentricity 2.5e-04, and it points at the Earth to the end, one revolution at its new slot from 110:00:00 to 134:00:00; from T0 + 48 h the mission uses 26.07 kg of propellant.
 
 It is the servicer of `docs/servicer_mission_plan.md` flown through its transfer, the transfer of `docs/mission_plan.md`; as the servicer plan's section 7 asks, the transfer is judged by the transfer plan's criteria A1 to A8 (its section 7), and the injection by the servicer plan's criterion B1.
 
@@ -18,7 +18,7 @@ B5 is judged in Python in three parts: from the transfer's start to the final ap
 
 B6 and B7 are judged in Python from the truth from capture on: B6 on the stack's true rates from capture to the wheels' take-over and the attitude thrusters' propellant from the lines' on-times; B7 on the error of the true attitude to the Earth-pointing frame formed from the stack's true position and velocity, from capture + 2 h to the end (to the first slot burn's slew when the stack flies the slot move), and on the wheels from capture to the end.
 
-B8 to B11 are judged in Python from the truth and the slot log: B8 on each slot burn's true attitude against the plan's burn attitude over the 300 s before its ignition and on the true +Z against the plan's thrust direction from 30 s after it to the cut-off, the ignition and cut-off those of the +Z translation pair's on-times; B9 on the true osculating orbit 60 s after the second burn's cut-off, its mean longitude from equinoctial elements less the Greenwich mean sidereal angle against that at T0 + 82.0 h; B10 on the error of the true attitude to the Earth-pointing frame of the true orbit over the last hour; B11 on the true propellant from T0 + 48 h to the end.
+B8 to B11 are judged in Python from the truth and the slot log: B8 on each slot burn's true attitude against the plan's burn attitude over the 300 s before its ignition and on the true +Z against the plan's thrust direction from 30 s after it to the cut-off, the ignition and cut-off those of the +Z translation pair's on-times; B9 on the true osculating orbit 60 s after the second burn's cut-off, its mean longitude from equinoctial elements less the Greenwich mean sidereal angle against that at T0 + 82.0 h; B10 on the error of the true attitude to the Earth-pointing frame of the true orbit over the last hour, the last of the day at the slot; B11 on the true propellant from T0 + 48 h to the end, 134:00:00.
 
 B2 is judged in Python at the last cycle of each arrival burn, from the true orbits the rendezvous burn log records there, against the hold point formed again from the true client's orbit. B3 is judged in two parts from the telemetry's true and estimated states: the lidar's, on every line on which the lidar has had a sample for 300 s, up to 10 min after the first line with a pose sample; the pose sensor's, on every line after that with a pose sample, on the client's docking point in the servicer's docking frame, the relative velocity and the client's attitude and rate.
 
@@ -41,7 +41,7 @@ B2 is judged in Python at the last cycle of each arrival burn, from the true orb
 | B7 | the stack's Earth pointing per axis from capture + 2 h to the first slot slew; wheel momentum from capture to the end | 0.0027 deg; 34.2 % of capacity | 0.1 deg; 80 % | met |
 | B8 | the burn attitude from 5 min before each slot burn; the true +Z to the burn's direction from 30 s after its ignition to its cut-off | 0.0034 deg; 0.050 deg (2 burns) | 0.1 deg; 1.0 deg | met |
 | B9 | 60 s after the second slot burn: mean longitude east of that at T0 + 82 h; semi-major axis; eccentricity | 2.0196 deg; 42,164.60 km; 2.5e-04 | 2.0 +/- 0.05 deg; 42,164.17 +/- 2 km; 0.001 | met |
-| B10 | the stack's Earth pointing per axis over the last hour | 0.0043 deg | 0.1 deg | met |
+| B10 | the stack's Earth pointing per axis over the last hour | 0.0269 deg | 0.1 deg | met |
 | B11 | propellant from T0 + 48 h to the end | 26.07 kg | 45 kg | met |
 | B12 | numerical health: the client's quaternion norm error; linear and angular momentum through the join | 4.4e-16; 8.0e-17 and 2.2e-16 | 1e-9; 1e-9 | met |
 
@@ -164,7 +164,11 @@ Times from separation, negative before it, from the start of the attached leg; t
 | 107:57:08 | 107.952 | The wheels take the stack over on the braking ramp (inertial hold) |
 | 107:57:25 | 107.957 | The stack at rest: its slew to Earth pointing starts, without a ground command |
 | 108:40:15 | 108.671 | The stack in Earth pointing |
-| 110:00:00 | 110.000 | End of the simulated mission |
+| 110:00:00 | 110.000 | Orbit uplink |
+| 110:00:00 | 110.000 | The day at the slot starts: one revolution at the new slot, pointing at the Earth on the wheels |
+| 128:56:30 | 128.942 | The stack enters the Earth's shadow |
+| 129:49:38 | 129.827 | The stack leaves the Earth's shadow |
+| 134:00:00 | 134.000 | End of the simulated mission |
 
 ## The injection
 
@@ -275,8 +279,8 @@ The time each star tracker head tracks, as a share of the mission and of the tim
 
 | Head | Of the mission | Of Earth pointing |
 |---|---|---|
-| head 1 | 84.5 % | 80.7 % |
-| head 2 | 79.5 % | 100.0 % |
+| head 1 | 83.8 % | 80.8 % |
+| head 2 | 83.2 % | 100.0 % |
 
 ## The client
 
@@ -306,7 +310,7 @@ The servicer relative to the client, in the client's orbit frame (R along the cl
 |  | Time | Position R, S, W | Velocity R, S, W | Range |
 |---|---|---|---|---|
 | At the placement | 48:00:00 (48.000 h) | (-1.846, -299.991, 36.673) km | (0.4553, 0.0771, -1.4732) m/s | 302.230 km |
-| At the end | 110:00:00 (110.000 h) | (0.002, -0.000, 0.000) km | (0.0000, 0.0000, 0.0000) m/s | 0.002 km |
+| At the end | 134:00:00 (134.000 h) | (0.002, -0.000, 0.000) km | (0.0000, 0.0000, 0.0000) m/s | 0.002 km |
 
 The client's body rates are (0.2000, 0.0150, 0.0150) deg/s at its placement and (-0.0000, -0.0042, 0.0000) deg/s at the end. From its placement to the end its angular momentum in inertial axes, 88.7319 N m s, changes by at most 1.1e+00 of its size and its rotational energy, 0.155562 J, by at most 1.0e+00 of its value, under the two torques; the largest | |q| - 1 | of its quaternion before a renormalisation is 4.4e-16.
 
@@ -333,7 +337,7 @@ At 71.736 h the relative position uplinked is (-1.257, -5.619, -0.082) km agains
 
 At 72.484 h the relative position uplinked is (0.324, -3.330, 0.013) km against (0.351, -3.245, -0.016) km, and the relative velocity (0.4789, 0.9013, 0.0044) m/s against (0.4805, 0.9012, 0.0062) m/s (inertial axes).
 
-Of the 27461 lines from the placement to the end, the lidar delivers a sample on 4108 of them (its range limit is 5 km) and the pose sensor delivers a sample on 1989 of them (its distance limit is 250 m); the client is never nearer than 0.002 km.
+Of the 36101 lines from the placement to the end, the lidar delivers a sample on 4108 of them (its range limit is 5 km) and the pose sensor delivers a sample on 1989 of them (its distance limit is 250 m); the client is never nearer than 0.002 km.
 
 ![The client](figures/client.png)
 
@@ -636,13 +640,27 @@ For each burn, from 300 s before its ignition to 60 s after its cut-off: the tru
 
 **The move.** 60 s after the first cut-off the true osculating orbit has a semi-major axis of 42,007.467 km and an eccentricity of 0.00374, drifting east at 2.022 deg a day. On B9's line, 107:58:08, 60 s after the second cut-off, the true mean longitude less the Greenwich mean sidereal angle is 2.0196 deg east of that at 82:00:00 (B9: 2.0 +/- 0.05 deg), the semi-major axis 42,164.596 km (B9: within 2 km of 42,164.17 km) and the eccentricity 2.5e-04 (B9: 0.001). The mean longitude is formed from equinoctial elements, and again from the classical elements in `reference_slot.py` to the same value.
 
-The on-board orbit takes the accelerometer's samples over a burn as they come, the bias with them, and carries the error to the next uplink: in Earth pointing the reference, the frame of the on-board orbit, stands 0.0005 deg from the frame of the true orbit on the line before the uplink at 82:00:00, 0.0003 deg on its line; 0.0257 deg from the frame of the true orbit on the line before the uplink at 106:30:00, 0.0009 deg on its line; at the end, 0.0019 deg.
+The on-board orbit takes the accelerometer's samples over a burn as they come, the bias with them, and carries the error to the next uplink: in Earth pointing the reference, the frame of the on-board orbit, stands 0.0005 deg from the frame of the true orbit on the line before the uplink at 82:00:00, 0.0003 deg on its line; 0.0257 deg from the frame of the true orbit on the line before the uplink at 106:30:00, 0.0009 deg on its line; on the last line before the day at the slot, 0.0019 deg.
 
 ![The slot move](figures/slot_orbit.png)
 
-From T0 + 82.0 h to the end: the true mean longitude's change, east positive, and the true osculating semi-major axis, the two burns shaded, with B9's limits at its line.
+From T0 + 82.0 h to the end of the mission: the true mean longitude's change, east positive, and the true osculating semi-major axis, the two burns shaded, with B9's limits at its line.
 
-From T0 + 82.0 h to the end the fullest wheel is at 34.2 % of its capacity, the momentum is unloaded on no line, and the stack uses 16.095 kg of propellant, 15.244 kg of it the pair's and 0.851 kg the couples' in the burns. The first burn's plan is made 1.85 h before its ignition.
+From T0 + 82.0 h to the day at the slot, 110:00:00, the fullest wheel is at 34.2 % of its capacity, the momentum is unloaded on no line, and the stack uses 16.095 kg of propellant, 15.244 kg of it the pair's and 0.851 kg the couples' in the burns. The first burn's plan is made 1.85 h before its ignition.
+
+## A day at the slot
+
+The move done, the mission goes on for one more revolution (servicer plan, section 2.6): the stack as it works from then on, at its new slot, pointing at the Earth on its wheels. The ground uplinks the orbit at 110:00:00, after the second slot burn, and the day at the slot is counted from that uplink's line to the end of the mission at 134:00:00, 24.0 h and 8,641 lines, of which 8,641 are in Earth pointing. The wheels alone hold the attitude: the thrusters fire for 0.0 s in the day, the stack uses 0.000 kg of propellant, and the momentum is unloaded on no line.
+
+**The pointing.** On every line of the day the true attitude is within 0.0041, 0.0272 and 0.0031 deg about x, y and z of the Earth-pointing frame of the true orbit (+Z along -r, +Y along -(r x v), B10's quantity), 0.0272 deg at most, and within 0.0047 deg per axis of the flight software's own reference. That reference is the frame of the on-board orbit, propagated from the uplink with point-mass gravity and J2 (servicer plan, section 6.2): it stands 0.0003 deg from the frame of the true orbit on the uplink's line and 0.0235 deg on the last line (0.0253 deg at most), as the forces the on-board model leaves out, the Sun's and the Moon's pull and the radiation pressure, move the true orbit away from it. Most of the error to the true orbit's frame over the day is that difference. B10, judged on the day's last hour, reads 0.0269 deg (limit 0.1 deg).
+
+**The wheels and the torques.** The fullest wheel in the day holds 25.4 % of its capacity. Over each ten minutes the wheels' torques reach 1.35 mN m at most and the environment's, the change of the stack's total angular momentum, body and wheels, which the wheels cannot change, 0.515 mN m in size. That torque moves the stack's angular momentum by up to 9.32 N m s from its value on the day's first line (117:14:00) and leaves 1.61 N m s after the revolution: in Earth pointing the gravity gradient and the radiation pressure turn with the stack once a revolution, and most of what they give on one side of the orbit they take back on the other.
+
+**The Earth's shadow.** The stack passes through the Earth's shadow once in the day: from 128:56:30 to 129:49:38, 53.1 min, the truth's cylindrical shadow (behind the Earth and nearer the Sun line than the Earth's radius) on the true position, each wall placed between two lines where the distance from the Sun line, interpolated, equals the Earth's radius. For a circular orbit the closed form is 2 acos(cos rho / cos delta) / n, with rho = asin(R_E / r) = 8.702 deg, the Sun -5.63 deg from the orbit's plane at the passage's middle and n the mean motion: 53.0 min, +0.22 % from the flight's. In the shadow the radiation pressure's torque is gone, which the environment's torque shows.
+
+![A day at the slot](figures/slot_day.png)
+
+From the day's first line to the end: the error of the true attitude to the Earth-pointing frame of the true orbit per axis, the wheels' momenta as shares of their capacity, and the environment's torque in body axes, the change of the stack's total angular momentum over each ten minutes; the passage through the Earth's shadow shaded.
 
 ## Figures
 
@@ -656,7 +674,7 @@ The orbit from separation to the end, coast arcs in blue from light (the transfe
 
 ![The orbital elements](figures/orbit_elements.png)
 
-The perigee rises from 250 km to 35,776 km of altitude in steps, one per apogee burn, and the inclination falls from 27.00 deg to 0.0554 deg.
+The perigee rises from 250 km to 35,775 km of altitude in steps, one per apogee burn, and the inclination falls from 27.00 deg to 0.0567 deg.
 
 ### The modes
 
@@ -725,7 +743,8 @@ The pointing error and the wheels from 10 min before the deployment at 47.000 h 
 - The slot move written a second time in Python (`python/gto_tools/reference_slot.py`): each burn's plan from the slot log's on-board orbit, mass and command, with its own J2 model integrated by an eighth-order adaptive method and its own root finding, and the logged plan flown by that model; the mean longitude from the classical elements against the verdict's from equinoctial ones; each burn's delta-V from the pair's on-times, true thrust and true mass. With them B8 to B11, the burns' propellant against the rocket equation, the times to Earth pointing, the wheels and each take-over's braking reference: `python3 -m pytest python/tests/test_slot.py`.
 - The slot burn's plan against numbers from that separate propagation, a command of the wrong sense and one that does not converge, the cut-off rule on given samples, the mode sequence from Earth pointing through the burn to Earth pointing again, and a flight with commands before the latch, of the wrong sense and in the stack's slew to the Earth, in the C++ unit tests: `make -C cpp test`.
 - The stack's two loops built again by the same Simulink scripts from cases of this mission's flight (`python/gto_tools/simulink_cases.py`): the docked stack's 107.3 deg slew on the wheels from Earth pointing to the first slot burn's attitude, with the environment's torque the C++ run measured, and the first 300 s of the first slot burn on the couples with the +Z pair's torque in the engine's place, flown from the C++'s state and compared with the C++ (the figure below). S5: the two attitudes at most 0.0023 deg apart (limit 0.01) and the wheel momenta within 0.0249 N m s (0.1) on 632 lines; S6: over the 300 s before the ignition the attitude within 0.0021 deg of the burn attitude (0.05) and every rate at most 1.4e-07 deg/s (0.001); S7: the angles of +Z to d at most 0.0012 deg apart (0.005) on 3,001 lines, the largest in the first 60 s 0.0539 deg in Simulink and 0.0534 deg in the C++, from 120 s at most 0.0006 and 0.0012 deg (0.005); S8: the wheel loop with the wings deployed and on the stack and the stack burn loop, on each principal axis, gain margins of at least 39.5 dB (6) and phase margins of at least 66.2 deg (30), the stack burn loop's gain-reduction margin -17.5 dB (at most -6). `simulink/run_simulink_checks.m` in MATLAB, and `python3 -m pytest python/tests/test_simulink_comparison.py` against a fresh C++ run.
-- This report, the criteria A1 to A8 on the servicer's transfer and B1 on the injection, B2 at the hold points and B3 on the lidar and the pose sensor, B4 on station, B5 and B12 at contact and the join, B6 and B7 on the stack, B8 to B11 on the slot move, Earth pointing after the deployment, the second head in Earth pointing, attitude knowledge with the first head switched off, and the relative navigation's error within three standard deviations on every line of its first half hour, its client's orbit then and the accelerometer's bias, the rendezvous's three hold points and the delta-V of its leg burns: `python3 -m pytest python/tests/test_servicer_transfer.py`.
+- The day at the slot: every line in Earth pointing; the error of the true attitude to the frame formed from the true position and velocity, with the test's own quaternion arithmetic, on every line against the report's; the wheels; and the passage through the Earth's shadow against the closed form for a circular orbit, 2 acos(cos rho / cos delta) / n: `python3 -m pytest python/tests/test_slot.py`.
+- This report, the criteria A1 to A8 on the servicer's transfer and B1 on the injection, B2 at the hold points and B3 on the lidar and the pose sensor, B4 on station, B5 and B12 at contact and the join, B6 and B7 on the stack, B8 to B11 on the slot move and the day at the slot, Earth pointing after the deployment, the second head in Earth pointing, attitude knowledge with the first head switched off, and the relative navigation's error within three standard deviations on every line of its first half hour, its client's orbit then and the accelerometer's bias, the rendezvous's three hold points and the delta-V of its leg burns: `python3 -m pytest python/tests/test_servicer_transfer.py`.
 
 ![The stack's control loops in Simulink against the C++](figures/stack_simulink_comparison.png)
 
@@ -734,8 +753,9 @@ The pointing error and the wheels from 10 min before the deployment at 47.000 h 
 - Before separation the stage and the servicer are one point mass, the stage's attitude is held by it and not simulated, and its thrust keeps one direction in inertial space. The burn is planned once, before the run, on the simulation's own forces, so it reaches its aim to the solver's tolerance; a launcher's real injection error enters only as the error of the aim (servicer plan, section 8).
 - The client is one rigid body with fixed errors in its centre of mass and its products of inertia; it carries no propellant that moves and no wing that bends. The relative sensors are error models of their class: white noise of a fixed size and, for the lidar, a fixed misalignment.
 - The accelerometer's bias is constant, so its average is not tested against a bias that drifts (servicer plan, section 11).
-- Every translation thruster gives its nominal thrust in this flight, so the attitude couples' momentum hold has little to do here; it is flown against a pair whose two thrusts are 6 % apart by the tests named above. The run ends with the stack pointing at the Earth: its move along the geostationary belt is not flown.
+- Every translation thruster gives its nominal thrust in this flight, so the attitude couples' momentum hold has little to do here; it is flown against a pair whose two thrusts are 6 % apart by the tests named above. The run ends a day after the move to the new slot, the stack pointing at the Earth there.
 - The docking mechanism's pull-in is not flown: the join places the client in the docked geometry, taking out the lateral offset and the misalignment left at contact, in one step (servicer plan, section 5.6). Contact is one instant of the truth, with no contact force, no rebound and no latching time; the stack coast's 300 s, in which the flight software commands nothing, stand for the time a mechanism takes to make the joint rigid (servicer plan, sections 6.7 and 11).
+- The stack's place at the new slot is not kept (servicer plan, section 11): no station-keeping burn is made, and over the day at the slot the stack moves with what the two slot burns leave, the orbit's eccentricity, which swings its longitude once a revolution, and the drift of its semi-major axis.
 - The stack is one rigid body: the docking interface does not bend, and the client's propellant does not move. On board, the stack's mass properties are the servicer's table and the client's nominal build; the client's true centre of mass and both bodies' products of inertia are not estimated.
 - One run with one seed (20270301) and the fixed errors of the nominal mission. Criterion A9, 100 dispersed missions with every criterion met, belongs to the Monte Carlo campaign and is not judged by one run.
 - The Earth turns by sidereal time only, and the Sun and Moon come from low-precision series (about 0.01 and 0.3 deg). The burns are planned from the navigated orbit, which absorbs both.
@@ -758,4 +778,4 @@ The pointing error and the wheels from 10 min before the deployment at 47.000 h 
 | Python and packages | Python 3.10.9, numpy 1.25.2, scipy 1.15.3, matplotlib 3.8.2 |
 | Compiler | Apple clang version 16.0.0 (clang-1600.0.26.6); flags -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off |
 | Machine | Apple M1, 8 GB |
-| Run time | flying the 110 h mission took 18.3 s; the whole command, the short runs and the figures included, 36 s |
+| Run time | flying the 134 h mission took 22.3 s; the whole command, the short runs and the figures included, 43 s |
