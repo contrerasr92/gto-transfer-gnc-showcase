@@ -1,6 +1,6 @@
 # The servicing mission: plan and GNC design baseline
 
-*File, function and command names in this page refer to the source code of the simulation, which is not part of this folder.*
+*File, function and command names in this page refer to the source code of the simulation, which is not part of this repository.*
 
 This document defines the servicing mission: a spacecraft that flies from a low parking orbit
 to geostationary height, docks to a satellite that is turning slowly and out of control, stops

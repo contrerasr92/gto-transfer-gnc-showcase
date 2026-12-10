@@ -1,20 +1,20 @@
 # Wheel sizing study: the servicer docked to the client
 
-*File, function and command names in this page refer to the source code of the simulation, which is not part of this folder.*
+*File, function and command names in this page refer to the source code of the simulation, which is not part of this repository.*
 
-## The question and the answer
+## Objective and result
 
 Can four reaction wheels in the pyramid of the mission plan (section 3.4) control the servicer docked to the client, and how large must one wheel be? The study reports; it does not choose a wheel.
 
-1. Holding, capturing at the detumble exit rate and turning the stack (S1 to S3, four wheels and three): 26 of the 28 grid points are usable; the configured wheel (70 N m s, 0.1 N m) is usable, its fullest wheel at 61 % of capacity and its largest torque asked at 80 % of the limit.
+1. Holding, capturing at the detumble exit rate and turning the stack (S1 to S3, four wheels and three): 26 of the 28 grid points are usable; the configured wheel (70 N m s, 0.1 N m) is usable, its peak wheel momentum at 61 % of capacity and its largest torque asked at 80 % of the limit.
 2. The smallest usable capacity at each torque limit: 50 N m s at 0.05 N m; 35 N m s at 0.1 N m; 35 N m s at 0.2 N m; 35 N m s at 0.4 N m.
 3. Stopping the client's own rate on wheels alone (S5, L2): the configured wheel stops the stack from up to 0.1 deg/s; the largest grid wheel (300 N m s, 0.4 N m) from up to 0.2 deg/s.
 4. Following the client's rate before docking (S4, L1): the configured wheel follows up to 0.5 deg/s.
 5. What the wheels cannot do, the thrusters do: the six couples stop the stack from 1 deg/s about X in 83.9 s with 0.39 kg of propellant (S6).
-6. With one wheel out, the configured wheel's captures (S1) stay below capacity (fullest wheel 60.8 % of H) because unloading starts at 60 % of H; the wheels alone would reach 107 % (+X+Y-Z) and 106 % (+X+Y+Z) in the worst sign cases with wheel 1 out (closed form, under "The configured wheel and the class wheels").
-7. The second checks: V1 3 of 3 met, V2 75 of 76 met, V3 20 of 20 met, V4 24 of 24 met, V5 15 of 15 met, V6 3 of 3 met. Missed: V2 S4 about (1,1,1) at 0.5 deg/s (three wheels, wheel 4 out), drift 9.94e-04 N m s against 0.0001 N m s.
+6. With one wheel out, the configured wheel's captures (S1) stay below capacity (peak wheel momentum 60.8 % of H) because unloading starts at 60 % of H; the wheels alone would reach 107 % (+X+Y-Z) and 106 % (+X+Y+Z) in the worst sign cases with wheel 1 out (closed form, under "The configured wheel and the class wheels").
+7. The independent checks: V1 3 of 3 met, V2 75 of 76 met, V3 20 of 20 met, V4 24 of 24 met, V5 15 of 15 met, V6 3 of 3 met. Missed: V2 S4 about (1,1,1) at 0.5 deg/s (three wheels, wheel 4 out), drift 9.94e-04 N m s against 0.0001 N m s.
 
-## The bodies
+## Mass properties of the servicer, the client and the stack
 
 Stack frame: the servicer's geometry frame. Origin at the centre of the servicer's -Z face; +Z through the docking face to the client and on to the client's Earth deck; Y the array axis of both bodies. The client's axes are parallel to the servicer's. Assumed design values of their class, not those of one particular spacecraft.
 
@@ -49,7 +49,7 @@ Each wing is taken flat in the X-Y plane. A wing turning about Y to follow the S
 
 The stack to scale, seen along X and along Y, with the centres of mass of the servicer, the client and the stack. The wings are drawn flat in the X-Y plane.
 
-## The wheel set and the thrusters
+## Reaction wheel set and thrusters
 
 The pyramid of the plan: spin axes 35.26 deg above the X-Y plane at azimuths 45, 135, 225 and 315 deg. A body torque is shared among four wheels by the pseudo-inverse of the axis matrix, and among three (one out of use) by the inverse of the remaining 3 x 3 matrix. The weakest-direction torque and momentum are one wheel's limits times the factor below (1 / the largest row norm of the share).
 
@@ -69,7 +69,7 @@ The six thruster couples, derived from the baseline's thruster positions and dir
 | +Z | (0.00, 0.00, 21.00) |
 | -Z | (0.00, 0.00, -21.00) |
 
-## Fixed before the first flight
+## Criteria and tolerances fixed before the study
 
 Everything in this section was fixed before the first flight and not changed after.
 
@@ -92,13 +92,13 @@ A flight of S1, S2 or S4 whose slew-done rule has not held 21600 s after its pro
 
 **Grid**: H = 35, 50, 70, 100, 150, 200, 300 N m s crossed with T = 0.05, 0.1, 0.2, 0.4 N m; the configured wheel is (70, 0.1). **Class wheels**: (45, 0.25), (68, 0.075), (68, 0.17), (100, 0.2), sizes listed for wheels sold for spacecraft of this mass, read from listings, not from the makers' own data sheets; no product is named.
 
-**Tolerances of the second checks**: V1 mass 1e-09 relative, centre of mass 1 mm, tensor 0.2 % of the largest principal moment; V2 0.0001 N m s; V3 time within 200 s after the trapezoid, fullest wheel 5 %; V4 0.5 % of the largest wheel; V5 2 % or 0.05 N m s; V6 5 % plus 1 s.
+**Tolerances of the independent checks**: V1 mass 1e-09 relative, centre of mass 1 mm, tensor 0.2 % of the largest principal moment; V2 0.0001 N m s; V3 time within 200 s after the trapezoid, peak wheel momentum 5 %; V4 0.5 % of the largest wheel; V5 2 % or 0.05 N m s; V6 5 % plus 1 s.
 
 ## Results
 
 ### Every point of the grid
 
-| H [N m s] | T [N m] | Usable | Why not | Fullest wheel | Largest torque asked | L1 | L2 | L3 | L4 |
+| H [N m s] | T [N m] | Usable | Why not | Peak wheel momentum | Largest torque asked | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|---|---|---|---|---|
 | 35 | 0.05 | no | S1 three H2 | 63 % | 109 % | 0.2 deg/s | 0.1 deg/s | met | missed |
 | 50 | 0.05 | yes | - | 62 % | 78 % | 0.2 deg/s | 0.1 deg/s | met | missed |
@@ -129,7 +129,7 @@ A flight of S1, S2 or S4 whose slew-done rule has not held 21600 s after its pro
 | 200 | 0.4 | yes | - | 37 % | 44 % | 0.5 deg/s | 0.2 deg/s | met | met |
 | 300 | 0.4 | yes | - | 36 % | 43 % | 0.5 deg/s | 0.2 deg/s | met | met |
 
-Fullest wheel and largest torque asked are the largest over the flights of S1 to S3 with four wheels and with three, as fractions of H and T.
+Peak wheel momentum and largest torque asked are the largest over the flights of S1 to S3 with four wheels and with three, as fractions of H and T.
 
 The points that are not usable: at 35 N m s and 0.05 N m, S1 +X+Y-Z with three wheels (wheel 1 out) misses H2: the share is scaled for 6 s, the largest torque asked is 108.6 % of T, and before unloading starts it is 75.3 %; at 100 N m s and 0.05 N m, S1 +X+Y-Z with three wheels (wheel 1 out) misses H2: the share is scaled for 3 s, the largest torque asked is 103.9 % of T, and before unloading starts it is 75.3 %. In every one of these flights the excess comes after unloading starts.
 
@@ -150,11 +150,11 @@ The grid of wheel sizes. Top left: the usable points. Top right and bottom left:
 
 ![S5](figures/s5_fullest_wheel.png)
 
-S5 at the configured torque limit: the fullest wheel against the client's rate, one line per capacity. A wheel at 1.0 has reached its capacity; an open marker is a flight that had not met the slew-done rule after its limit.
+S5 at the configured torque limit: the peak wheel momentum against the client's rate, one line per capacity. A wheel at 1.0 has reached its capacity; an open marker is a flight that had not met the slew-done rule after its limit.
 
 ### The configured wheel and the class wheels
 
-| Wheel | Usable | Fullest wheel, S1-S3 | Largest torque, S1-S3 | L1 | L2 | S3 unloadings (propellant) | Longest S2 turn to done | S5 unloadings (propellant) |
+| Wheel | Usable | Peak wheel momentum, S1-S3 | Largest torque, S1-S3 | L1 | L2 | S3 unloadings (propellant) | Longest S2 turn to done | S5 unloadings (propellant) |
 |---|---|---|---|---|---|---|---|---|
 | configured 70 N m s, 0.1 N m | yes | 61 % | 80 % | 0.5 deg/s | 0.1 deg/s | 0 (0.000 kg) | 4,532 s | 8 (1.58 kg) |
 | class 45 N m s, 0.25 N m | yes | 64 % | 57 % | 0.5 deg/s | 0.1 deg/s | 0 (0.000 kg) | 6,287 s | 10 (1.37 kg) |
@@ -162,7 +162,7 @@ S5 at the configured torque limit: the fullest wheel against the client's rate, 
 | class 68 N m s, 0.17 N m | yes | 62 % | 74 % | 0.5 deg/s | 0.2 deg/s | 0 (0.000 kg) | 4,398 s | 10 (2.72 kg) |
 | class 100 N m s, 0.2 N m | yes | 61 % | 86 % | 0.5 deg/s | 0.2 deg/s | 0 (0.000 kg) | 3,184 s | 4 (1.45 kg) |
 
-**A capture by the wheels alone** (closed form, as in the heavier-client table at f = 1): the wheels end holding the starting momentum I w0 carried to the final attitude of each flown S1 capture, h = share(A(q_f) I w0), with unloading left out. The largest fullest wheel over the four sign cases, as a fraction of H:
+**A capture by the wheels alone** (closed form, as in the heavier-client table at f = 1): the wheels end holding the starting momentum I w0 carried to the final attitude of each flown S1 capture, h = share(A(q_f) I w0), with unloading left out. The largest wheel momentum over the four sign cases, as a fraction of H:
 
 | Wheel | Four wheels | Wheel 1 out | Wheel 2 out | Wheel 3 out | Wheel 4 out |
 |---|---|---|---|---|---|
@@ -178,7 +178,7 @@ With one wheel out and unloading left out, only the class 100 N m s, 0.2 N m whe
 
 Each row: the flights of S1, S2 and S3 with that wheel out of use from the start.
 
-| Wheel | Out | H1 | H2 | Fullest wheel | Largest torque | Longest S2 turn to done |
+| Wheel | Out | H1 | H2 | Peak wheel momentum | Largest torque | Longest S2 turn to done |
 |---|---|---|---|---|---|---|
 | 70 N m s, 0.1 N m (configured) | 1 | met | met | 61 % | 80 % | 7,025 s |
 | 70 N m s, 0.1 N m (configured) | 2 | met | met | 61 % | 80 % | 7,025 s |
@@ -228,7 +228,7 @@ Each row: the flights of S1, S2 and S3 with that wheel out of use from the start
 
 Each flight at the largest S4 rate flown, 0.5 deg/s:
 
-| Wheel | Out | Axis | Completed | H1 | H2 | Fullest wheel | Largest torque asked | Unloadings (propellant) |
+| Wheel | Out | Axis | Completed | H1 | H2 | Peak wheel momentum | Largest torque asked | Unloadings (propellant) |
 |---|---|---|---|---|---|---|---|---|
 | 70 N m s, 0.1 N m (configured) | 1 | X | yes | met | met | 73.2 % | 90.9 % | 2 (0.053 kg) |
 | 70 N m s, 0.1 N m (configured) | 1 | (1,1,1) | no | missed | missed | 100.1 % | 81497.3 % | 4 (0.914 kg) |
@@ -271,7 +271,7 @@ Each flight at the largest S4 rate flown, 0.5 deg/s:
 | 100 N m s, 0.2 N m (class) | 4 | X | yes | met | met | 66.0 % | 83.9 % | 2 (0.062 kg) |
 | 100 N m s, 0.2 N m (class) | 4 | (1,1,1) | yes | met | met | 66.0 % | 84.7 % | 1 (0.118 kg) |
 
-**What the wheels carry while the servicer follows** (closed form). The servicer alone turned up from rest with empty wheels holds zero system momentum, so at the rate r about e the wheels carry -I_servicer e r, shared by the allocation. The fullest wheel as a fraction of H:
+**What the wheels carry while the servicer follows** (closed form). The servicer alone turned up from rest with empty wheels holds zero system momentum, so at the rate r about e the wheels carry -I_servicer e r, shared by the allocation. The peak wheel momentum as a fraction of H:
 
 | Wheel | Set | About X at 0.1 deg/s | About X at 0.2 deg/s | About X at 0.5 deg/s | About (1,1,1) at 0.1 deg/s | About (1,1,1) at 0.2 deg/s | About (1,1,1) at 0.5 deg/s |
 |---|---|---|---|---|---|---|---|
@@ -315,7 +315,7 @@ They end with a thrusters' angular impulse of 3.96 to 113.93 N m s. The 6 three-
 
 ### The configured wheel, flight by flight (four wheels)
 
-| Case | Flight | Completed | H1 | H2 | Fullest wheel | Largest torque asked | Share scaled | Wheel at capacity | Slew done | Largest error | Unloadings |
+| Case | Flight | Completed | H1 | H2 | Peak wheel momentum | Largest torque asked | Share scaled | Wheel at capacity | Slew done | Largest error | Unloadings |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | S1 | +X+Y+Z | yes | met | met | 61.3 % at 1,036 s | 69.3 % | 0 s | 0 s | 1,974 s | 0.281 deg | 1, 899 s, 0.033 kg |
 | S1 | +X+Y-Z | yes | met | met | 61.3 % at 1,056 s | 69.4 % | 0 s | 0 s | 1,982 s | 0.281 deg | 1, 874 s, 0.032 kg |
@@ -347,7 +347,7 @@ S3 for the configured wheel: the four wheel momenta and the system's inertial an
 
 One S2 half turn for the configured wheel, about Z: the angle turned against the profile, the body rates and the wheel momenta.
 
-## The thrusters and the stack
+## Thruster control of the stack
 
 ### S6: the stack detumbled on thrusters
 
@@ -373,13 +373,13 @@ One S2 half turn for the configured wheel, about Z: the angle turned against the
 | Y | 0.420 | 8.23e-04 | 0.0134 | 27 % | 13 % | 7 % | 3 % |
 | Z | 0.420 | 7.06e-04 | 0.0134 | 27 % | 13 % | 7 % | 3 % |
 
-## How much heavier a client the result bears
+## Sensitivity to the client's mass
 
-Read with every measure linear in the client's inertia, the configured wheel's hard criteria would first fail at the factor 1 / measure, the measure the largest over its flights of S1 to S3 with four wheels and with three: H1 at 1.63 (fullest wheel 61.3 % of H), H2 at 1.25 (largest torque asked 80.0 % of T). That reading is an upper view at best, for two reasons the flights show. Unloading starts at 60 % of H and holds the fullest wheel near there, so the flown fullest wheel understates what the wheels alone would take; and the profiles scale with I_max, as the next paragraph says.
+Read with every measure linear in the client's inertia, the configured wheel's hard criteria would first fail at the factor 1 / measure, the measure the largest over its flights of S1 to S3 with four wheels and with three: H1 at 1.63 (peak wheel momentum 61.3 % of H), H2 at 1.25 (largest torque asked 80.0 % of T). That reading is an upper view at best, for two reasons the flights show. Unloading starts at 60 % of H and holds the peak wheel momentum near there, so the flown peak wheel momentum understates what the wheels alone would take; and the profiles scale with I_max, as the next paragraph says.
 
-Scale the client's share of the stack's tensor (its own tensor and its parallel-axis term about the stack's centre of mass) by a factor f, the centre of mass held. In a capture from a fixed rate (S1) the momentum the wheels take, I(f) w0, is linear in f, and with it the fullest wheel: the configured wheel's H1 would first fail at the factor below (the wheels alone; unloading, which starts at 60 % of H, is left out). The other measures do not grow with the client's inertia under the scaling rules: a_max and w_max fall as 1 / I_max, so the torque the profile asks (I a_max) and the momentum of a turn (I w_max) stay the same, and S3's torques come from the environment. H2 therefore has no such factor from the profiles; its margin is the largest torque asked, 80 % of the limit for the configured wheel.
+Scale the client's share of the stack's tensor (its own tensor and its parallel-axis term about the stack's centre of mass) by a factor f, the centre of mass held. In a capture from a fixed rate (S1) the momentum the wheels take, I(f) w0, is linear in f, and with it the peak wheel momentum: the configured wheel's H1 would first fail at the factor below (the wheels alone; unloading, which starts at 60 % of H, is left out). The other measures do not grow with the client's inertia under the scaling rules: a_max and w_max fall as 1 / I_max, so the torque the profile asks (I a_max) and the momentum of a turn (I w_max) stay the same, and S3's torques come from the environment. H2 therefore has no such factor from the profiles; its margin is the largest torque asked, 80 % of the limit for the configured wheel.
 
-| S1 flight | Set | Fullest wheel at f = 1 (closed form) | Factor f at which H1 fails |
+| S1 flight | Set | Peak wheel momentum at f = 1 (closed form) | Factor f at which H1 fails |
 |---|---|---|---|
 | +X+Y+Z | four | 67 % | 1.83 |
 | +X+Y-Z | four | 65 % | 1.86 |
@@ -392,7 +392,7 @@ Scale the client's share of the stack's tensor (its own tensor and its parallel-
 
 With one wheel out and the wheels alone (unloading left out), the configured wheel bears a client whose share of the tensor is up to 0.90 times the assumed one before a wheel reaches its capacity in a capture; with four wheels, up to 1.83 times.
 
-## The second checks
+## Independent verification
 
 Each check shares no code with the flights (gto_tools/wheel_study_checks.py).
 
@@ -493,7 +493,7 @@ The miss, S4 about (1,1,1) at 0.5 deg/s with wheel 4 out: the flight is not comp
 
 **V3, the turns**: the configured wheel's S2 flights against the trapezoid's length and the wheels' momentum at w_max.
 
-| Flight | Set | Wheel out | Trapezoid | Slew done | Fullest wheel: closed form / flown | Verdict |
+| Flight | Set | Wheel out | Trapezoid | Slew done | Peak wheel momentum: closed form / flown | Verdict |
 |---|---|---|---|---|---|---|
 | S2 about X | four | 0 | 4,521.9 s | 4,532 s | 29.16 % / 29.20 % | met |
 | S2 about Y | four | 0 | 4,521.9 s | 4,532 s | 14.73 % / 14.74 % | met |
@@ -583,7 +583,7 @@ Not checked (not completed, the wheels not at rest): S5 about X at 0.5 deg/s, S5
 
 3 of 3 met.
 
-## What the study does not show
+## Model fidelity and scope limitations
 
 - Rigid bodies: no flexible wings, no propellant slosh, no give in the docking system. The loops are kept far below the first bending frequency of large wings, but that is an assumption, not a result.
 - The true attitude and rate are the measurements; sensor noise and the attitude filter are left to the flight build.

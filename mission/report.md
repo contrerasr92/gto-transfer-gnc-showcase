@@ -1,6 +1,6 @@
 # Mission report: baseline
 
-*File, function and command names in this page refer to the source code of the simulation, which is not part of this folder.*
+*File, function and command names in this page refer to the source code of the simulation, which is not part of this repository.*
 
 The `baseline` scenario (`config/baseline.txt`) flies 48 h from separation in six degrees of freedom: the launcher delivers a perigee altitude of 250 km, an apogee altitude of 35,850 km, an inclination of 27 deg, a right ascension of the ascending node of 345 deg and an argument of perigee of 179.8 deg, with a tip-off of (1.5, -2, 1) deg/s; the sensors draw from seed 20270301. All 8 criteria judged here, A1 to A8, are met. The final orbit, 45.89 h after separation, has a semi-major axis of 42,163.66 km (0.51 km below the geostationary radius), an eccentricity of 2.8e-05 and an inclination of 0.0070 deg.
 
@@ -154,7 +154,7 @@ The thrust axis leaves the axis commanded by at most 0.24 deg in the first 30 s 
 
 The largest wheel momentum is 11.4 % of capacity (A4: 80 %). Of the 1,408.4 kg of propellant used (A7: 1,440 kg), 1,408.4 kg is used in the burns and 0.05 kg outside them.
 
-## What checks this
+## Independent verification
 
 - The verdict (`python/gto_tools/verdict.py`) recomputes every criterion in Python from the true columns of the telemetry, with its own quaternion arithmetic, Sun model and orbital elements; it does not read the simulator's error columns.
 - A second implementation of the burn guidance, with SciPy's integrator, event location and root finders, recomputes each burn's plan from the inputs the burn log records, and the verdict's final orbit is compared with the one the simulator records: `python3 -m pytest python/tests/test_mission.py`.
@@ -165,7 +165,7 @@ The largest wheel momentum is 11.4 % of capacity (A4: 80 %). Of the 1,408.4 kg o
 
 ![The control loops in Simulink against the C++](figures/simulink_comparison.png)
 
-## What it does not show
+## Model fidelity and scope limitations
 
 - One run with one seed (20270301) and the fixed errors of the nominal mission. Criterion A9, 100 dispersed missions with every criterion met, belongs to the Monte Carlo campaign and is not judged by one run.
 - The Earth turns by sidereal time only, and the Sun and Moon come from low-precision series (about 0.01 and 0.3 deg). The burns are planned from the navigated orbit, which absorbs both.

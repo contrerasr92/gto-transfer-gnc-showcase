@@ -1,6 +1,6 @@
 # GTO to GEO: mission plan and GNC design baseline
 
-*File, function and command names in this page refer to the source code of the simulation, which is not part of this folder.*
+*File, function and command names in this page refer to the source code of the simulation, which is not part of this repository.*
 
 This document defines the mission, the spacecraft, the guidance, navigation and control (GNC)
 design, and the acceptance criteria. The simulation is built to it and judged against it. Every

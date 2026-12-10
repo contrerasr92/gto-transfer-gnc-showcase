@@ -1,10 +1,10 @@
 # Monte Carlo campaign: 100 dispersed missions
 
-*File, function and command names in this page refer to the source code of the simulation, which is not part of this folder.*
+*File, function and command names in this page refer to the source code of the simulation, which is not part of this repository.*
 
 Criterion A9 asks that A1 to A7 be met in every one of 100 missions flown with the dispersions of the plan's section 8; they are all met in 100 of the 100. No criterion is missed in any case, so A9 is met.
 
-## Per criterion
+## Results by criterion
 
 Each case is judged as the nominal mission is (`python/gto_tools/verdict.py`), from the true columns of its telemetry. One row per quantity measured; the statistics are over the 100 cases.
 
@@ -30,11 +30,11 @@ Cases meeting each criterion, of 100: A1 100, A2 100, A3 100, A4 100, A5 100, A6
 
 ![The final orbits](figures/final_orbit.png)
 
-## Every miss
+## Missed criteria
 
 No case misses a criterion: in each of the 100 cases every quantity of the table above lies within its limit, and every run finishes.
 
-## What drives what
+## Parameter sensitivity
 
 ### The trim against the injection's apogee
 
@@ -52,7 +52,7 @@ The thrusters' propellant grows with the engine's torque about the centre of mas
 
 The thrust axis's largest error in the first 30 s of the first burn grows with the same torque, 0.094 deg per N m (correlation 0.998): at the first ignition the burn law's integral term starts from zero and the axis moves until it has built up the torque. The largest is 0.686 deg against A5's 2 deg. The third panel of the figure above shows it.
 
-## What the dispersions were
+## Dispersions as sampled
 
 Each case draws its own dispersions (`python/gto_tools/monte_carlo.py`, in the order its docstring gives) from a generator seeded with the campaign's seed and the case number. The sample's statistics over the 100 cases beside the plan's specification:
 
@@ -75,7 +75,7 @@ Each case draws its own dispersions (`python/gto_tools/monte_carlo.py`, in the o
 | Separation | attitude: q0^2, q1^2, q2^2, q3^2 | 400 | uniform over all orientations: each mean 0.25, standard error of 100 draws 0.025 | 0.228, 0.212, 0.280, 0.279 |  |
 | Sensors and orbit knowledge | the scenario's seed | 100 | the campaign's seed plus the case number | 20270302 to 20270401 |  |
 
-## What it does not show
+## Model fidelity and scope limitations
 
 - 100 cases bound the rate of missions that miss a criterion only loosely: with no miss in 100, the rate can still be up to 3.0 % at 95 % confidence (1 - 0.05^(1/100)).
 - Each dispersion is drawn independently of the others, from the distributions of the plan's section 8. Errors that real hardware can share, such as a batch of thrusters all strong, come together here only as often as chance makes them.

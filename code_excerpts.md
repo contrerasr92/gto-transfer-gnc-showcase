@@ -1,10 +1,10 @@
 # Code excerpts
 
-Nine short passages of the C++, chosen to show how the code is written: each function states the physics or mathematics it carries out, the equation in plain text, its source, and the unit and frame of every quantity. Each passage is copied from the source exactly; a line `[...]` marks lines left out. The source code itself is not part of this folder.
+Nine short excerpts of the C++ source, selected to show its coding conventions: each function documents the physics or mathematics it implements, the equation in plain text, its reference, and the unit and frame of every quantity. Each excerpt is copied verbatim from the source; a line `[...]` marks omitted lines. The source code itself is not part of this repository.
 
 ## 1. The quaternion convention, stated once
 
-The header that every other file uses opens with the convention: scalar first, Hamilton product, and `q_a2b` turning components from frame a to frame b. It names the toolbox the convention matches, so that a quaternion can be compared across C++, Python and Simulink without a conversion, and says where its sources differ from it. The product is then written out from Hamilton's rules.
+The header included by every other file opens with the convention: scalar first, Hamilton product, and `q_a2b` transforming components from frame a to frame b. It names the toolbox whose convention it matches, so that a quaternion can be compared across C++, Python and Simulink without conversion, and notes where its references differ from it. The product is then written out from Hamilton's rules.
 
 ```cpp
 // Attitude quaternion, with the one convention used everywhere in the project
@@ -38,7 +38,7 @@ inline Quat multiply(const Quat& a, const Quat& b) {
 
 ## 2. The filter's error dynamics, derived in the project's convention
 
-Signs in the attitude filter literature change with the quaternion convention, so the error dynamics of the multiplicative extended Kalman filter are derived in the source rather than copied. The transition matrix that follows uses the closed form of the matrix exponential and switches to its Taylor series where the closed form would subtract nearly equal numbers.
+Signs in the attitude filter literature depend on the quaternion convention, so the error dynamics of the multiplicative extended Kalman filter are derived in the source rather than copied. The transition matrix that follows uses the closed form of the matrix exponential and switches to its Taylor series where the closed form would lose precision by subtracting nearly equal numbers.
 
 ```cpp
 // Derivation of the error dynamics in this project's convention (math/quaternion.hpp: scalar
@@ -77,7 +77,7 @@ Matrix6 error_transition(const Vec3& w_b, double dt) {
 
 ## 3. The pulse modulator
 
-A thruster couple gives a fixed torque, and a valve cannot open for less than its minimum on-time. The modulator keeps the impulse still owed and pays it in pulses, so a small torque arrives as an occasional minimum pulse and none of it is lost; the limit on the debt stops a long saturation from firing for many cycles afterwards. The header states the algorithm; the step function carries it out. For the attitude couples every cycle begins a period; the translation pairs, from the start of the transfer to the station, say which cycles do, so that a pulse shorter than a cycle starts only at the start of their common period.
+A thruster couple produces a fixed torque, and a valve cannot open for less than its minimum on-time. The modulator accumulates the impulse deficit and delivers it in pulses, so a small commanded torque is delivered as occasional minimum-duration pulses and no impulse is lost; the limit on the deficit prevents a long saturation from causing firings for many cycles afterwards. The header states the algorithm; the step function implements it. For the attitude couples every cycle starts a pulse period; for the translation pairs, from the start of the transfer to the station, the caller specifies which cycles do, so that a pulse shorter than a cycle starts only at the start of their common period.
 
 ```cpp
 // The pulse modulator: a torque asked about one body axis, delivered by that axis's thruster
@@ -119,7 +119,7 @@ double PulseModulator::step(double torque, bool period_start) {
 
 ## 4. The burn guidance's three residuals
 
-An hour-long burn is planned by Newton's method on three controls, its duration and two angles of the thrust direction, flown in the on-board orbit model. The three residuals say what the burn must achieve: the commanded semi-major axis, the commanded plane, and an apsis at the burn point, so that the next burn finds its apogee in the same place. The header explains each; the function computes them.
+An hour-long burn is planned by Newton's method on three control variables, its duration and two thrust direction angles, propagated in the on-board orbit model. The three residuals define what the burn must achieve: the commanded semi-major axis, the commanded orbit plane, and an apsis at the burn point, so that the apogee stays at the same location for the next burn. The header explains each; the function computes them.
 
 ```cpp
 //   5. Finite-burn correction. Three controls, x = (T_b, alpha, beta): the duration and two small
@@ -158,7 +158,7 @@ std::array<double, 3> burn_residuals(const OrbitModelState& x, double target_sem
 
 ## 5. The perigee trim's first guess
 
-The trim's duration is found by the secant method, which needs two starting points: no burn, and a first guess. The first guess comes from vis-viva with the perigee radius held, derived in the comment, and the rocket equation turns its delta-V into a signed burn time.
+The trim duration is found by the secant method, which needs two starting points: zero duration and an initial estimate. The initial estimate comes from the vis-viva equation with the perigee radius held fixed, as derived in the comment, and the rocket equation converts its delta-V to a signed burn time.
 
 ```cpp
     // 3. The first guess from no burn. With the perigee radius held, vis-viva gives
@@ -180,7 +180,7 @@ The trim's duration is found by the secant method, which needs two starting poin
 
 ## 6. A test and the reasoning for its limit
 
-A constant torque from rest about a principal axis has a closed-form answer, but firing the thrusters uses propellant and the inertia falls while the test runs. The test takes the inertia at each instant and integrates by Simpson's rule, and its comment gives the size of the error it would make otherwise, 3.5e-6 of the rate, which is why a limit of 1e-10 of the rate can be held.
+A constant torque applied from rest about a principal axis has an analytical solution, but thruster firing consumes propellant and the inertia decreases during the test. The test evaluates the inertia at each instant and integrates by Simpson's rule; its comment gives the error that neglecting this would cause, 3.5e-6 of the rate, which is why a tolerance of 1e-10 of the rate can be met.
 
 ```cpp
     // T3. A constant torque from rest: the +Z couple (thrusters 9 and 10, 21 N m) for 10 s.
@@ -215,7 +215,7 @@ A constant torque from rest about a principal axis has a closed-form answer, but
 
 ## 7. The slot burn's plan
 
-The docked stack's two slot burns are planned on board, each from the orbit uplinked with its command: the time of the burn's middle, its sense and the semi-major axis it must leave. The direction is the velocity's at the middle, fixed in inertial space; the duration is the root of the residual below, the relative error of the semi-major axis the on-board model predicts after a burn of that length centred on the middle, found by the secant method from a first guess by vis-viva and the rocket equation.
+The docked stack's two slot burns are planned on board, each from the orbit uplinked with its command: the burn midpoint time, its sense and the semi-major axis to be achieved. The thrust direction is the velocity direction at the midpoint, fixed in inertial space; the duration is the root of the residual below, the relative error of the semi-major axis predicted by the on-board model after a burn of that duration centred on the midpoint, found by the secant method from an initial estimate based on the vis-viva and rocket equations.
 
 ```cpp
     // 2. The prediction for a duration T: the burn centred on t_m, then a by vis-viva. A
@@ -255,7 +255,7 @@ The docked stack's two slot burns are planned on board, each from the orbit upli
 
 ## 8. The braking ramp's reference
 
-When the attitude couples have taken out the stack's rotation, the wheels take over a stack that still turns, at rates below the detumble's 0.05 deg/s. Their reference starts where the stack is and turning as it turns, so that the take-over has no step in the error, and slows to rest at the stack's slew acceleration limit; the comment in the header derives the angle turned, W^2 / (2 a).
+Once the attitude thruster couples have nulled the stack's rotation, the reaction wheels take over a stack with residual rates below the detumble threshold of 0.05 deg/s. The wheel reference starts at the stack's current attitude and rate, so that the handover introduces no step in the error, and decelerates to rest at the stack's slew acceleration limit; the comment in the header derives the angle traversed, W^2 / (2 a).
 
 ```cpp
 BrakingRamp::BrakingRamp(double t_b, const Quat& q_b, const Vec3& w_b, double accel_max)
@@ -297,7 +297,7 @@ ReferencePoint BrakingRamp::at(double t) const {
 
 ## 9. The relative filter's consider update
 
-The relative position and attitude sensor, `pose` in the code, sees the client's docking point, not its centre of mass, which the flight software knows to 2 cm per axis. The relative filter carries that centre of mass as three consider parameters: it does not estimate them, but it keeps their cross-covariance C_c with its six states, so that the innovation's variance s and the gain k count what the unknown centre of mass does to each measurement.
+The relative position and attitude sensor, `pose` in the code, observes the client's docking point, not its centre of mass, whose position the flight software knows to 2 cm per axis. The relative navigation filter treats that position as three consider parameters: it does not estimate them, but it maintains their cross-covariance C_c with its six states, so that the innovation variance s and the gain k account for the effect of the centre-of-mass uncertainty on each measurement.
 
 ```cpp
 // 4b. The pose sensor's position of the client's docking point, if the filter has started: three

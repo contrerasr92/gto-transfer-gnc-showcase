@@ -1,31 +1,31 @@
 # The orbital transfer on its own
 
-The transfer flown on its own, by the spacecraft the servicer is built on: wings stowed, the smaller wheels, no docking system, from its own scenario. The servicing mission ([the front page](README.md)) flies this transfer over its first two days with the servicer's mass and wheels, so its numbers for it differ a little from those here.
+The orbit transfer simulated on its own, with the bus on which the servicer is based: solar arrays stowed, the smaller reaction wheels, no docking system, and its own scenario. The servicing mission ([the front page](README.md)) flies the same transfer over its first two days with the servicer's mass and wheels, so its results for the transfer differ slightly from those given here.
 
-A simulation, in six degrees of freedom with the attitude as a quaternion, of a geostationary satellite's transfer from the launcher's orbit to geostationary orbit, with its flight software in the loop.
-In the nominal mission the spacecraft ends 0.51 km from the geostationary radius at an inclination of 0.0070 deg, having used 1,408.4 kg of its 1,800 kg of propellant.
+A six-degree-of-freedom simulation, with quaternion attitude kinematics and the flight software in the loop, of a geostationary satellite's transfer from the launcher's injection orbit to geostationary orbit.
+In the nominal mission the spacecraft finishes 0.51 km from the geostationary radius at an inclination of 0.0070 deg, having used 1,408.4 kg of its 1,800 kg propellant load.
 Every one of the 100 dispersed missions of the Monte Carlo campaign meets every acceptance criterion.
 
-[The result in brief](#the-result-in-brief) · [The mission](#the-mission) · [System architecture](README.md#system-architecture) · [Design drivers](#design-drivers-and-how-they-are-met) · [Verification methodology](#verification-methodology) · [Monte Carlo](#monte-carlo-robustness-assessment) · [Simulink](gnc.md#the-loops-in-simulink) · [Model fidelity](#model-fidelity-and-scope-limitations) · [Read more](#read-more)
+[The result in brief](#the-result-in-brief) · [The mission](#the-mission) · [Software architecture](README.md#simulation-and-flight-software-architecture) · [Design drivers](#design-drivers-and-how-they-are-met) · [Verification methodology](#verification-methodology) · [Monte Carlo](#monte-carlo-robustness-assessment) · [Simulink](gnc.md#the-loops-in-simulink) · [Model fidelity](#model-fidelity-and-scope-limitations) · [Read more](#read-more)
 
 ## The result in brief
 
-The mission plan fixes nine acceptance criteria, A1 to A9, before any code ran: A1 to A8 are judged on the nominal mission, A9 on the Monte Carlo campaign. The nominal mission flies a typical delivery: an apogee 80 km low and an argument of perigee 0.2 deg off the launcher's target, a tip-off of (1.5, -2.0, 1.0) deg/s, and an engine whose line of action is 5 mm off and 0.2 deg tilted. All 8 criteria judged on it, A1 to A8, are met.
+The mission plan defines nine acceptance criteria, A1 to A9, fixed before any code was run: A1 to A8 are evaluated on the nominal mission, A9 on the Monte Carlo campaign. The nominal mission starts from a representative injection: an apogee 80 km low and an argument of perigee 0.2 deg from the target injection orbit, tip-off rates of (1.5, -2.0, 1.0) deg/s, and a main engine thrust line offset by 5 mm and tilted by 0.2 deg. All 8 criteria evaluated on it, A1 to A8, are met.
 
-- **The tumble is stopped.** Every body rate is below 0.05 deg/s 13 s after the thrusters are enabled, on the gyro alone.
-- **The attitude is known.** Five minutes after the star tracker locks, the filter's attitude error is at most 0.0024 deg per axis, and its gyro bias error at most 0.0262 deg/h after 30 min.
-- **The pointing is held.** In cruise on the wheels the pointing error is at most 0.0055 deg per axis. In the burns, on thrusters, the thrust axis stays within 0.243 deg of the commanded axis in the first 30 s and within 0.027 deg after.
-- **The orbit is reached.** Three apogee burns and one perigee trim, each planned on board. 60 s after the last cut-off the semi-major axis is 42,163.66 km against 42,164.17 km, the eccentricity 2.8e-05 and the inclination 0.0070 deg.
-- **The propellant suffices.** 1,408.4 kg used, 9.4 kg of it by the attitude thrusters; 391.6 kg is left for the years on station.
-- **The design holds under dispersion.** Over the 100 missions of the campaign the largest semi-major axis error is 10.4 km and the largest propellant use 1,429.5 kg.
+- **Detumbling.** All body rates are below 0.05 deg/s 13 s after the thrusters are enabled, using the gyro alone.
+- **Attitude determination.** Five minutes after star tracker acquisition the filter's attitude error is at most 0.0024 deg per axis, and its gyro bias error is at most 0.0262 deg/h after 30 min.
+- **Pointing.** In cruise under reaction-wheel control the pointing error is at most 0.0055 deg per axis. During burns, under thruster control, the thrust axis stays within 0.243 deg of the commanded axis in the first 30 s and within 0.027 deg thereafter.
+- **Final orbit.** Three apogee burns and one perigee trim burn, each planned on board. 60 s after the last cut-off the semi-major axis is 42,163.66 km against a target of 42,164.17 km, the eccentricity is 2.8e-05 and the inclination is 0.0070 deg.
+- **Propellant.** 1,408.4 kg used against the 1,440 kg transfer allocation (A7), 9.4 kg of it by the attitude thrusters; 391.6 kg of the 1,800 kg load remains for the years on station.
+- **Robustness to dispersions.** Over the 100 missions of the Monte Carlo campaign the largest semi-major axis error is 10.4 km and the largest propellant use is 1,429.5 kg.
 
 ## The mission
 
 ![The transfer, animated](animations/transfer.gif)
 
-The whole mission seen from above the north pole, drawn from the telemetry: the orbit as flown, each burn in orange as it happens, and the perigee, the apogee and the inclination beneath.
+The complete transfer viewed from above the north pole, drawn from the telemetry: the orbit as flown, each burn in orange as it occurs, and the perigee, the apogee and the inclination below.
 
-The burns as flown. Ignition and duration are the truth's; the delta-V measured is the flight software's integration of its accelerometer; the propellant is the engine's and the thrusters' over the burn; the orbit is taken 60 s after the cut-off.
+The burns as flown. Ignition time and duration are truth values; the measured delta-V is the flight software's integration of the accelerometer output; the propellant is that of the main engine and the thrusters over the burn; the orbit is evaluated 60 s after cut-off.
 
 | Burn | Kind | Ignition [h] | Duration | Delta-V planned [m/s] | Delta-V measured [m/s] | Propellant [kg] | a after [km] | e after | i after [deg] |
 |---|---|---|---|---|---|---|---|---|---|
@@ -34,47 +34,47 @@ The burns as flown. Ignition and duration are the truth's; the delta-V measured 
 | 3 | apogee | 27.98 | 53.3 min | 627.80 | 627.80 | 461.9 | 33,829.8 | 0.2464 | 3.914 |
 | 4 | apogee | 45.34 | 32.2 min | 450.55 | 450.55 | 278.6 | 42,163.7 | 2.8e-05 | 0.0070 |
 
-The four burns use 1,408.38 kg of propellant and the thrusters 0.05 kg outside them, 1,408.43 kg in all.
+The four burns use 1,408.38 kg of propellant and the thrusters use 0.05 kg outside the burns, 1,408.43 kg in total.
 
-A burn at a point of the orbit changes the orbit everywhere except at that point's radius, so three burns at the apogee cannot correct an apogee the launcher left too low or too high. The perigee trim, a burn of 8.9 s at the perigee between the first two apogee burns, moves that apogee: without it the on-board plan predicts a radius 82.5 km short of the geostationary radius at the centre of the next apogee burn, with it 0.085 m from it.
+A burn does not change the orbit radius at the point where it is applied, so three apogee burns cannot correct an apogee radius error left by the launcher. The perigee trim, a burn of 8.9 s at the perigee between the first two apogee burns, corrects the apogee radius: without it the on-board plan predicts a radius 82.5 km short of the geostationary radius at the centre of the next apogee burn; with it, 0.085 m from it.
 
-How the simulation is put together, one cycle of its closed loop and its three tools: [on the front page](README.md#system-architecture).
+The simulation and flight software architecture, one cycle of the closed loop and the three tools are described [on the front page](README.md#simulation-and-flight-software-architecture).
 
 ## Design drivers and how they are met
 
-| Design driver | What the design does | What it gives |
+| Design driver | Design response | Result |
 |---|---|---|
-| A tumble of 2.7 deg/s carries 105 N m s; each wheel holds 70 N m s | the thrusters remove the tumble on the gyro alone, with a rate law and a 0.015 deg/s dead band, before the wheels take over | rates below 0.05 deg/s 13 s after the thrusters are enabled |
-| One star tracker head, blind within 25 deg of the Earth's limb and 35 deg of the Sun | the filter propagates on the gyro alone through each outage, its covariance growing, and corrects again when the tracker returns | the tracker is out for 1.76 h in all; the estimate's error lies inside the filter's three-sigma band on 99.6 % of the samples |
-| The engine's 5 mm offset and 0.2 deg tilt give up to 4.4 N m, twenty times the 0.23 N m the four wheels give about a body axis; 2.6 N m in the nominal mission, where the two partly cancel | the thrusters hold the attitude in a burn with proportional, rate and integral terms; the integral's torque at cut-off is the starting value at the next ignition | thrust axis error in the first 30 s: 0.243 deg in burn 1, 0.0046 and 0.0105 deg in the second and third apogee burns (burns 3 and 4) |
-| Burns up to 77 min long, over 8 to 13 deg of orbit, designed as impulses | each burn is planned on board from the navigated orbit: Newton's method on its duration and two thrust angles in the on-board model, then steered along the velocity still to be gained and cut off on the measured delta-V | burn 1: 728.20 m/s planned, 728.21 m/s measured |
-| An apogee the apogee burns cannot move: 100 km of apogee error stays as an eccentricity of 0.0024 | a trim at the perigee between the first two apogee burns, sized on board by the secant method | trim of 1.59 m/s; final eccentricity 2.8e-05 |
-| One quaternion convention across C++, Python and Simulink | scalar first, Hamilton product, the attitude turning inertial components into body components: the convention of MATLAB's Aerospace Toolbox | MATLAB's functions match it to 1e-14 on 1,000 random quaternions (the check's limit); the Simulink slew stays within 0.0022 deg of the C++ |
+| A tumble of 2.7 deg/s carries 105 N m s of angular momentum; each wheel stores 70 N m s | the attitude thrusters null the rates using the gyro alone, with a rate-damping law and a 0.015 deg/s dead band, before handover to the reaction wheels | all rates below 0.05 deg/s 13 s after the thrusters are enabled |
+| A single star tracker head, blinded within 25 deg of the Earth's limb and 35 deg of the Sun | the filter propagates on the gyro alone through each outage, with growing covariance, and resumes updates when the tracker reacquires | total star tracker outage of 1.76 h; the estimation error lies within the filter's three-sigma bounds for 99.6 % of the samples |
+| The main engine's 5 mm thrust-line offset and 0.2 deg tilt produce a disturbance torque of up to 4.4 N m, twenty times the 0.23 N m available from the four wheels about a body axis; 2.6 N m in the nominal mission, where the two contributions partly cancel | the attitude thrusters control the attitude during a burn with proportional, rate and integral terms; the integral torque at cut-off initialises the next burn | thrust axis error in the first 30 s: 0.243 deg in burn 1, 0.0046 and 0.0105 deg in the second and third apogee burns (burns 3 and 4) |
+| Burns up to 77 min long, spanning 8 to 13 deg of orbital arc, designed as impulsive | each burn is planned on board from the navigated orbit by Newton's method on its duration and two thrust angles in the on-board model, then steered along the velocity to be gained and cut off on the measured delta-V | burn 1: 728.20 m/s planned, 728.21 m/s measured |
+| Apogee burns cannot correct the apogee radius: an apogee error of 100 km remains as an eccentricity of 0.0024 | a perigee trim burn between the first two apogee burns, sized on board by the secant method | trim of 1.59 m/s; final eccentricity 2.8e-05 |
+| A single quaternion convention across C++, Python and Simulink | scalar first, Hamilton product, with the attitude quaternion transforming inertial components to body components: the convention of MATLAB's Aerospace Toolbox | MATLAB's functions agree with it to 1e-14 on 1,000 random quaternions (the test tolerance); the Simulink slew stays within 0.0022 deg of the C++ |
 
 ## Verification methodology
 
-Each result is computed a second time by code that shares nothing with the first. Every test below runs on each change to the repository: the C++ tests with two compilers and again under the address and undefined-behaviour sanitizers, the Python tests on the oldest and a recent supported Python. A passing test means the agreement is within the limit stated, which was fixed before the code ran. A measured value is added where a results file of this folder holds one.
+Each result is reproduced by an independent implementation that shares no code with the first. Every test below runs on each change to the repository: the C++ tests with two compilers and again under the address and undefined-behaviour sanitizers, the Python tests on the oldest supported and a recent Python version. A passing test means agreement within the stated tolerance, which was fixed before the code was run. A measured value is given where a results file of this repository records one. These checks establish the numerical correctness of the implementation for the formulations and conditions tested; they do not validate the physical models against hardware or flight data.
 
-| Result | Second check | Agreement the test requires |
+| Result | Independent check | Required agreement |
 |---|---|---|
-| Orbit propagation | the same force model written again in Python, integrated by SciPy's DOP853 | 1 m and 1e-3 m/s over one revolution, each force model in turn; 10 m over 48 h with every force |
-| Six-degree-of-freedom truth | its equations written again in Python, integrated by DOP853 | a torque-free tumble for 1 h: 1e-6 rad and 1e-8 rad/s; every force, torque and actuator for 1,200 s: 0.1 m and 1e-5 rad |
-| Rigid-body rotation | conservation of angular momentum and energy over 1 h of torque-free tumble (A8) | 1e-8 of each; measured 5.1e-13 and 1.3e-14 |
-| Rigid-body rotation | the closed-form motion of an axisymmetric body | 1e-10 rad/s over 1 h |
-| Attitude filter | a second filter in Python, with SciPy's matrix exponential, replaying the same sensor samples | 1e-9 rad in attitude, 1e-12 rad/s in bias, 1e-5 of each standard deviation |
-| Attitude filter | its errors against its own covariance over 50 seeds | mean of e^T P^-1 e within 4.5 to 7.5; each component inside three sigma on at least 98 % of samples; measured in the nominal mission, 99.6 % inside three sigma |
-| Burn plans | a second burn guidance in Python, with SciPy's integrator, event location and root finders | ignition and duration within 0.1 s, direction within 0.002 deg |
-| Transfer design | the closed-form values of the mission plan's table | 0.05 m/s per burn |
+| Orbit propagation | the same force model coded independently in Python and integrated with SciPy's DOP853 | 1 m and 1e-3 m/s over one revolution, each force model in turn; 10 m over 48 h with every force |
+| Six-degree-of-freedom truth model | its equations coded independently in Python and integrated with DOP853 | a torque-free tumble for 1 h: 1e-6 rad and 1e-8 rad/s; every force, torque and actuator for 1,200 s: 0.1 m and 1e-5 rad |
+| Rigid-body rotation | conservation of angular momentum and energy over 1 h of torque-free tumble (A8) | 1e-8 relative for each; measured 5.1e-13 and 1.3e-14 |
+| Rigid-body rotation | the analytical solution for an axisymmetric body | 1e-10 rad/s over 1 h |
+| Attitude filter | an independent filter in Python, using SciPy's matrix exponential, replaying the same sensor samples | 1e-9 rad in attitude, 1e-12 rad/s in bias, 1e-5 of each standard deviation |
+| Attitude filter | its errors compared with its own covariance over 50 seeds | mean of e^T P^-1 e within 4.5 to 7.5; each component inside three sigma on at least 98 % of samples; measured in the nominal mission, 99.6 % inside three sigma |
+| Burn plans | an independent burn guidance implementation in Python, using SciPy's integrator, event location and root finders | ignition and duration within 0.1 s, direction within 0.002 deg |
+| Transfer design | the analytical values in the mission plan's table | 0.05 m/s per burn |
 | Time, elements, Sun and Moon | Vallado's worked examples | Kepler's equation 1e-10 deg (example 2-1), sidereal time 2e-7 deg (3-5), Sun 3e-6 AU (5-1), Moon 0.01 km (5-3) |
-| Wheel control loop | the loop built again in Simulink, flown through a 150 deg slew from the C++'s state | 0.01 deg in attitude, 0.1 N m s per wheel; measured 0.0022 deg and 0.0070 N m s |
-| Burn control loop | the loop built again in Simulink, flown through the first 120 s of burn 1 | 0.03 deg in thrust axis error; measured 0.0024 deg |
-| The verdict on each criterion | recomputed in Python from the true columns of the telemetry, with its own quaternion arithmetic, Sun model and orbital elements | the final orbit's semi-major axis, eccentricity and inclination within 1 m, 1e-7 and 1e-5 deg of the simulator's own |
+| Wheel control loop | the loop rebuilt in Simulink and run through a 150 deg slew from the C++ state | 0.01 deg in attitude, 0.1 N m s per wheel; measured 0.0022 deg and 0.0070 N m s |
+| Burn control loop | the loop rebuilt in Simulink and run through the first 120 s of burn 1 | 0.03 deg in thrust axis error; measured 0.0024 deg |
+| Evaluation of each criterion | recomputed in Python from the truth columns of the telemetry, with independent quaternion arithmetic, Sun model and orbital element routines | final semi-major axis, eccentricity and inclination within 1 m, 1e-7 and 1e-5 deg of the simulator's values |
 
 ## Monte Carlo robustness assessment
 
-100 missions, each with its own draw of the plan's dispersions: injection, tip-off and attitude at separation, engine thrust, specific impulse, tilt and line of action, each thruster's thrust, mass properties and every sensor's errors. 100 of 100 dispersed missions meet every criterion A1 to A7, so A9 is met. With no miss in 100 cases, the rate of missions that miss a criterion can still be up to 3.0 % at 95 % confidence.
+100 missions, each with an independent draw of the dispersions defined in the plan: injection, tip-off rates and attitude at separation, main engine thrust, specific impulse, tilt and thrust-line offset, the thrust of each thruster, mass properties and all sensor errors. 100 of 100 dispersed missions meet every criterion A1 to A7, so A9 is met. With no miss in 100 cases, the underlying proportion of missions that miss a criterion could still be as high as 3.0 % at 95 % confidence: the result is an observed success rate under the modelled dispersions, not an established reliability.
 
-|  | Quantity | Limit | Smallest | Median | 95th percentile | Largest | Cases outside |
+|  | Quantity | Limit | Smallest | Median | 95th percentile | Largest | Cases outside the limit |
 |---|---|---|---|---|---|---|---|
 | A1 | time to every body rate below 0.05 deg/s [s] | at most 600 s | 7.00 | 11.0 | 13.0 | 13.0 | 0 |
 | A2 | attitude knowledge error, largest component [deg] | below 0.02 deg | 0.00226 | 0.00261 | 0.00299 | 0.00323 | 0 |
@@ -94,21 +94,21 @@ Each result is computed a second time by code that shares nothing with the first
 
 ## Model fidelity and scope limitations
 
-- **Gravity has zonal terms only, J2 to J4.** The tesseral terms act over weeks; station acquisition and station keeping, which they drive, are outside the mission.
-- **The Earth turns by sidereal time only, and the Sun and Moon come from low-precision series** (about 0.01 and 0.3 deg). The burns are planned from the navigated orbit, which absorbs both; a propagation over months would need better models.
-- **The propellant is rigid.** Slosh is a real driver of thruster activity in a burn; with it, the burn hold would use more thruster propellant and its gains would need a slosh margin.
-- **The solar wings stay stowed.** There are no flexible modes, so nothing limits the loops' bandwidth from that side.
-- **Thruster pulses are rectangular and the couples are ideal.** Real valves have rise and tail-off times, and a couple's two thrusts differ, which pushes the orbit.
-- **One star tracker head.** A real spacecraft carries two or three so that one is always clear of the Sun and the Earth; here the filter runs on the gyro alone through each outage.
-- **The orbit knowledge is a model of the ground's answer**, the true orbit plus an error, not an orbit determination from tracking.
+- **The gravity model has zonal harmonics only, J2 to J4.** Tesseral harmonics act over weeks; station acquisition and station keeping, which they drive, are outside the mission scope.
+- **Earth orientation uses sidereal time only, and the Sun and Moon positions come from low-precision series** (about 0.01 and 0.3 deg). Burns are planned from the navigated orbit, which absorbs both effects; propagation over months would need higher-fidelity models.
+- **Propellant is modelled as rigid.** Slosh is a significant driver of thruster activity during burns; with it, attitude control during burns would use more thruster propellant and the control gains would need margin against slosh modes.
+- **The solar arrays remain stowed.** No flexible modes are modelled, so structural flexibility does not constrain the control bandwidths.
+- **Thruster pulses are rectangular and attitude thruster couples are ideal.** Real valves have rise and decay times, and unequal thrust within a couple produces a net force that perturbs the orbit.
+- **A single star tracker head.** A real spacecraft carries two or three so that one is always clear of the Sun and the Earth; here the filter propagates on the gyro alone through each outage.
+- **Ground orbit knowledge is modelled as the true orbit plus an error**, not as the product of an orbit determination from tracking data.
 - **No failure detection, no safe mode, no flight software timing, memory or redundancy management.**
-- **The trim sets the apogee's radius once.** What the Sun and the Moon do to it over the following day stays in the final orbit as an eccentricity of the order of 1e-4.
+- **The perigee trim corrects the apogee radius once.** The lunisolar perturbation of the apogee over the following day remains in the final orbit as an eccentricity of the order of 1e-4.
 
 ## Read more
 
-- [The nominal mission's report](mission/report.md): the verdict, the events, the burns, nine figures and the run record.
-- [The Monte Carlo report](monte_carlo/report.md): the distributions, every miss, what drives what, the dispersions as drawn.
-- [The mission plan](design/mission_plan.md): the design baseline and the acceptance criteria, fixed before any code ran.
+- [The nominal mission's report](mission/report.md): compliance with each criterion, the event timeline, the burns, nine figures and the run record.
+- [The Monte Carlo report](monte_carlo/report.md): results by criterion, missed criteria, parameter sensitivity and the dispersions as sampled.
+- [The mission plan](design/mission_plan.md): the design baseline and the acceptance criteria, fixed before any code was run.
 - [Guidance, navigation and control](gnc.md): the control loops and the equations.
 - [The control loops in Simulink](control_loops.md): the two Simulink models, their margins and the comparison with the C++.
-- [The servicing mission](README.md): the mission this transfer opens, with its architecture, its feasibility assessment and its verification evidence.
+- [The servicing mission](README.md): the mission that begins with this transfer, with its architecture, feasibility assessment and verification evidence.

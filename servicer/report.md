@@ -1,6 +1,6 @@
 # Mission report: servicer_mission
 
-*File, function and command names in this page refer to the source code of the simulation, which is not part of this folder.*
+*File, function and command names in this page refer to the source code of the simulation, which is not part of this repository.*
 
 The `servicer_mission` scenario (`config/servicer_mission.txt`) starts 50 min before separation in a parking orbit, attached to the launcher's stage, whose burn aims at a perigee altitude of 250 km, an apogee altitude of 35,850 km, an inclination of 27 deg, a right ascension of the ascending node of 345 deg and an argument of perigee of 179.8 deg, with a tip-off of (1.5, -2, 1) deg/s, and flies 134 h from separation in six degrees of freedom; the sensors draw from seed 20270301. All 20 criteria judged here, A1 to A8 and B1 to B12, are met. The transfer's final orbit, 45.89 h after separation, has a semi-major axis of 42,163.66 km (0.51 km below the geostationary radius), an eccentricity of 2.9e-05 and an inclination of 0.0070 deg. The client is docked at 79:37:45; 60 s after the second of two burns of the translation pair the stack is 2.020 deg east of its place at T0 + 82.0 h, its semi-major axis 42,164.60 km and its eccentricity 2.5e-04, and it points at the Earth to the end, one revolution at its new slot from 110:00:00 to 134:00:00; from T0 + 48 h the mission uses 26.07 kg of propellant.
 
@@ -571,7 +571,7 @@ All five hold: the two spacecraft are joined into the stack at that step. The st
 
 The join computed again in Python from the contact log's two bodies, none of the simulator's sums used: the stack's mass 3,781.56 kg, its centre of mass (0.0264, 0.0264, 3.9908) m in its frame and its tensor (Ixx, Iyy, Izz) = (58,680, 29,419, 34,106) kg m^2 with products (205.6, -28.7, -17.7) kg m^2, each equal to the simulator's to the last bit. The linear momentum is (-8,033,920.097, -8,408,836.078, 6,385.780) kg m/s, a relative change through the join of 8.0e-17; the angular momentum about the common centre of mass is (63.8998, 40.7833, 140.3099) N m s, the wheels' included, a relative change of 2.2e-16 (B12: 1e-9). The stack turns at (0.19697, -0.00240, 0.02962) deg/s, beside the client's (0.19877, -0.00490, 0.02945) deg/s before the join in the same axes, 1.5 % of it apart. The kinetic energy, the wheels' left out, falls from 0.5394 J to 0.3513 J: a join that holds keeps momentum and loses energy, of the order of the relative motion's.
 
-## The stack: detumble, take-over and the turn to the Earth
+## Post-capture detumbling, wheel handover and Earth acquisition
 
 From the cycle at 79:37:45 whose samples carry the latch signal, t_c, the flight software flies the stack to the end of the run. It first leaves the stack to turn freely, the stack coast (servicer plan, section 6.7), then flies the transfer's modes (detumble, inertial hold, slew, Earth pointing) with the stack's numbers (servicer plan, sections 6.1, 6.4 and 6.6): its own mass properties of the stack, the wheel loop at 0.02 rad/s, slews at up to 0.05 deg/s and 0.0001 deg/s^2; the telemetry's `captured` column says which lines are flown so. Neither relative filter takes a sample and the translation thrusters do not fire. The on-board orbit goes on as it is: its position stands for the stack's centre of mass, 2.51 m from the servicer's own at the join, far below the orbit's error.
 
@@ -607,7 +607,7 @@ From t_b to the first slot burn's slew at 82:50:58: the size of the attitude's e
 
 **The angular momentum's book.** Over the stack coast and the detumble the stack's inertial angular momentum, body and wheels, changes by (-86.743, -47.861, -158.588) N m s from the join to t_b; the attitude thrusters' angular impulse formed in Python from the 342 lines' on-times, the thrusters' positions and directions and the true stack's centre of mass is (-86.753, -47.890, -158.752) N m s, 0.166 N m s apart (0.09 % of its size), the gravity gradient and the solar radiation making the rest. From t_b to the first slot burn's slew at 82:50:58, with no unloading, it changes by at most 1.688 N m s, and by at most 5.24e-4 N m times the time elapsed from t_b on any line: the environment's torques alone, the wheels exchanging momentum with the body. Their bound for this stack (`reference_stack.environment_torque_bound`, the plan's section 3.8) is 7.67e-4 N m: the radiation force on the two spacecraft's areas with the Sun at its nearest, 8.39e-4 N, times the 0.636 m from the true centre of mass to the centre of pressure, 5.34e-4 N m, plus the gravity gradient at the smallest radius of these lines, 42,154.8 km, 2.34e-4 N m. The torque is largest with the Sun square to the stack's long axis, along which the centre of pressure lies from the centre of mass, and with that axis 45 deg from the radius, between the axes of the largest and the smallest moments of inertia.
 
-## The slot move
+## GEO longitude relocation
 
 From T0 + 82.0 h the ground moves the stack 2.0 deg east in geostationary orbit (servicer plan, sections 2.6 and 6.8) with two burns of the +Z translation pair, each commanded with an orbit uplink in the same cycle: the first against the velocity to a lower, faster drift orbit, the second along it, at the same place a drift later, back to the geostationary radius. The flight software plans each burn on board when the command arrives: from the on-board orbit it coasts its own model (point-mass gravity and J2) to the burn's middle t_m, takes the thrust direction d along or against the velocity there, and finds the duration T whose burn, centred on t_m with the pair's 2 F along d and the mass falling, leaves the semi-major axis a_T asked, by the secant method from the impulsive guess.
 
@@ -648,7 +648,7 @@ From T0 + 82.0 h to the end of the mission: the true mean longitude's change, ea
 
 From T0 + 82.0 h to the day at the slot, 110:00:00, the fullest wheel is at 34.2 % of its capacity, the momentum is unloaded on no line, and the stack uses 16.095 kg of propellant, 15.244 kg of it the pair's and 0.851 kg the couples' in the burns. The first burn's plan is made 1.85 h before its ignition.
 
-## A day at the slot
+## One revolution at the new longitude
 
 The move done, the mission goes on for one more revolution (servicer plan, section 2.6): the stack as it works from then on, at its new slot, pointing at the Earth on its wheels. The ground uplinks the orbit at 110:00:00, after the second slot burn, and the day at the slot is counted from that uplink's line to the end of the mission at 134:00:00, 24.0 h and 8,641 lines, of which 8,641 are in Earth pointing. The wheels alone hold the attitude: the thrusters fire for 0.0 s in the day, the stack uses 0.000 kg of propellant, and the momentum is unloaded on no line.
 
@@ -718,7 +718,7 @@ The largest wheel momentum is 7.6 % of capacity (A4: 80 %). Of the 1,408.5 kg of
 
 The pointing error and the wheels from 10 min before the deployment at 47.000 h to an hour after it. The deployed wheel loop is slower; from 60 s after the deployment to 48:30:00 the largest pointing error component is 0.0326 deg. Beneath, when each star tracker head tracks over the whole mission.
 
-## What checks this
+## Independent verification
 
 - The verdict (`python/gto_tools/verdict.py`) recomputes every criterion in Python from the true columns of the telemetry, with its own quaternion arithmetic, Sun model and orbital elements; it does not read the simulator's error columns. A2 counts the star tracker as tracking when either head tracks.
 - The servicer's mass properties, stowed and deployed, built up a second time in numpy (`python/gto_tools/mass_model.py`) and compared with the simulator's (`gto_sim mass`), with the plan's table of section 3.2 and with the wheel study's model of the servicer: `python3 -m pytest python/tests/test_mass_properties.py`.
@@ -748,7 +748,7 @@ The pointing error and the wheels from 10 min before the deployment at 47.000 h 
 
 ![The stack's control loops in Simulink against the C++](figures/stack_simulink_comparison.png)
 
-## What it does not show
+## Model fidelity and scope limitations
 
 - Before separation the stage and the servicer are one point mass, the stage's attitude is held by it and not simulated, and its thrust keeps one direction in inertial space. The burn is planned once, before the run, on the simulation's own forces, so it reaches its aim to the solver's tolerance; a launcher's real injection error enters only as the error of the aim (servicer plan, section 8).
 - The client is one rigid body with fixed errors in its centre of mass and its products of inertia; it carries no propellant that moves and no wing that bends. The relative sensors are error models of their class: white noise of a fixed size and, for the lidar, a fixed misalignment.

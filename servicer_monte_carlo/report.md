@@ -1,10 +1,10 @@
 # Monte Carlo campaign of the servicing mission: 100 dispersed missions
 
-*File, function and command names in this page refer to the source code of the simulation, which is not part of this folder.*
+*File, function and command names in this page refer to the source code of the simulation, which is not part of this repository.*
 
 Criterion B13 asks that A1 to A7 and B1 to B11 be met in every one of 100 missions flown with the dispersions of the servicer plan's section 8; they are all met in 92 of the 100. B13 is missed: B3 in 6 cases and B4 in 2 cases.
 
-## Per criterion
+## Results by criterion
 
 Each case is judged as the servicer's mission report judges the nominal mission (`python/gto_tools/verdict.py`), from the true columns of its telemetry and its logs. One row per value a criterion measures; the statistics are over the 100 cases, the worst value is the one with the largest share of its limit (1 at the limit, whichever side the limit is on); a case whose run never comes to a value counts among the cases outside.
 
@@ -73,7 +73,7 @@ Cases meeting each criterion, of 100: A1 100, A2 100, A3 100, A4 100, A5 100, A6
 
 Each mission ends with a day at the new slot, one revolution pointing at the Earth on the wheels from the orbit uplink at T0 + 110.0 h to the end at T0 + 134.0 h (servicer plan, section 2.6), whose last hour B10 judges. Over the whole day, on every line, the largest component of the error of the true attitude to the Earth-pointing frame of the true orbit (the summary's `day_error_deg`, a quantity reported per case, not a criterion) is 0.00630 to 0.0412 deg (median 0.0251 deg, the largest in case 100) in the 100 of 100 cases that fly the day.
 
-## Every miss
+## Missed criteria
 
 8 misses. A case is flown again, with its telemetry kept, by `python3 python/run_mission.py config/servicer_mission.txt --out <folder>` with the keys `gto_tools.servicer_monte_carlo.case_overrides` gives for its number.
 
@@ -92,7 +92,7 @@ Each mission ends with a day at the new slot, one revolution pointing at the Ear
 
 **B4**, missed in cases 16 and 52. Outside the limit, as a share of it: case 16, docking point from its station 101.1 %; case 52, docking point from its station 100.4 %. The docking point is judged from the truth, while the servicer flies the station on the client's attitude as the rotation filter estimates it and counts its turn on its own estimate of the error; an error of 0.1 deg in that attitude moves the station by 5.6 cm over the 32 m from the client's docking point to the servicer's centre of mass. Over the 100 finished cases the share of the limit of its docking point from its station correlates most strongly with these quantities (Pearson's r): Ixx, true over nominal -0.23; translation thruster 7 thrust, true over nominal +0.13; Iyz [kg m^2] +0.11. In the 2 cases that miss it every criterion after it is met: the miss does not carry into what follows.
 
-## Four figures
+## Figures
 
 ### B3's part on the relative position and attitude sensor
 
@@ -118,7 +118,7 @@ From the transfer to the station's start t_0 (T0 + 78.00 h) to the stack's first
 
 ![The slot reached](figures/slot.png)
 
-## The times and the propellant by phase
+## Timeline and propellant by phase
 
 Each time is the first line on which the event is seen (T0 + hh:mm:ss); the slot burns' times are the +Z pair's firing in the truth.
 
@@ -151,7 +151,7 @@ The propellant from T0 + 48 h by phase [kg], which adds up to B11's (median 24.9
 | slot burn 2, the attitude couples | 0.0280 | 0.200 | 0.548 |
 | the stack besides the slot burns, from the take-over to the end | 0 | 0 | 0.0443 |
 
-## How much of a row is the machine's
+## Numerical repeatability
 
 The nominal mission is flown as a case, and twice more with `srp_coefficient` changed in its tenth digit (`srp_coefficient 1.3000000001`, `srp_coefficient 1.2999999999`): a change of the radiation pressure's acceleration below its last digit, as another mathematics library or processor makes. Every criterion's verdict in both is the nominal flight's. The largest change against its limit is the largest wheel momentum (B4), 0.543 % of capacity, 0.68 % of the limit. The table gives, for each value a criterion measures, the nominal flight's value, the larger of the two flights' changes from it, that change as a share of the limit, and the number of the campaign's cases whose value lies that close to its limit.
 
@@ -218,7 +218,7 @@ The nominal mission is flown as a case, and twice more with `srp_coefficient` ch
 
 A case whose value lies nearer its limit than the change in the table can have the other verdict on another machine; 0 case values of the campaign lie that near. Every other verdict of the table above is the machine's own only in digits that do not decide it.
 
-## What the dispersions were
+## Dispersions as sampled
 
 Each case draws its own dispersions (`python/gto_tools/servicer_monte_carlo.py`, in the order its docstring gives) from a generator seeded with the campaign's seed and the case number; the sensors' seed is the campaign's seed plus the case number (20271102 to 20271201). The sample's statistics over the 100 cases beside the plan's specification, each with the z-score of its mean and of its standard deviation; the largest |z| is 2.66.
 
@@ -296,7 +296,7 @@ Each case draws its own dispersions (`python/gto_tools/servicer_monte_carlo.py`,
 | Separation | attitude: q2^2 | uniform rotation: mean 0.25, standard error 0.025 | 0.262 |  | +0.48 |  |
 | Separation | attitude: q3^2 | uniform rotation: mean 0.25, standard error 0.025 | 0.253 |  | +0.13 |  |
 
-## What it does not show
+## Model fidelity and scope limitations
 
 - 100 cases bound the rate of missions that miss a criterion only loosely: 8 in 100 puts it between 3.5 % and 15.2 % at 95 % confidence (Clopper-Pearson).
 - Each dispersion is drawn independently of the others; errors that hardware can share come together here only as often as chance makes them.
